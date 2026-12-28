@@ -17,7 +17,7 @@ class PracticeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final exercises = ref.watch(exercisesForConceptProvider(conceptId));
+    final exercises = ref.watch(activeConceptExercisesProvider(conceptId));
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -26,13 +26,9 @@ class PracticeScreen extends ConsumerWidget {
         ),
       ),
       body: exercises.when(
-        data: (items) {
-          final supported = items
-              .where((item) => item.isSupportedInPractice)
-              .toList(growable: false);
-          if (supported.isEmpty) return const _NoPracticeAvailable();
-          return _ActivePractice(conceptId: conceptId);
-        },
+        data: (items) => items.isEmpty
+            ? const _NoPracticeAvailable()
+            : _ActivePractice(conceptId: conceptId),
         loading: () => Center(
           child: Semantics(
             liveRegion: true,
@@ -40,7 +36,10 @@ class PracticeScreen extends ConsumerWidget {
           ),
         ),
         error: (error, _) => _PracticeLoadError(
-          onRetry: () => ref.invalidate(exercisesForConceptProvider(conceptId)),
+          onRetry: () {
+            ref.invalidate(exercisesForConceptProvider(conceptId));
+            ref.invalidate(activeConceptExercisesProvider(conceptId));
+          },
         ),
       ),
     );

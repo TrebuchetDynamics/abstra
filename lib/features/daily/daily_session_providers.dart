@@ -47,9 +47,15 @@ final dailySessionPlanProvider = FutureProvider<DailySessionPlan>((ref) async {
   );
 });
 
+// The preview follows mastery. Once practice starts, keep the same plan until
+// the practice route closes, even if saving a review empties the preview.
+final activeDailyPlanProvider = FutureProvider.autoDispose<DailySessionPlan>(
+  (ref) => ref.read(dailySessionPlanProvider.future),
+);
+
 final dailyPracticeSessionControllerProvider = StateNotifierProvider
     .autoDispose<PracticeSessionController, PracticeSessionState>((ref) {
-  final plan = ref.watch(dailySessionPlanProvider).requireValue;
+  final plan = ref.watch(activeDailyPlanProvider).requireValue;
   if (plan.items.isEmpty) {
     throw StateError('The daily session has no activities');
   }
