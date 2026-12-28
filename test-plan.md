@@ -40,7 +40,7 @@ The [first cleanup commit](https://github.com/TrebuchetDynamics/abstra/commit/b8
 - Run the [catalog tests](test/l10n/catalog_test.dart) against both ARBs and both pack manifests. Missing keys, mismatched ICU arguments or unmapped terms fail the suite. The [widget guard](test/l10n/hardcoded_text_test.dart) checks literals including interpolation, accessibility text and indirect messages. It skips generated localization code and five legacy feature directories.
 - Check [System and explicit language choices](test/l10n/language_test.dart), saved preferences, live changes on the same route, accent-insensitive search and a [text-free launch](test/features/splash/splash_screen_test.dart). Repeat with the [preview flag](runbook.md#preview-the-spanish-interface).
 - Check [13 Spanish routes](test/l10n/spanish_layout_test.dart) with disposable fixtures, dark mode, reduced motion, a 360 dp width and 200% text size. This tests layout and controls. Full workout semantics and human review remain later gates.
-- Build a release APK with the preview define deliberately set. Confirm Android advertises only English. On a Spanish device verify English onboarding, library and Settings, with only System and English in the picker. In phase 6 update the release expectations and Android configuration together.
+- Build a release APK with the preview define deliberately set. Confirm Android advertises only English. On a Spanish device verify English onboarding, library and Settings, with only System and English in the picker. When enabling Spanish in release, update the release expectations and Android configuration together.
 
 ## Phase 2b storage and practice checks
 
@@ -50,7 +50,7 @@ The [first cleanup commit](https://github.com/TrebuchetDynamics/abstra/commit/b8
 - [Foreign keys](test/core/database_foreign_keys_test.dart) verifies the declarations and disabled enforcement. [Upgrade tests](test/core/schema_8_upgrade_test.dart) compare every original column across all 13 tables of an on-disk schema 8 fixture. Check old quiz and review data again after pack refresh, retirement, reactivation and reopening. One test deliberately aborts the name backfill and verifies rollback before retrying. Its SQLite diagnostic is expected.
 - [Retirement tests](test/core/retired_content_test.dart) cover the library, planner, practice, search, graph, skill tree, prerequisites and progress. Historical names and mastery remain available after removal and reactivation.
 - [Overlay validation](test/core/content_overlay_test.dart) requires every pilot ID, matching source hashes, distinct labels, unchanged answer identities and valid diagrams. [Installation tests](test/core/overlay_installation_test.dart) interrupt writes after source changes, check the previous version and retry. Test missing and stale fallback with logged IDs.
-- For an Android update check, answer one question on the schema 8 release and install the new APK over it on a disposable device. Verify the existing review and mastery. Start a new daily session, record the first two planned topics, answer once and wait for refresh. Check the explanation, then advance and verify the second topic and a single added review.
+- For the historical PR 3 Android update check, answer one question on the schema 8 release and install the new APK over it on a disposable device. Verify the existing review and mastery. Start a new daily session, record the first two planned topics, answer once and wait for refresh. Check the explanation, then advance and verify the second topic and a single added review.
 
 ## Risk-based scenarios
 
@@ -59,27 +59,29 @@ The [first cleanup commit](https://github.com/TrebuchetDynamics/abstra/commit/b8
 | Quiz attempt survives database reopen and a version-3 upgrade | [Persistence](test/core/database_service_test.dart) and [migration fixture](test/core/database_migration_preserves_history_test.dart) |
 | Bundled packs parse and install into SQLite | [Loader](test/core/bundled_content_pack_loader_test.dart), [bootstrapper](test/core/bundled_curriculum_bootstrapper_test.dart) and [installation](test/core/content_pack_installation_test.dart) |
 | Reviews update mastery and schedule the next review | [Learning engine](test/core/learning_engine_test.dart) and [scheduler](test/core/mastery_scheduler_test.dart) |
-| Current daily session mix, settings and practice | [Daily](test/features/daily/) and [practice](test/features/practice/) |
+| Archived daily session mix, settings and practice | [Daily](test/features/daily/) and [practice](test/features/practice/) |
 | Search, graph, analytics, quiz and storefront behavior | [Feature tests](test/features/) including [failed downloads](test/features/storefront/storefront_failed_download_test.dart) |
 
-## Required coverage for later phases
+## PR 4 playable gym
 
-These are acceptance checks to add or perform. The baseline run does not establish them.
-
-| Phase | Checks and expected results |
+| Check | Evidence and expected behavior |
 | --- | --- |
-| 3–5 · Upgrades | Exercise each subsequent migration from the populated schema 8 fixture and the previous version. Also test a fresh install, pack refresh, rollback and reopening. |
-| 6 · Overlays | Expand the required pilot IDs to every source record in every pack. List pending reviews and verify that adapted language exercises retain the intended answer and plausible distractors. |
-| 3 · Selection | With a fixed clock and seed, confirm rising and falling difficulty, 14-day exclusion with fallback, least recent use and domain tie-breaking. Check the weakest exposed concept, a fresh profile, limited choices, deterministic plans and seven Standard rounds. |
-| 3 · Scores | Compare correct answers at 5 seconds and 5 minutes, including typed explanations. Vary confidence on both passes and misses. Mastery must be identical. Compare Brier backfill with new ratings, skipping nulls. A correct 75% rating contributes 0.0625 and a miss contributes 0.5625. Check 19 versus 20 rated answers and multi-concept submissions. |
-| 4 · Workout | Verify 5/7/10 migration, round order and fallback, same-day restart, exactly one save per completed round, no premature reveal, completion and streak behavior. Confirm legacy navigation is gone and old data remains readable. |
-| 5 · Stations | Test Mexican and Spanish number formats and the retry on ambiguous input. Check thousands of seeds per level, repeatability, level bounds and pass/miss transitions. Verify [estimate tolerances](spec.md#stations), exact positive Hold totals, unseen balanced triples, [claim fixtures](#claim-fixtures) and free retries outside the domain. Validate Audit counts, domains, first errors and sound answers. |
-| 7 · Content | Enforce the [length audit](spec.md#pack-audit) at ≤40% separately per language. Check difficulty additions and concept coverage. Exercise recall text and “I don't know”, every checklist combination, and delayed feedback. Review distractors for meaning and agreement clues. |
-| 8 · Full experience | Exercise onboarding and a complete seven-round workout in each language with networking blocked. Include a mid-workout switch and verify position, saved progress and language consistency. Check ability averages, calibration, station levels and three weakest-concept actions. |
+| Data retention | Run the [schema 8](test/core/schema_8_upgrade_test.dart) and [schema 9](test/core/schema_9_upgrade_test.dart) fixtures through schema 10. Reopen and compare populated tables, retired content, overlays, review names, mastery and quiz data. Force a late DDL failure, verify rollback and retry. |
+| Generation | [2,000 seeds per station and level](test/core/drills/puzzles_test.dart) cover 80,000 cases. Recompute values and tolerance edges, check shortcuts and factors, validate every running total and exact division, and check varied starting examples and six distinct, balanced, unseen classifications. Exercise all 14 rules and [40 claims](#claim-fixtures). |
+| Progress | [Repository and draft tests](test/core/drills/workout_repository_test.dart) cover placement, level bounds and pass resets, repeated opens, simultaneous Commit and Next, stale input, ordered resumption, incomplete answers, separate practice slots, claim rotation, all eight probes, a single strategy nudge, midnight and extra workouts. |
+| Interaction | [Workout tests](test/features/workout/workout_test.dart) run the real app with a disposable SQLite database. Block outgoing HTTP, finish seven rounds in English and Spanish, and separately switch languages mid-answer. Repeat both workouts using only accessibility actions. Check fast keypad taps within a single frame and an immediate commitment. Check the welcome path, saved state, reveal order, screen reader labels, adjustable wheels, numeric editing, tap-to-skip and one completed workout. |
+| Layout | Load the bundled Inter font at 360 × 640 dp with status and navigation insets. At default scale, no page scroll during a drill. At 200%, reach every control. Include the nine-operation replay, six worked trials, eight probes, dark mode and reduced motion. Check both navigation styles and absence of legacy routes. |
+| Feedback | [Regional and feedback tests](test/features/workout/feedback_and_numbers_test.dart) cover Mexico and Spain, preserved fractional zeros, contrast, persisted preferences, distinct haptics and exactly one optional result sound. Verify real-device output separately. |
+
+## Checks after PR 4 approval
+
+- **PR 5.** Verify all 24 bilingual Audit items, about one in four sound, one root error in each flawed answer, pending review and the corrected dependent-step reveal. Check the two curated concept slots, explicit opt-in, no metadata before commitment, Guess probability, the new Library flow, mastery-based selection and 14-day exclusion. Compare correct answers at 5 seconds and 5 minutes across confidence ratings.
+- **Calibration and Progress.** Compare Brier backfill to new ratings, including missing and multi-concept ratings. A correct 75% answer contributes 0.0625 and a miss contributes 0.5625. Check 19 versus 20 answers, ability averages and the weakest-concept actions.
+- **Spanish content and harder exercises.** Require every overlay, matching hashes, distinct choice labels and human review. Check the 40% longest-answer limit per language, new difficulty coverage, standalone recall and item-specific checklists.
 
 ## Claim fixtures
 
-In phase 5 each listed counterexample must pass the round for its claim. Use whole numbers unless the claim narrows the domain.
+Each listed counterexample must pass the round for its claim. Use whole numbers unless the claim narrows the domain.
 
 | False claim | Counterexample |
 | --- | ---: |
@@ -95,10 +97,24 @@ In phase 5 each listed counterexample must pass the round for its claim. Use who
 | For prime n, 3ⁿ − 2ⁿ is prime | 7 |
 | n² + n + 41 is prime for n ≥ 0 | 40 |
 | The square of a number made of n ones is a palindrome | 10 |
+| 3n > n² for n ≥ 1 | 3 |
+| n² has the same last digit as n | 2 |
+| An even digit sum implies n is even | 11 |
+| 2n + 1 is prime for n ≥ 1 | 4 |
+| n² + 1 is prime for even n ≥ 2 | 8 |
+| n² + 2 is prime for odd n | 5 |
+| Odd n and n + 6 are coprime | 3 |
+| For prime n ≥ 5, n + 2 or n + 4 is prime | 23 |
+| 25 never divides n² + 1 | 7 |
+| Reversing a two-digit number commutes with squaring | 14 |
 
 Test each true claim over its supported range. Include n² + n being even, the sum of the first n odd numbers being a square, and squares never ending in 2, 3, 7 or 8. Verify that 6 divides n³ − n, that 6 dividing n² implies 6 divides n, and that the product of four consecutive whole numbers plus one is a square. Finally check that 24 divides p² − 1 for primes p ≥ 5 and 30 divides n⁵ − n.
 
+The ten new true cases cover consecutive sums, digit sums modulo 3, coprime neighbors, even squares modulo 4, products between consecutive squares, odd squares modulo 8, odd powers of 2 modulo 3, fourth powers modulo 5, four consecutive factors modulo 24 and odd fourth powers modulo 16. Check each [proof and input range](lib/core/drills/claim.dart).
+
 ## Device and release checks
+
+Install over a populated schema 9 fixture. Compare the original database rows after upgrade and after exercise. With three-button and gesture navigation, check that the entire primary button is in the safe area. Play three complete workouts as a strong player, a weak player and with interruptions. Record launch taps and seconds, minutes to completion, levels, friction and fixes. Distinguish automated input and emulation overhead from human thinking time.
 
 Run the complete workout with TalkBack semantics enabled in each language. Check focus order, spoken labels, no early answer in the semantics tree, 48 dp touch targets, dark mode, reduced motion, and a 360 dp viewport at 200% text scale. Report observations in words. Verify an installed Android update keeps progress. Human reviewers must clear all pending Spanish items before final acceptance.
 

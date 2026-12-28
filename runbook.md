@@ -7,18 +7,18 @@ This runbook covers local development and test operation only. The repository pr
 ## Prerequisites
 
 - Flutter SDK compatible with the Dart constraint in `pubspec.yaml` (`>=3.2.0 <4.0.0`).
-- Android SDK for Android builds and device runs. The release notes identify Android API 21+ for the v1.0.0 APK.
+- Android SDK for device runs. The PR 4 APK targets API 36 and requires API 24 or higher. The API 21 figure in the historical release notes applied to the original APK.
 
 ## Run locally
 
-From the repository root:
+Run these commands from the repository root.
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-Expected signal: Flutter launches the app on the selected target. Startup initializes SQLite and installs bundled curriculum packs before the app UI starts (`lib/main.dart`). A startup failure can prevent the app from opening; the repository does not document an automatic recovery procedure.
+The app opens the single welcome screen on first launch and Today on subsequent launches. [Startup](lib/main.dart) opens SQLite and checks the bundled packs first. If startup fails, keep the database intact and inspect the launch log.
 
 ## Preview the Spanish interface
 
@@ -26,10 +26,10 @@ Expected signal: Flutter launches the app on the selected target. Startup initia
 
 ```sh
 flutter run --debug --dart-define=ABSTRA_SPANISH_PREVIEW=true
-flutter test --concurrency=2 --dart-define=ABSTRA_SPANISH_PREVIEW=true test/l10n test/features/search test/features/practice
+flutter test --concurrency=2 --dart-define=ABSTRA_SPANISH_PREVIEW=true test/l10n test/features/search test/features/practice test/features/workout
 ```
 
-Open Settings → Language and select Español. To follow the device again, choose Ajustes → Idioma → Sistema. The preview includes the interface, search labels, three translated concepts and 11 exercises. Open Abstracción to try the pilot. Untranslated content falls back to English and logs the item ID. The five legacy features remain in English. Without the flag or outside debug mode, only System and English appear, and both use English until phase 6.
+Open Settings → Language and select Español. To follow the device again, choose Ajustes → Idioma → Sistema. The preview includes the complete seven-round workout, interface, search labels, three translated concepts and 11 exercises. Open Biblioteca and select Abstracción to try the pilot. Untranslated content falls back to English and logs the item ID. The retired screens have no routes. Without the flag or outside debug mode, only System and English appear, and both use English until full Spanish coverage.
 
 ## Verify a translation
 
@@ -48,11 +48,22 @@ The command only reads the source. Compare the current English record and its Sp
 flutter test --concurrency=2
 ```
 
-Expected signal: the test runner reports that all tests passed. See `test-plan.md` for coverage and known limits. This command can resolve project dependencies as part of Flutter tooling when needed.
+Check for a zero exit status and the final test count. See the [test plan](test-plan.md) for coverage and known limits. Flutter can resolve project dependencies during this command.
+
+## Android update check
+
+Use a disposable emulator or test phone with the same signing key and build variant as the installed copy. For a 64-bit ARM phone, build and install the matching split APK.
+
+```sh
+flutter build apk --release --target-platform android-arm64 --split-per-abi
+adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+```
+
+Choose the appropriate serial with `adb -s SERIAL` when more than one device is connected. A signature or version mismatch requires a compatible build. Keep the installed app and database intact.
 
 ## Local data and recovery limits
 
-The app stores `ergo_main.db` in the application documents directory by default. Keep this file intact. No manual backup, restore or downgrade procedure is provided. Database migrations run when the app opens an older schema. Use the [disposable schema 8 fixture](test/fixtures/schema_8.sql) to test upgrades and recovery. If a pack update rolls back, the app can keep using the installed version and retry on next launch. Check the pack version and validation errors before troubleshooting translation coverage.
+The app stores `ergo_main.db` in the application documents directory by default. Keep this file intact. No manual backup, restore or downgrade procedure is provided. Database migrations run when the app opens an older schema. The [schema 8 fixture](test/fixtures/schema_8.sql) and [schema 9 additions](test/fixtures/schema_9_delta.sql) are disposable inputs for testing the upgrade to schema 10 and rollback. If a pack update rolls back, the app can keep using the installed version and retry on next launch. Check the pack version and validation errors before troubleshooting translation coverage.
 
 ## Release and production operation
 

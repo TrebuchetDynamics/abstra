@@ -4,9 +4,7 @@
 
 On 2026-12-28 the owner accepted the concept-learning and content-pack work at [`8939b72`](https://github.com/TrebuchetDynamics/abstra/commit/8939b721aebd35cd74bcf6a41c5cef78d35353be) as the baseline and made the bilingual mental gym the active objective. This resolves [BLK-20261005-002](BLOCKERS.md#blk-20261005-002--confirm-the-active-product-objective-and-dirty-feature-baseline).
 
-At that baseline, Abstra opens on an English concept library after onboarding. It has local practice, scheduled reviews, analytics and two bundled English packs. The [technical baseline](spec.md#verified-baseline) records that starting point. The workout below is the target for the next release.
-
-Phase 2b keeps the plan fixed during active practice. Saving an answer leaves the explanation on screen until the learner advances. A pack update can retire an item without erasing progress or locking its dependents. The Spanish preview includes three concepts and one exercise of each current type. The rest of the curriculum falls back to English during preview. Same-day resume after leaving the workout belongs to phase 4.
+The [technical baseline](spec.md#verified-baseline) records the previous concept course. The owner’s playable-gym brief replaces the previous phase 3–8 sequence. PR 4 delivers four drills first. Concept practice stays in Library. PR 5 requires separate approval.
 
 ## Who it serves
 
@@ -24,52 +22,60 @@ A reader can get a fluent answer from a chatbot in seconds. They still need to d
 
 ## The daily workout
 
-The four destinations are **Today**, **Library**, **Progress** and **Settings**. Today opens at `/` and offers the daily workout, the option to resume, and individual practice at any station. A Standard workout takes about 6–8 minutes. There is no countdown or reward for answering quickly.
+Today opens at `/`. The other destinations are Library, Progress and Settings. The native and Flutter splash screens share a text-free mark and have no minimum delay. The first launch explains the workout on one screen. Start opens the first puzzle directly. Returning players can reach a puzzle in one tap from Today.
 
-| Round | Standard workout |
-| --- | --- |
-| 1 | **Estimate** a quantity and commit a number. |
-| 2 | **Hold** a running total while advancing one operation at a time. |
-| 3 | Review a due concept, or meet a new one if none is due. |
-| 4 | Alternate **Find the rule** and **Break the claim** by day. |
-| 5 | **Audit** a short answer written for practice. Pick the first wrong step or “No error”, then rate confidence. |
-| 6 | Contrast or transfer the weakest concept already encountered. Start with an introductory exercise on day one. |
-| 7 | Explain in your own words or combine several concepts. |
+Today shows a barbell with a numbered pair of plates for each station. Their heights and numbers reflect the saved levels. It offers **Start workout**, **Resume** or **Train again**, individual station practice and any current streak. The questions stay hidden until their rounds begin.
 
-- Keep the workout finite. Substitute a suitable round if a type is unavailable. Offer Short (5), Standard (7, default) and Long (10). Map an existing saved session size to the nearest option.
-- Show the current round and total. Save each completed round immediately. Leaving, restarting or changing languages on the same day keeps the workout and position.
-- End with a clear completion message, passes, level changes and one calibration line. Count a streak day only after a finished workout. A missed day gets neutral wording. Avoid attendance rewards, confetti and guilt.
+| Round | Station | What the player does |
+| --- | --- | --- |
+| 1, 3, 6 | Estimate | Enter a number on a regional keypad. Compare the estimate with the exact value and learn a shortcut. |
+| 2, 5 | Hold | Advance through mental arithmetic one operation at a time. Enter the final total, then trace the running totals. |
+| 4 | Break the claim | Try up to six numbers. Supply a counterexample, declare the claim always true or admit being stuck. |
+| 7 | Find the rule | Test up to eight triples. Classify six new ones and compare the tests with a competing explanation. |
+
+Aim for five to eight minutes. There is no countdown, speed bonus, confidence prompt or concept exercise in this workout. The top bar shows Close and round progress. Keep the expression, response and action together at ordinary text size.
+
+- Save each entry and round. Closing or changing language preserves the current puzzle, entries and any revealed answer. Resume an unfinished workout across midnight. Count the local start date when the final round is graded.
+- Show passes, changes on the barbell, one specific highlight and Done. Extra workouts and solo practice change levels. Each completed workout day counts once, solo practice earns no streak and a gap needs no warning.
+- Start each station at level 2. Each pass raises it by two until the first miss. A miss always lowers it by one and resets the pass count. After placement, two consecutive passes raise it by one. Stay within levels 1–10.
+- Keep the original daily session and count preferences in storage. They have no route or effect on the seven-round workout.
 
 ## What makes practice useful
 
-- Require a committed response before showing an answer, hint or explanation. Where the prompt stands alone, an optional recall step accepts text or “I don't know” before choices appear. Keep the text visible and ungraded.
-- Let difficulty rise and fall with performance. Rotate recent material and use previously encountered concepts for contrast and transfer. Allow time to think. Confidence informs calibration only.
-- Give a reason for the right answer and address the most tempting mistake. Use plausible alternatives without length or grammatical clues. For explanations and generation, require all two or three item-specific checks for a pass.
-- Include at least 40 self-contained Audit items per language across arithmetic, probability, causation, logic, units and overreaching conclusions. About a quarter are sound. Each flawed item has one root error. Label all as practice writing and avoid real people, products and outside facts.
-- Add at least 60 level-4 and 30 level-5 exercises covering at least 30 concepts in both languages. Limit correct longest choices to 40% of sentence-length single-choice items in each language.
+Players produce answers and commit before seeing the result. A claim trial or rule probe gives feedback on that input only. No hint names the rule. The six classifications reveal their score together so the last answer cannot be inferred from earlier verdicts. The [station specification](spec.md#stations) defines tolerances, examples and feedback.
+
+Use flat fields, large tabular numbers, ink, yellow and white. Estimate is red, Hold blue, Break the claim green and Find the rule white with an ink outline. Every action has a label and every outcome has text. Respect system insets, dark mode, reduced motion and 200% text. Haptics can be disabled. Result sounds start off.
 
 ## Progress
 
-Lead with recognition, discrimination, application and transfer averaged over concepts the person has met. Show how often answers at a stated confidence were correct. Below 20 rated answers, show “Not enough data yet” and no score. Follow with station levels and a training action for each of the three weakest concepts. Place the heatmap and totals below ability. Never present time spent as an achievement.
+Show the four station levels first. Keep the existing Library practice analytics below them. Library practice still uses the existing selection, confidence and mastery behavior until the next review.
+
+## After approval of PR 4
+
+PR 5 adds two curated concept rounds and Audit. The order becomes Estimate, Hold, a concept, Break the claim or Find the rule on alternate days, Audit, another concept, Estimate. Before a concept answer, display the problem and its controls without the field, concept, type or level. Picking a choice then tapping Guess, 50%, 75% or 95% commits the answer. Apply the same interaction to Library practice. Remove the effects of latency and confidence on mastery.
+
+Audit will use 24 self-contained practice answers in both languages, each four to six steps. About a quarter will be sound. Each flawed answer has one root error. Ask for the first error or “No error”. After commitment, strike the faulty line, show its correction and dim the later steps that depend on it. Mark all 24 pairs pending human review.
+
+Calibration and the rest of Progress follow PR 5, then Spanish content, then harder exercises. The [roadmap](TODO.md) records the later gates.
 
 ## Two languages, one learning record
 
 - Offer System, English and Español. System chooses Spanish for every `es-*` locale and English otherwise. Apply changes immediately, including during practice. Preserve mastery, reviews, levels and streaks across languages.
 - Localize the complete experience, including onboarding, errors, charts, dates, accessibility labels, drills and content. Only language names may appear in another language. Respect regional number conventions, ask again about ambiguous input and make search ignore case and accents.
 - Use natural Latin American Spanish appropriate for Mexico, consistent **tú**, sentence case, accents and Spanish punctuation. Adapt language exercises to Spanish ambiguity, voice and word choice. Check the intended answer and distractors in context.
-- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. Until phase 6, release builds offer System and English, use English on Spanish devices and advertise only English to Android. The [debug preview](runbook.md#preview-the-spanish-interface) exposes Español for interface and pilot content testing. Enable Spanish in the app and in Android settings together at complete coverage in phase 6. Release requires human review of every Spanish item.
+- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. During the preview, release builds offer System and English, use English on Spanish devices and advertise only English to Android. The [debug preview](runbook.md#preview-the-spanish-interface) exposes Español for interface and pilot content testing. Enable Spanish in the app and in Android settings together at complete content coverage. Release requires human review of every Spanish item.
 
 ## Product boundaries
 
 - Run offline, privately and without an account or tracking. Keep progress on the device. Use deterministic code and human-authored or human-reviewed material. No AI calls, generated hints or AI tutor.
 - Use calm adult language, text labels for actions and feedback that works without color. Support TalkBack, touch targets of at least 48 dp, 200% text at 360 dp width, dark mode and reduced motion. Avoid mascots, coins and hype.
 - Describe the skills practiced. Make no claims about IQ, preventing decline or treating a condition.
-- Leave the quiz, storefront, history, home and category feature folders untranslated. Remove every route and entry point to those legacy screens in phase 4. Keep their implementation and stored data. Exclude new store features, payments, advertising, leaderboards, sync, accounts, iOS, Rust and framework changes.
+- Leave the quiz, storefront, history, home and category feature folders untranslated. Keep all routes and entry points to these features and the former daily session removed. Keep their implementation and stored data. Exclude new store features, payments, advertising, leaderboards, sync, accounts, iOS, Rust and framework changes.
 - Protect installed users. Preserve the app identity, signing setup, database, history, MIT license and dev-Aatif copyright as specified in [the compatibility requirements](spec.md#compatibility-and-data-preservation).
 
 ## Acceptance and review
 
-A new user must be able to onboard and finish seven rounds with networking blocked in either language. An existing user must keep all progress through upgrade and language changes. Verify both languages, accessibility and content review, pass all [release checks](test-plan.md), and bring the README, requirements, specification, test plan and release notes up to date. Follow the [phase order](TODO.md) with a separate branch and PR for each phase, splitting the interface (2a) and translation storage (2b) into separate reviews. Stop for review after every PR.
+A new user must be able to onboard and finish seven rounds with networking blocked in either language. An existing user must keep all progress through upgrade and language changes. Verify both languages, accessibility and content review, pass all [release checks](test-plan.md), and bring the README, requirements, specification, test plan and release notes up to date. Use one branch and PR per step in the [roadmap](TODO.md). Stop for review after every PR.
 
 ## Released product goals
 
