@@ -55,13 +55,27 @@ All choices are concept IDs in 57 exercises. Exercise `domains` and `transfer_do
 
 [LanguagePolicy](lib/l10n/language.dart) enables Spanish only in debug builds with `ABSTRA_SPANISH_PREVIEW=true`. System uses the primary device language, with Spanish for `es-*` in preview and English otherwise. Persist explicit choices under `abstra.language` and remove that preference for System. A locale change updates the existing router. Profile, release and default debug builds support only English, even on a Spanish device or with a stored Spanish choice. The Android 13+ [locale configuration](android/app/src/main/res/xml/locales_config.xml) lists only `en` until phase 6.
 
-The [Flutter splash](lib/features/splash/splash_screen.dart) paints a text-free mark. About contains the dev-Aatif and MIT credit. The five legacy feature directories listed in the [widget text check](test/l10n/hardcoded_text_test.dart) remain in English until phase 4 removes their routes and entry points. The bundled content remains English during interface testing.
+The [Flutter splash](lib/features/splash/splash_screen.dart) paints a text-free mark. About credits dev-Aatif, opens the full bundled [MIT notice](LICENSE) offline and links to Flutter’s package licenses. The Spanish preview identifies the translation as unofficial and keeps the original available. The five legacy feature directories listed in the [widget text check](test/l10n/hardcoded_text_test.dart) remain in English until phase 4 removes their routes and entry points.
 
-**Phase 2b** must first test the current foreign-key setting. Keep SQLite foreign keys disabled. When a pack drops a concept or exercise, mark it retired. Exclude retired items from practice, search and the library while keeping their history and mastery readable. Test the schema-8 upgrade and pack refresh with previously reviewed items. Prove overlay loading with three concepts and at least one exercise of each type.
+### Active sessions
 
-Store translations under `assets/packs/<pack>/i18n/es/`, mirroring source files. List each asset directory in `pubspec.yaml`. Overlays contain the source ID, source hash, translated text, ordered display labels where needed and review status. Keep exercise type, difficulty, canonical choice values and answers in the source. Localize concept-ID choices through the concept name. Preserve choice identity for grading, ordering and `choice_diagrams`.
+During phase 2b the daily preview continues to reflect current mastery. Opening daily or single-concept practice captures the source exercises for that visit. The controller owns the question index, shuffled or reordered source choices, response, confidence and feedback state. A saved review can refresh the preview without replacing the active plan. The view requests text by exercise ID and checks the hash against the pinned source. A language change updates that view and preserves the editable field. The daily planner still breaks ties using the English source name.
 
-Install overlays alongside the source in tables keyed by ID and locale. Return localized views from repositories. Bump the owning pack version on overlay changes. Keep the same round, source IDs and learning records through locale changes. **Phase 6** requires a glossary, full coverage and valid hashes. Enable Spanish in the app and add `es` to the Android locale list together. Mark machine drafts `review: pending` and list them in the PR. Only human reviewers may mark them reviewed.
+### Pack updates and schema 9
+
+The [migration](lib/core/database/content_schema_v9.dart) adds a `retired` flag to concepts and exercises. Existing rows start active. It adds `review_history.concept_name` and fills it from the existing concept before any pack update. New reviews capture the source name at save time. An orphan left by an older version can have a null name if its source was already deleted. Foreign keys remain disabled.
+
+The installer retires a pack’s old rows, reactivates incoming IDs in place, updates relationships, replaces translations for the incoming items and records the version in one transaction. Retired IDs keep their rows, mastery and history. Active views exclude retired concepts, their graph edges and exercises that reference them, including through distractors. History queries keep earlier observations. Progress totals count only active content. A failed update keeps the previous installed version and can retry at startup. First-install errors surface.
+
+### Spanish overlays
+
+[Core Reasoning 0.20.1](assets/packs/core-reasoning/manifest.yaml) lists mirrored files under `overlays.es`. Each file in [i18n/es](assets/packs/core-reasoning/i18n/es/) uses the corresponding source list key. Declare each asset directory in `pubspec.yaml`. The pilot covers three concepts and one exercise for each of the 11 types. The English sources and their IDs remain authoritative.
+
+Each row carries `id`, `source_hash`, `review` and translated text fields. [Source hashes](lib/core/content/content_overlay.dart) cover the full parsed English storage record, including its answers. The code decodes the payload, sorts map keys recursively, preserves list order and hashes the UTF-8 JSON with SHA-256. Use the [read-only hash tool](runbook.md#verify-a-translation) when checking changes. Ordered `choice_labels` and optional `choice_diagrams` correspond to the source choices by position. A translated concept name takes precedence for a concept-ID choice. Type, difficulty, answer keys and selection limits belong in the English source.
+
+The `concept_translations` and `exercise_translations` tables use the item ID and locale as a composite key. Repositories return localized display values while the English model remains available for grading and persistence. The [pilot test](test/core/content_overlay_test.dart) pins required IDs independently of the manifest. Missing or stale translations fall back to English in debug preview and log the item ID. Bump the owning pack version for every overlay change, including review status.
+
+**Phase 6** requires a glossary, full coverage and valid hashes. Enable Spanish in the app and add `es` to the Android locale list together. Mark machine drafts `review: pending` and list them in the PR. Only human reviewers may mark them reviewed.
 
 ## Adaptive training and workout state
 

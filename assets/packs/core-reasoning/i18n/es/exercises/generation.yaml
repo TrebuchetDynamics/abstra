@@ -1,0 +1,10 @@
+exercises:
+  - id: abstraction_generation_001
+    review: pending
+    source_hash: 0163157128bc5485a87b0264c9c1f6c9e7ccbd2e5b23fbe37ef2f910bffd3626
+    prompt: >-
+      Piensa en una tarea que repites al programar o en tu trabajo diario.
+      Diseña una abstracción que conserve la operación que necesitas y oculte los detalles que puedes dejar de lado.
+    explanation: >-
+      Identifica qué se repite, qué operación queda disponible y al menos un detalle que se puede ocultar sin riesgo.
+      Ponerle nombre a la tarea sin explicar qué se conserva deja la propuesta incompleta.

@@ -26,7 +26,7 @@ void main() {
 
     expect(
       await database.getInstalledContentPackVersion('core_reasoning'),
-      '0.20.0',
+      '0.20.1',
     );
     expect((await database.getConcept('base_rates'))?.name, 'Base Rates');
     expect((await database.getConcept('collider'))?.name, 'Collider');

@@ -39,6 +39,11 @@ class Exercise {
   final List<String> transferDomains;
   final Map<String, dynamic> payload;
   final String packId;
+  final Exercise? _source;
+  final Map<String, String> choiceLabels;
+
+  /// The controller always operates on this immutable English record.
+  Exercise get source => _source ?? this;
 
   const Exercise({
     required this.id,
@@ -54,8 +59,28 @@ class Exercise {
     this.transferDomains = const [],
     this.payload = const {},
     this.packId = 'core_reasoning',
-  })  : assert(primaryConceptIds.length > 0),
+  })  : _source = null,
+        choiceLabels = const {},
+        assert(primaryConceptIds.length > 0),
         assert(difficulty >= 1 && difficulty <= 5);
+
+  Exercise.localized(
+    Exercise source, {
+    required this.prompt,
+    required this.explanation,
+    required this.choiceLabels,
+    required this.payload,
+  })  : _source = source,
+        id = source.id,
+        type = source.type,
+        primaryConceptIds = source.primaryConceptIds,
+        secondaryConceptIds = source.secondaryConceptIds,
+        difficulty = source.difficulty,
+        domains = source.domains,
+        choices = source.choices,
+        answers = source.answers,
+        transferDomains = source.transferDomains,
+        packId = source.packId;
 
   factory Exercise.fromMap(Map<String, dynamic> map) {
     return Exercise(
@@ -117,6 +142,7 @@ class Exercise {
       requiresSelfAssessment || (choices.isNotEmpty && answers.isNotEmpty);
 
   Map<String, dynamic> toMap() {
+    if (_source != null) return _source.toMap();
     return {
       'id': id,
       'type': type.storageValue,

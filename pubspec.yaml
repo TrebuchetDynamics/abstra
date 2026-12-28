@@ -28,6 +28,7 @@ dependencies:
   path_provider: ^2.1.1
   
   # Utilities
+  crypto: ^3.0.7
   uuid: ^4.2.2
   yaml: ^3.1.3
   http: ^1.2.0
@@ -53,9 +54,13 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - LICENSE
+    - assets/licenses/mit_es.txt
     - assets/audio/
     - assets/packs/core-reasoning/
     - assets/packs/core-reasoning/exercises/
+    - assets/packs/core-reasoning/i18n/es/
+    - assets/packs/core-reasoning/i18n/es/exercises/
     - assets/packs/controlled-language/
     - assets/packs/controlled-language/exercises/
 

@@ -1,0 +1,11 @@
+exercises:
+  - id: opportunity_policy_001
+    review: pending
+    source_hash: 4a15bd4522866ec16da571fa6a2071a5474ad26c9d8eb1a0ad731856b9d35306
+    prompt: >-
+      Una ciudad destina su presupuesto de inversión a un estadio. Ya no le alcanza para renovar las tuberías de agua
+      con mayor riesgo de ruptura, que eran la mejor alternativa. ¿Cómo se llama el valor del proyecto que se descartó?
+    choice_labels: [Costo de oportunidad, Tasa base, Probabilidad]
+    explanation: >-
+      El costo de oportunidad del estadio es el valor de la mejor obra que ya no se puede hacer.
+      La probabilidad de que se rompa una tubería solo ayuda a estimar ese valor.

@@ -12,7 +12,7 @@ class DailyPracticeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final plan = ref.watch(dailySessionPlanProvider);
+    final plan = ref.watch(activeDailyPlanProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -32,7 +32,10 @@ class DailyPracticeScreen extends ConsumerWidget {
         ),
         error: (error, _) => Center(
           child: OutlinedButton(
-            onPressed: () => ref.invalidate(dailySessionPlanProvider),
+            onPressed: () {
+              ref.invalidate(dailySessionPlanProvider);
+              ref.invalidate(activeDailyPlanProvider);
+            },
             child: Text(context.l10n.retryDailyPractice),
           ),
         ),

@@ -158,7 +158,9 @@ class DailySessionPlanner {
         .toList(growable: false)
       ..sort((left, right) {
         final difficulty = left.difficulty.compareTo(right.difficulty);
-        return difficulty != 0 ? difficulty : left.name.compareTo(right.name);
+        return difficulty != 0
+            ? difficulty
+            : left.source.name.compareTo(right.source.name);
       });
     var newConceptsAdded = 0;
     for (final concept in unseen) {

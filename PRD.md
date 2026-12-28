@@ -6,6 +6,8 @@ On 2026-12-28 the owner accepted the concept-learning and content-pack work at [
 
 At that baseline, Abstra opens on an English concept library after onboarding. It has local practice, scheduled reviews, analytics and two bundled English packs. The [technical baseline](spec.md#verified-baseline) records that starting point. The workout below is the target for the next release.
 
+Phase 2b keeps the plan fixed during active practice. Saving an answer leaves the explanation on screen until the learner advances. A pack update can retire an item without erasing progress or locking its dependents. The Spanish preview includes three concepts and one exercise of each current type. The rest of the curriculum falls back to English during preview. Same-day resume after leaving the workout belongs to phase 4.
+
 ## Who it serves
 
 A reader can get a fluent answer from a chatbot in seconds. They still need to decide whether a number is plausible, hold an argument in mind and pick out a step to challenge. Abstra gives them a few minutes each day to practice making those judgments themselves.
@@ -55,7 +57,7 @@ Lead with recognition, discrimination, application and transfer averaged over co
 - Offer System, English and Español. System chooses Spanish for every `es-*` locale and English otherwise. Apply changes immediately, including during practice. Preserve mastery, reviews, levels and streaks across languages.
 - Localize the complete experience, including onboarding, errors, charts, dates, accessibility labels, drills and content. Only language names may appear in another language. Respect regional number conventions, ask again about ambiguous input and make search ignore case and accents.
 - Use natural Latin American Spanish appropriate for Mexico, consistent **tú**, sentence case, accents and Spanish punctuation. Adapt language exercises to Spanish ambiguity, voice and word choice. Check the intended answer and distractors in context.
-- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. Until phase 6, release builds offer System and English, use English on Spanish devices and advertise only English to Android. The [debug preview](runbook.md#preview-the-spanish-interface) exposes Español for interface testing. Enable Spanish in the app and in Android settings together at complete coverage in phase 6. Release requires human review of every Spanish item.
+- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. Until phase 6, release builds offer System and English, use English on Spanish devices and advertise only English to Android. The [debug preview](runbook.md#preview-the-spanish-interface) exposes Español for interface and pilot content testing. Enable Spanish in the app and in Android settings together at complete coverage in phase 6. Release requires human review of every Spanish item.
 
 ## Product boundaries
 

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/language.dart';
 import '../database/database_service.dart';
 import '../models/concept.dart';
 import '../models/concept_relationship.dart';
@@ -12,11 +13,13 @@ import 'mastery_repository.dart';
 import 'review_repository.dart';
 
 final conceptRepositoryProvider = Provider<ConceptRepository>((ref) {
-  return ConceptRepository(ref.watch(databaseServiceProvider));
+  return ConceptRepository(ref.watch(databaseServiceProvider),
+      locale: ref.watch(activeLocaleProvider).languageCode);
 });
 
 final exerciseRepositoryProvider = Provider<ExerciseRepository>((ref) {
-  return ExerciseRepository(ref.watch(databaseServiceProvider));
+  return ExerciseRepository(ref.watch(databaseServiceProvider),
+      locale: ref.watch(activeLocaleProvider).languageCode);
 });
 
 final masteryRepositoryProvider = Provider<MasteryRepository>((ref) {
@@ -28,7 +31,7 @@ final reviewRepositoryProvider = Provider<ReviewRepository>((ref) {
 });
 
 final reviewHistoryProvider = FutureProvider<List<ReviewResponse>>((ref) {
-  return ref.watch(reviewRepositoryProvider).getAll();
+  return ref.watch(reviewRepositoryProvider).getActive();
 });
 
 final conceptMasteryProvider =

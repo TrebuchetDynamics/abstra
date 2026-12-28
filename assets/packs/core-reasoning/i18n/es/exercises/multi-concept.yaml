@@ -1,0 +1,12 @@
+exercises:
+  - id: synthesis_product_workflow_001
+    review: pending
+    source_hash: 456437ee0e906c140b531671865704deef12a3e0d717dbd823697f859ddb232f
+    prompt: >-
+      Un equipo estudia reemplazar cinco formularios distintos por un solo proceso de registro reutilizable.
+      Para hacerlo tendría que aplazar su mejor proyecto alternativo. ¿Qué dos conceptos te ayudan a entender esta decisión?
+    choice_labels: [Abstracción, Costo de oportunidad, Sesgo de selección, Tasa base]
+    explanation: >-
+      La abstracción recoge lo que tienen en común los cinco formularios.
+      El costo de oportunidad refleja el valor del proyecto aplazado.
+      El sesgo de selección tendría que ver con quién entra en una muestra.

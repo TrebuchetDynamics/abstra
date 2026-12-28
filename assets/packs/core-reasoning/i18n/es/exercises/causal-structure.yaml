@@ -1,0 +1,12 @@
+exercises:
+  - id: causation_shared_driver_001
+    review: pending
+    source_hash: bec8cb03e36e7463a551de1882db75c20d77b25bee587137aed0241040d6465e
+    prompt: >-
+      Las ventas de helado (X) y los ahogamientos (Y) aumentan al mismo tiempo porque el calor (Z) favorece ambos.
+      ¿Qué diagrama explica por qué X no tiene que causar Y?
+    choice_labels: [Cadena, Causa común, Colisionador]
+    choice_diagrams: [X → Z → Y, X ← Z → Y, X → Z ← Y]
+    explanation: >-
+      El calor es la causa común de ambos cambios. Una cadena implicaría que vender más helados provoca el calor,
+      algo que el ejemplo no sostiene.

@@ -2,12 +2,14 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../content/content_overlay.dart';
 import '../content/content_pack.dart';
 import '../models/concept.dart';
 import '../models/concept_relationship.dart';
 import '../models/concept_mastery.dart';
 import '../models/exercise.dart';
 import '../models/review_response.dart';
+import 'content_schema_v9.dart';
 import 'seed_data.dart';
 
 final databaseServiceProvider = Provider<DatabaseService>((ref) {
@@ -18,7 +20,7 @@ class DatabaseService {
   Database? _db;
 
   static const String _dbName = 'ergo_main.db';
-  static const int _dbVersion = 8;
+  static const int _dbVersion = 9;
 
   Database get db {
     if (_db == null) throw Exception("Database not initialized");
@@ -119,6 +121,7 @@ class DatabaseService {
     await _createConceptMasteryTable(db);
     await _createReviewHistoryTable(db);
     await _createContentPackTable(db);
+    await addContentSchemaV9(db);
 
     // Hydrate the database with seed data
     await insertSeedData(db);
@@ -313,6 +316,9 @@ class DatabaseService {
       }
       await _createContentPackTable(db);
     }
+    if (oldVersion < 9) {
+      await addContentSchemaV9(db);
+    }
   }
 
   /// The magic DLC Engine: Attaches another SQLite DB and merges its contents into the main DB.
@@ -340,17 +346,12 @@ class DatabaseService {
     }
   }
 
-  Future<void> upsertConcept(Concept concept) async {
-    await db.insert(
-      'concepts',
-      concept.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
+  Future<void> upsertConcept(Concept concept) =>
+      db.transaction((txn) => _upsertSource(txn, 'concepts', concept.toMap()));
 
   Future<Concept?> getConcept(String id) async {
     final rows = await db.query(
-      'concepts',
+      'active_concepts',
       where: 'id = ?',
       whereArgs: [id],
       limit: 1,
@@ -359,7 +360,7 @@ class DatabaseService {
   }
 
   Future<List<Concept>> getConcepts() async {
-    final rows = await db.query('concepts', orderBy: 'difficulty, name');
+    final rows = await db.query('active_concepts', orderBy: 'difficulty, name');
     return rows.map(Concept.fromMap).toList(growable: false);
   }
 
@@ -375,7 +376,7 @@ class DatabaseService {
 
   Future<List<ConceptRelationship>> getConceptRelationships() async {
     final rows = await db.query(
-      'concept_relationships',
+      'active_relationships',
       orderBy: 'type, source_concept_id, target_concept_id',
     );
     return rows.map(ConceptRelationship.fromMap).toList(growable: false);
@@ -385,7 +386,7 @@ class DatabaseService {
     String conceptId,
   ) async {
     final rows = await db.query(
-      'concept_relationships',
+      'active_relationships',
       where: 'source_concept_id = ?',
       whereArgs: [conceptId],
       orderBy: 'type, target_concept_id',
@@ -397,7 +398,7 @@ class DatabaseService {
     String conceptId,
   ) async {
     final rows = await db.query(
-      'concept_relationships',
+      'active_relationships',
       where: 'source_concept_id = ? OR target_concept_id = ?',
       whereArgs: [conceptId, conceptId],
       orderBy: 'type, source_concept_id, target_concept_id',
@@ -424,7 +425,9 @@ class DatabaseService {
   }
 
   Future<List<ConceptMastery>> getConceptMasteries() async {
-    final rows = await db.query('concept_mastery', orderBy: 'concept_id');
+    final rows = await db.query('concept_mastery',
+        where: 'concept_id IN (SELECT id FROM active_concepts)',
+        orderBy: 'concept_id');
     return rows.map(ConceptMastery.fromMap).toList(growable: false);
   }
 
@@ -434,7 +437,8 @@ class DatabaseService {
   }) async {
     final rows = await db.query(
       'concept_mastery',
-      where: 'next_review_at IS NOT NULL AND next_review_at <= ?',
+      where: 'next_review_at IS NOT NULL AND next_review_at <= ? '
+          'AND concept_id NOT IN (SELECT id FROM concepts WHERE retired = 1)',
       whereArgs: [asOf.millisecondsSinceEpoch],
       orderBy: 'next_review_at, concept_id',
       limit: limit,
@@ -451,7 +455,12 @@ class DatabaseService {
     }
 
     await db.transaction((transaction) async {
-      await transaction.insert('review_history', response.toMap());
+      final names = await transaction.query('concepts',
+          columns: ['name'], where: 'id = ?', whereArgs: [response.conceptId]);
+      await transaction.insert('review_history', {
+        ...response.toMap(),
+        'concept_name': names.firstOrNull?['name'],
+      });
       await transaction.insert(
         'concept_mastery',
         mastery.toMap(),
@@ -478,39 +487,59 @@ class DatabaseService {
     return rows.map(ReviewResponse.fromMap).toList(growable: false);
   }
 
-  Future<void> upsertExercise(Exercise exercise) async {
-    await db.transaction((transaction) async {
-      await transaction.insert(
-        'exercises',
-        exercise.toMap(),
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-      await transaction.delete(
-        'exercise_concepts',
-        where: 'exercise_id = ?',
-        whereArgs: [exercise.id],
-      );
+  /// Active progress excludes retired exercises and concepts. The two
+  /// history queries above deliberately keep all historical observations.
+  Future<List<ReviewResponse>> getActiveReviewHistory() async {
+    final rows = await db.rawQuery('''
+      SELECT h.* FROM review_history h
+      JOIN active_concepts c ON c.id = h.concept_id
+      JOIN active_exercises e ON e.id = h.exercise_id
+      ORDER BY h.reviewed_at DESC, h.id DESC
+    ''');
+    return rows.map(ReviewResponse.fromMap).toList(growable: false);
+  }
 
-      for (final conceptId in exercise.primaryConceptIds) {
-        await transaction.insert('exercise_concepts', {
+  // Update in place. SQLite REPLACE deletes the old row, and an ID owned by
+  // another pack must fail the transaction instead of changing ownership.
+  Future<void> _upsertSource(
+    Transaction txn,
+    String table,
+    Map<String, Object?> values,
+  ) async {
+    final active = {...values, 'retired': 0};
+    final updated = await txn.update(
+      table,
+      active,
+      where: 'id = ? AND pack_id = ?',
+      whereArgs: [values['id'], values['pack_id']],
+    );
+    if (updated == 0) await txn.insert(table, active);
+  }
+
+  Future<void> upsertExercise(Exercise exercise) =>
+      db.transaction((txn) => _saveExercise(txn, exercise));
+
+  Future<void> _saveExercise(Transaction txn, Exercise exercise) async {
+    await _upsertSource(txn, 'exercises', exercise.toMap());
+    await txn.delete('exercise_concepts',
+        where: 'exercise_id = ?', whereArgs: [exercise.id]);
+    for (final entry in {
+      'primary': exercise.primaryConceptIds,
+      'secondary': exercise.secondaryConceptIds,
+    }.entries) {
+      for (final id in entry.value) {
+        await txn.insert('exercise_concepts', {
           'exercise_id': exercise.id,
-          'concept_id': conceptId,
-          'role': 'primary',
+          'concept_id': id,
+          'role': entry.key,
         });
       }
-      for (final conceptId in exercise.secondaryConceptIds) {
-        await transaction.insert('exercise_concepts', {
-          'exercise_id': exercise.id,
-          'concept_id': conceptId,
-          'role': 'secondary',
-        });
-      }
-    });
+    }
   }
 
   Future<Exercise?> getExercise(String id) async {
     final rows = await db.query(
-      'exercises',
+      'active_exercises',
       where: 'id = ?',
       whereArgs: [id],
       limit: 1,
@@ -520,7 +549,7 @@ class DatabaseService {
 
   Future<List<Exercise>> getExercises() async {
     final rows = await db.query(
-      'exercises',
+      'active_exercises',
       orderBy: 'difficulty, id',
     );
     return rows.map(Exercise.fromMap).toList(growable: false);
@@ -529,13 +558,58 @@ class DatabaseService {
   Future<List<Exercise>> getExercisesForConcept(String conceptId) async {
     final rows = await db.rawQuery('''
       SELECT exercises.*
-      FROM exercises
+      FROM active_exercises exercises
       INNER JOIN exercise_concepts
         ON exercise_concepts.exercise_id = exercises.id
       WHERE exercise_concepts.concept_id = ?
       ORDER BY exercises.difficulty, exercises.id
     ''', [conceptId]);
     return rows.map(Exercise.fromMap).toList(growable: false);
+  }
+
+  Future<Map<String, ContentOverlay>> getConceptOverlays(String locale,
+          {String? id}) =>
+      _getOverlays('concept', locale, id);
+
+  Future<Map<String, ContentOverlay>> getExerciseOverlays(String locale,
+          {String? id}) =>
+      _getOverlays('exercise', locale, id);
+
+  Future<Map<String, ContentOverlay>> _getOverlays(
+      String entity, String locale, String? id) async {
+    final rows = await db.rawQuery('''
+      SELECT ${entity}_id AS item_id, locale, source_hash, review, fields
+      FROM ${entity}_translations WHERE locale = ?
+      ${id == null ? '' : 'AND ${entity}_id = ?'}
+    ''', [locale, if (id != null) id]);
+    return {
+      for (final row in rows)
+        row['item_id'] as String: ContentOverlay.fromMap(row)
+    };
+  }
+
+  Future<void> _replaceOverlays(
+    Transaction txn,
+    String packId,
+    String entity,
+    Set<String> incomingIds,
+    List<ContentOverlay> overlays,
+  ) async {
+    // Keep translations of retired items for historical lookup. An item
+    // that returns gets only the current edition's translations.
+    await txn.delete('${entity}_translations',
+        where:
+            '${entity}_id IN (SELECT id FROM ${entity}s WHERE pack_id = ? AND retired = 0)',
+        whereArgs: [packId]);
+    for (final overlay in overlays) {
+      if (!incomingIds.contains(overlay.id)) {
+        throw ArgumentError('Overlay outside pack $packId: ${overlay.id}');
+      }
+      await txn.insert('${entity}_translations', {
+        '${entity}_id': overlay.id,
+        ...overlay.toMap(),
+      });
+    }
   }
 
   Future<void> installContentPack(ContentPack pack) async {
@@ -550,105 +624,30 @@ class DatabaseService {
           'Every content item must belong to the manifest pack');
     }
 
-    await db.transaction((transaction) async {
-      Future<void> upsertById(
-        String table,
-        Map<String, dynamic> values,
-      ) async {
-        final updated = await transaction.update(
-          table,
-          values,
-          where: 'id = ?',
-          whereArgs: [values['id']],
-        );
-        if (updated == 0) {
-          await transaction.insert(table, values);
-        }
+    await db.transaction((txn) async {
+      // Only incoming IDs are reactivated. Readers see the previous pack
+      // until the source, relationships, overlays and version all commit.
+      for (final table in ['concepts', 'exercises']) {
+        await txn.update(table, {'retired': 1},
+            where: 'pack_id = ?', whereArgs: [packId]);
       }
-
-      final existingConceptRows = await transaction.query(
-        'concepts',
-        columns: ['id'],
-        where: 'pack_id = ?',
-        whereArgs: [packId],
-      );
-      final existingConceptIds =
-          existingConceptRows.map((row) => row['id'] as String).toSet();
-      final incomingConceptIds =
-          pack.concepts.map((concept) => concept.id).toSet();
-
-      final existingExerciseRows = await transaction.query(
-        'exercises',
-        columns: ['id'],
-        where: 'pack_id = ?',
-        whereArgs: [packId],
-      );
-      final existingExerciseIds =
-          existingExerciseRows.map((row) => row['id'] as String).toSet();
-      final incomingExerciseIds =
-          pack.exercises.map((exercise) => exercise.id).toSet();
-
       for (final concept in pack.concepts) {
-        await upsertById('concepts', concept.toMap());
+        await _upsertSource(txn, 'concepts', concept.toMap());
       }
-
       for (final exercise in pack.exercises) {
-        await upsertById('exercises', exercise.toMap());
-        await transaction.delete(
-          'exercise_concepts',
-          where: 'exercise_id = ?',
-          whereArgs: [exercise.id],
-        );
-        for (final conceptId in exercise.primaryConceptIds) {
-          await transaction.insert('exercise_concepts', {
-            'exercise_id': exercise.id,
-            'concept_id': conceptId,
-            'role': 'primary',
-          });
-        }
-        for (final conceptId in exercise.secondaryConceptIds) {
-          await transaction.insert('exercise_concepts', {
-            'exercise_id': exercise.id,
-            'concept_id': conceptId,
-            'role': 'secondary',
-          });
-        }
+        await _saveExercise(txn, exercise);
       }
 
-      for (final staleId
-          in existingExerciseIds.difference(incomingExerciseIds)) {
-        await transaction.delete(
-          'exercise_concepts',
-          where: 'exercise_id = ?',
-          whereArgs: [staleId],
-        );
-        await transaction.delete(
-          'exercises',
-          where: 'id = ? AND pack_id = ?',
-          whereArgs: [staleId, packId],
-        );
-      }
-
-      await transaction.delete(
-        'concept_relationships',
-        where: 'pack_id = ?',
-        whereArgs: [packId],
-      );
+      await txn.delete('concept_relationships',
+          where: 'pack_id = ?', whereArgs: [packId]);
       for (final relationship in pack.relationships) {
-        await transaction.insert(
-          'concept_relationships',
-          relationship.toMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        await txn.insert('concept_relationships', relationship.toMap());
       }
 
-      for (final staleId in existingConceptIds.difference(incomingConceptIds)) {
-        await transaction.delete(
-          'concepts',
-          where: 'id = ? AND pack_id = ?',
-          whereArgs: [staleId, packId],
-        );
-      }
+      await _replaceOverlays(txn, packId, 'concept',
+          pack.concepts.map((item) => item.id).toSet(), pack.conceptOverlays);
+      await _replaceOverlays(txn, packId, 'exercise',
+          pack.exercises.map((item) => item.id).toSet(), pack.exerciseOverlays);
 
       final manifestValues = {
         'id': packId,
@@ -658,7 +657,9 @@ class DatabaseService {
         'locale': pack.manifest.locale,
         'installed_at': DateTime.now().millisecondsSinceEpoch,
       };
-      await upsertById('content_packs', manifestValues);
+      final updated = await txn.update('content_packs', manifestValues,
+          where: 'id = ?', whereArgs: [packId]);
+      if (updated == 0) await txn.insert('content_packs', manifestValues);
     });
   }
 

@@ -1,0 +1,14 @@
+exercises:
+  - id: opportunity_cost_ordering_001
+    review: pending
+    source_hash: c565ee93f5365ad12070d8dcc8481a96f12259e120b862e3018f6302aaa7b513
+    prompt: Ordena los pasos para identificar el costo de oportunidad de una decisión.
+    choice_labels:
+      - Señala la alternativa de mayor valor a la que renuncias
+      - Identifica las alternativas viables que se excluyen entre sí
+      - Compara tu decisión con esa alternativa
+      - Estima el valor de cada alternativa
+    explanation: >-
+      Primero identifica qué otras opciones eran posibles y estima su valor.
+      Después elige la mejor de las descartadas y compárala con tu decisión.
+      Sumar sus valores exageraría el costo, porque las opciones se excluyen entre sí.

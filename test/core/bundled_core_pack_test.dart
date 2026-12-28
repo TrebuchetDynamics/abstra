@@ -14,6 +14,10 @@ void main() {
     final pack = const ContentPackParser().parse(
       manifestYaml: manifestYaml,
       conceptsYaml: read('$root/concepts.yaml'),
+      overlayYamls: {
+        for (final path in manifest['overlays']['es'] as YamlList)
+          'i18n/es/$path': read('$root/i18n/es/$path'),
+      },
       relationshipsYaml: read('$root/relationships.yaml'),
       exerciseYamls: exercisePaths
           .map((path) => read('$root/$path'))

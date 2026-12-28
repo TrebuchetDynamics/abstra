@@ -13,6 +13,9 @@ class Concept {
   final List<String> applications;
   final List<String> tags;
   final String packId;
+  final Concept? _source;
+
+  Concept get source => _source ?? this;
 
   const Concept({
     required this.id,
@@ -27,10 +30,13 @@ class Concept {
     this.applications = const [],
     this.tags = const [],
     this.packId = 'core_reasoning',
-  }) : assert(difficulty >= 1 && difficulty <= 5);
+    Concept? source,
+  })  : _source = source,
+        assert(difficulty >= 1 && difficulty <= 5);
 
-  factory Concept.fromMap(Map<String, dynamic> map) {
+  factory Concept.fromMap(Map<String, dynamic> map, {Concept? source}) {
     return Concept(
+      source: source,
       id: map['id'] as String,
       name: map['name'] as String,
       domains: List<String>.from(jsonDecode(map['domains'] as String)),
@@ -48,6 +54,7 @@ class Concept {
   }
 
   Map<String, dynamic> toMap() {
+    if (_source != null) return _source.toMap();
     return {
       'id': id,
       'name': name,

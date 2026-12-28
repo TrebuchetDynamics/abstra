@@ -14,13 +14,15 @@ The [bilingual mental gym](PRD.md) is the active objective. Use separate branche
 - [x] Add paired ARBs, `gen-l10n`, localized labels and the [widget text check](test/l10n/hardcoded_text_test.dart). Supply every new interface message in both languages.
 - [x] Persist language changes, fold accents and case in search, and keep Spanish [debug-only](runbook.md#preview-the-spanish-interface). Release builds and Android list only English as a supported language.
 - [x] Replace the old splash with a text-free mark and credit dev-Aatif and the MIT license in About.
-- [ ] Review and merge the interface PR before opening 2b.
+- [x] Review and merge [PR #2](https://github.com/TrebuchetDynamics/abstra/pull/2) before opening 2b.
 
 ## Phase 2b — Translation overlays and data safety
 
-- [ ] Verify with a test that SQLite foreign keys are disabled. Leave them disabled. Retire removed pack items, hide them from practice, search and the library, and keep mastery and history readable.
-- [ ] Migrate a populated schema-8 fixture. Add versioned, hashed overlays and localized repositories using the same source IDs and choice identities. Prove the format with three concepts and at least one exercise of each type. Defer bulk translation to phase 6.
-- [ ] Test a pack refresh that drops a reviewed exercise and a language switch during practice. Reopen the database and check that grading and progress are intact.
+- [x] Reproduce the daily restart and single-concept refresh bugs with the real providers. Pin the original exercises while the route is open. Keep answers, typed text, ratings and explanations during language changes.
+- [x] Bundle the original MIT notice, add the package license page and use “Software” in Spanish.
+- [x] Confirm foreign keys are off. Keep them off. Test [schema 8 to 9](test/core/schema_8_upgrade_test.dart), rollback, retirement, reactivation and reopening with saved progress.
+- [x] Install hashed overlays in the same transaction as the source. Verify three Spanish concepts and all 11 current exercise types in the [pilot](test/core/content_overlay_test.dart). All 14 translations await human review.
+- [ ] Review [PR #3](https://github.com/TrebuchetDynamics/abstra/pull/3) before starting phase 3.
 
 ## Later phases in order
 
