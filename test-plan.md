@@ -42,6 +42,16 @@ The [first cleanup commit](https://github.com/TrebuchetDynamics/abstra/commit/b8
 - Check [13 Spanish routes](test/l10n/spanish_layout_test.dart) with disposable fixtures, dark mode, reduced motion, a 360 dp width and 200% text size. This tests layout and controls. Full workout semantics and human review remain later gates.
 - Build a release APK with the preview define deliberately set. Confirm Android advertises only English. On a Spanish device verify English onboarding, library and Settings, with only System and English in the picker. In phase 6 update the release expectations and Android configuration together.
 
+## Phase 2b storage and practice checks
+
+- [Session stability](test/features/practice/session_stability_test.dart) uses a disposable database with the real plan and controller providers. Answer the first question, refresh the source and advance. Check that the original second question appears and each answer is recorded once per primary concept.
+- [Language switches](test/features/practice/practice_language_switch_test.dart) exercise the router, repositories and session providers together. Inspect typed text and the cursor, confidence, selected and ordered choices, graph labels, causal diagrams, feedback and multi-concept grading. Check System and explicit choices, including the release policy on an `es-MX` device.
+- [Offline notices](test/features/settings/offline_license_test.dart) compare the license bytes against `LICENSE` and open the MIT notice and Flutter’s package license page in both languages.
+- [Foreign keys](test/core/database_foreign_keys_test.dart) verifies the declarations and disabled enforcement. [Upgrade tests](test/core/schema_8_upgrade_test.dart) compare every original column across all 13 tables of an on-disk schema 8 fixture. Check old quiz and review data again after pack refresh, retirement, reactivation and reopening. One test deliberately aborts the name backfill and verifies rollback before retrying. Its SQLite diagnostic is expected.
+- [Retirement tests](test/core/retired_content_test.dart) cover the library, planner, practice, search, graph, skill tree, prerequisites and progress. Historical names and mastery remain available after removal and reactivation.
+- [Overlay validation](test/core/content_overlay_test.dart) requires every pilot ID, matching source hashes, distinct labels, unchanged answer identities and valid diagrams. [Installation tests](test/core/overlay_installation_test.dart) interrupt writes after source changes, check the previous version and retry. Test missing and stale fallback with logged IDs.
+- For an Android update check, answer one question on the schema 8 release and install the new APK over it on a disposable device. Verify the existing review and mastery. Start a new daily session, record the first two planned topics, answer once and wait for refresh. Check the explanation, then advance and verify the second topic and a single added review.
+
 ## Risk-based scenarios
 
 | Existing coverage | Evidence in the suite |
@@ -58,9 +68,8 @@ These are acceptance checks to add or perform. The baseline run does not establi
 
 | Phase | Checks and expected results |
 | --- | --- |
-| 2b–5 · Upgrades | Open a disposable schema-8 database with realistic concepts, exercises, mastery, rated and unrated reviews, quiz attempts and answer logs. Upgrade, refresh a pack, close and reopen. Compare original IDs, values and counts. Exercise each subsequent migration and a fresh install. Test failed installs without erasing progress. |
-| 2b · Data safety | Confirm foreign keys are off and remain off. Drop a reviewed exercise and concept in a pack update. Retired records must disappear from practice, search and the library, with mastery and reviews still readable. Switch languages during practice without losing position or progress. |
-| 2b and 6 · Overlays | Start with three concepts and at least one exercise per type. Verify IDs, English source hashes, label counts, distinct labels and source order. Test localized concept choices, ordering, diagram lookups, pack version changes and identical grading. In phase 6 require full coverage, list all pending reviews and check adapted language exercises. |
+| 3–5 · Upgrades | Exercise each subsequent migration from the populated schema 8 fixture and the previous version. Also test a fresh install, pack refresh, rollback and reopening. |
+| 6 · Overlays | Expand the required pilot IDs to every source record in every pack. List pending reviews and verify that adapted language exercises retain the intended answer and plausible distractors. |
 | 3 · Selection | With a fixed clock and seed, confirm rising and falling difficulty, 14-day exclusion with fallback, least recent use and domain tie-breaking. Check the weakest exposed concept, a fresh profile, limited choices, deterministic plans and seven Standard rounds. |
 | 3 · Scores | Compare correct answers at 5 seconds and 5 minutes, including typed explanations. Vary confidence on both passes and misses. Mastery must be identical. Compare Brier backfill with new ratings, skipping nulls. A correct 75% rating contributes 0.0625 and a miss contributes 0.5625. Check 19 versus 20 rated answers and multi-concept submissions. |
 | 4 · Workout | Verify 5/7/10 migration, round order and fallback, same-day restart, exactly one save per completed round, no premature reveal, completion and streak behavior. Confirm legacy navigation is gone and old data remains readable. |
