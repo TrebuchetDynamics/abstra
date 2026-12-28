@@ -1,0 +1,14 @@
+exercises:
+  - id: probability_counterexample_001
+    review: pending
+    source_hash: 7c5fd20981c28af0007bbf8067c6518643cd5ece30f0e0abab105375a9e6b5b3
+    prompt: >-
+      ¿En qué caso se asignan probabilidades sin justificación?
+      Caso A: Hay una posibilidad entre cinco de que el proveedor no entregue el viernes.
+      Caso B: La demanda puede subir o no subir, así que las dos opciones son igual de probables.
+      Caso C: El 60 % de los lanzamientos similares superó la meta.
+      Caso D: El modelo asigna distintos pesos a varios resultados.
+    choice_labels: [Caso A, Caso B, Caso C, Caso D]
+    explanation: >-
+      En el caso B se da por hecho que dos posibilidades tienen el mismo peso solo porque son dos.
+      En el caso C, en cambio, el porcentaje resume lo que ocurrió en lanzamientos anteriores.

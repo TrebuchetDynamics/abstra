@@ -55,6 +55,29 @@ final languageProvider =
   );
 });
 
+/// The app and content repositories resolve System through the same policy.
+final activeLocaleProvider = Provider<Locale>((ref) {
+  final policy = ref.watch(languagePolicyProvider);
+  final selection = ref.watch(languageProvider).locale;
+  if (selection != null) return selection;
+  if (!policy.spanishEnabled) return const Locale('en');
+
+  final binding = WidgetsBinding.instance;
+  final observer = _LocaleObserver(ref.invalidateSelf);
+  binding.addObserver(observer);
+  ref.onDispose(() => binding.removeObserver(observer));
+  return policy.resolve(
+      binding.platformDispatcher.locales, policy.supportedLocales);
+});
+
+class _LocaleObserver with WidgetsBindingObserver {
+  _LocaleObserver(this.onChanged);
+  final VoidCallback onChanged;
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => onChanged();
+}
+
 class LanguageController extends StateNotifier<AppLanguage> {
   LanguageController(this.policy, AppLanguage initial)
       : super(policy.available(initial));

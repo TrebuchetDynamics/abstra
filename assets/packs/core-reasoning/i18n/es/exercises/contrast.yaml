@@ -1,0 +1,11 @@
+exercises:
+  - id: opportunity_business_001
+    review: pending
+    source_hash: 54bd111ce338f5965081e3b269827828ea119f88b9376500c91b98907896d97f
+    prompt: >-
+      Una fábrica dedica su única línea libre al producto A y por eso no puede fabricar el producto B, que deja más ganancias.
+      ¿Qué concepto describe las ganancias a las que renuncia?
+    choice_labels: [Costo de oportunidad, Probabilidad]
+    explanation: >-
+      Las ganancias de B representan el valor de la mejor alternativa descartada.
+      La probabilidad indicaría qué tan factible es un resultado, no cuánto vale lo que se dejó de producir.

@@ -11,7 +11,7 @@ void main() {
     );
 
     expect(pack.manifest.id, 'core_reasoning');
-    expect(pack.manifest.version, '0.20.0');
+    expect(pack.manifest.version, '0.20.1');
     expect(pack.concepts, hasLength(50));
     expect(pack.exercises, hasLength(352));
     expect(

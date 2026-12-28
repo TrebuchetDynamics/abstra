@@ -1,0 +1,10 @@
+exercises:
+  - id: abstraction_graph_001
+    review: pending
+    source_hash: bd7bb9c6ca8aca03b872f373d21c356f44c8c9beba8962171a60bd71539c6cf7
+    prompt: ¿Qué concepto completa el diagrama?
+    choice_labels: [Probabilidad, Abstracción, Costo de oportunidad]
+    graph_template: Detalles que se repiten → ? → Representación reutilizable
+    explanation: >-
+      La abstracción conserva la estructura que puedes volver a usar sin repetir cada detalle.
+      La probabilidad sirve para expresar incertidumbre y aquí no se comparan resultados posibles.

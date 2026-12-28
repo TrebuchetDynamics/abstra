@@ -1,3 +1,4 @@
+import 'package:ergo/core/content/content_overlay.dart';
 import 'package:ergo/core/database/database_service.dart';
 import 'package:ergo/core/models/concept.dart';
 import 'package:ergo/core/models/concept_mastery.dart';
@@ -56,6 +57,11 @@ final _relationships = [
 ];
 
 class _PracticeDatabase extends MockDatabaseService {
+  @override
+  Future<Map<String, ContentOverlay>> getExerciseOverlays(String locale,
+          {String? id}) async =>
+      {};
+
   @override
   Future<ConceptMastery?> getConceptMastery(String conceptId) async => _mastery;
 

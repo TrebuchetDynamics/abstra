@@ -3,6 +3,9 @@ import 'exercise.dart';
 class ReviewResponse {
   final String exerciseId;
   final String conceptId;
+
+  /// Source name at review time. Older orphan records may lack a name.
+  final String? conceptName;
   final ExerciseType exerciseType;
   final String domain;
   final int exerciseDifficulty;
@@ -14,6 +17,7 @@ class ReviewResponse {
   ReviewResponse({
     required this.exerciseId,
     required this.conceptId,
+    this.conceptName,
     required this.exerciseType,
     required this.domain,
     required this.exerciseDifficulty,
@@ -29,6 +33,7 @@ class ReviewResponse {
     return ReviewResponse(
       exerciseId: map['exercise_id'] as String,
       conceptId: map['concept_id'] as String,
+      conceptName: map['concept_name'] as String?,
       exerciseType: ExerciseType.fromStorage(map['exercise_type'] as String),
       domain: map['domain'] as String,
       exerciseDifficulty: map['exercise_difficulty'] as int,
@@ -47,6 +52,7 @@ class ReviewResponse {
     return {
       'exercise_id': exerciseId,
       'concept_id': conceptId,
+      if (conceptName != null) 'concept_name': conceptName,
       'exercise_type': exerciseType.storageValue,
       'domain': domain,
       'exercise_difficulty': exerciseDifficulty,

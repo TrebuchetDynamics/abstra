@@ -1,6 +1,6 @@
 id: core_reasoning
 name: Core Reasoning
-version: 0.20.0
+version: 0.20.1
 schema_version: 1
 locale: en
 concepts: concepts.yaml
@@ -28,3 +28,17 @@ exercises:
   - exercises/logic-deepening.yaml
   - exercises/probability-deepening.yaml
   - exercises/quantitative-deepening.yaml
+overlays:
+  es:
+    - concepts.yaml
+    - exercises/recognition.yaml
+    - exercises/contrast.yaml
+    - exercises/transfer.yaml
+    - exercises/generation.yaml
+    - exercises/multi-concept.yaml
+    - exercises/explanation.yaml
+    - exercises/counterexample.yaml
+    - exercises/ordering.yaml
+    - exercises/causal-structure.yaml
+    - exercises/graph-completion.yaml
+    - exercises/application.yaml

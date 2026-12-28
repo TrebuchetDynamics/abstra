@@ -1,0 +1,30 @@
+concepts:
+  - id: abstraction
+    review: pending
+    source_hash: ff295748f1053599395c0ed3a41ad665695e3af037d5326daf5a8cb60944e425
+    name: Abstracción
+    summary: Una representación que conserva la estructura importante y deja fuera los detalles que no hacen falta.
+    intuition: Una buena abstracción te permite manejar menos elementos a la vez sin perder lo esencial.
+    canonical_example: Un mapa del metro muestra las estaciones y las conexiones sin reproducir las distancias exactas entre ellas.
+    why_it_happens: Como nuestra atención es limitada, necesitamos representaciones más sencillas para razonar sobre problemas complejos.
+    common_mistake: Suponer que un modelo diseñado para una tarea concreta describe la realidad por completo.
+
+  - id: probability
+    review: pending
+    source_hash: 0f0bcdac6f3681ac0cd4d5970f4c64f2673e5cdbb37fcfe858c6ae6ad9232ca5
+    name: Probabilidad
+    summary: Una forma de expresar con números la incertidumbre sobre los posibles resultados.
+    intuition: La probabilidad te ayuda a distinguir qué puede pasar y cuánto respaldo tiene cada posibilidad con los datos disponibles.
+    canonical_example: Un pronóstico que indica un 30 % de probabilidad de lluvia deja abierta la posibilidad de que llueva o de que no llueva.
+    why_it_happens: La información incompleta y la variación de los procesos limitan lo que podemos predecir.
+    common_mistake: Tomar una probabilidad como garantía de lo que va a pasar en un caso concreto.
+
+  - id: opportunity_cost
+    review: pending
+    source_hash: a90c1819732ee2456f3224c25b839d2c83989006780146929e1615de4fe504c9
+    name: Costo de oportunidad
+    summary: El valor de la mejor alternativa a la que renuncias cuando tomas una decisión.
+    intuition: Para saber cuánto te cuesta usar un recurso escaso, piensa qué otra cosa podrías hacer con él.
+    canonical_example: Si trabajas horas extra una tarde, además del esfuerzo, te cuesta lo que habrías ganado al dedicar esa tarde a tu mejor alternativa.
+    why_it_happens: Cuando dos actividades son incompatibles, el tiempo, el dinero o la atención que dedicas a una dejan de estar disponibles para la otra.
+    common_mistake: Contar solo lo que pagas y pasar por alto aquello a lo que renuncias.

@@ -88,17 +88,28 @@ class PracticeSessionView extends ConsumerWidget {
       );
     }
 
-    final exercise = state.currentExercise;
+    final source = state.currentExercise;
+    final text = ref.watch(practiceDisplayProvider(source));
     final names = ref.watch(practiceChoiceNamesProvider);
-    if (names.hasError) {
-      return _PracticeLoadError(
-          onRetry: () => ref.invalidate(conceptsProvider));
+    if (names.hasError || text.hasError) {
+      return _PracticeLoadError(onRetry: () {
+        ref.invalidate(conceptsProvider);
+        ref.invalidate(practiceDisplayProvider(source));
+      });
     }
-    if (!names.hasValue) {
+    if (!source.requiresSelfAssessment && (!names.hasValue || !text.hasValue)) {
       return const Center(child: CircularProgressIndicator());
     }
-    String display(String source) =>
-        names.requireValue[source] ?? context.l10n.choiceLabel(source);
+    // Keep the editable field mounted during a locale change.
+    final exercise = text.valueOrNull ?? source;
+    final translatedNames = exercise.choiceLabels.isEmpty
+        ? const <String, String>{}
+        : ref.watch(translatedConceptNamesProvider);
+    String display(String value) =>
+        translatedNames[value] ??
+        exercise.choiceLabels[value] ??
+        names.valueOrNull?[value] ??
+        context.l10n.choiceLabel(value);
     return Column(
       children: [
         _ProgressHeader(state: state),
@@ -167,6 +178,7 @@ class PracticeSessionView extends ConsumerWidget {
                     ],
                     if (exercise.requiresSelfAssessment)
                       _FreeResponseInput(
+                        key: ValueKey(exercise.id),
                         exercise: exercise,
                         response: state.freeResponse,
                         enabled: !state.answerRevealed,
@@ -175,6 +187,7 @@ class PracticeSessionView extends ConsumerWidget {
                     else if (exercise.requiresOrdering)
                       _OrderingInteraction(
                         items: state.orderedChoices,
+                        display: display,
                         enabled: !state.answerRevealed,
                         onMove: controller.moveOrderedChoice,
                       )
@@ -484,11 +497,13 @@ class _GraphCompletionPrompt extends StatelessWidget {
 
 class _OrderingInteraction extends StatelessWidget {
   final List<String> items;
+  final String Function(String) display;
   final bool enabled;
   final void Function(String item, int offset) onMove;
 
   const _OrderingInteraction({
     required this.items,
+    required this.display,
     required this.enabled,
     required this.onMove,
   });
@@ -508,6 +523,7 @@ class _OrderingInteraction extends StatelessWidget {
         const SizedBox(height: 10),
         ...items.indexed.map((entry) {
           final (index, item) = entry;
+          final label = display(item);
           return Card(
             key: ValueKey('ordering-$item'),
             margin: const EdgeInsets.only(bottom: 10),
@@ -522,7 +538,7 @@ class _OrderingInteraction extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      item,
+                      label,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -534,7 +550,7 @@ class _OrderingInteraction extends StatelessWidget {
                           minWidth: 48,
                           minHeight: 48,
                         ),
-                        tooltip: context.l10n.moveUp(item),
+                        tooltip: context.l10n.moveUp(label),
                         onPressed: enabled && index > 0
                             ? () => onMove(item, -1)
                             : null,
@@ -545,7 +561,7 @@ class _OrderingInteraction extends StatelessWidget {
                           minWidth: 48,
                           minHeight: 48,
                         ),
-                        tooltip: context.l10n.moveDown(item),
+                        tooltip: context.l10n.moveDown(label),
                         onPressed: enabled && index < items.length - 1
                             ? () => onMove(item, 1)
                             : null,
@@ -570,6 +586,7 @@ class _FreeResponseInput extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   const _FreeResponseInput({
+    super.key,
     required this.exercise,
     required this.response,
     required this.enabled,

@@ -8,6 +8,8 @@ class ReviewRepository {
 
   Future<List<ReviewResponse>> getAll() => database.getReviewHistoryAll();
 
+  Future<List<ReviewResponse>> getActive() => database.getActiveReviewHistory();
+
   Future<List<ReviewResponse>> getForConcept(String conceptId) =>
       database.getReviewHistory(conceptId);
 }

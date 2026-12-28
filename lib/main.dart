@@ -22,7 +22,8 @@ void main() async {
   await dbService.init();
   await BundledCurriculumBootstrapper(
     database: dbService,
-    loader: BundledContentPackLoader(bundle: rootBundle),
+    loader: BundledContentPackLoader(
+        bundle: rootBundle, preview: LanguagePolicy.current.spanishEnabled),
   ).ensureInstalled();
 
   final language = await LanguageController.readPreference();
@@ -51,7 +52,7 @@ class AbstraApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: languages.supportedLocales,
       localeListResolutionCallback: languages.resolve,
-      locale: ref.watch(languageProvider).locale,
+      locale: ref.watch(activeLocaleProvider),
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF6200EE),

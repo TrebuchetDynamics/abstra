@@ -3,6 +3,7 @@ import 'package:yaml/yaml.dart';
 import '../models/concept.dart';
 import '../models/concept_relationship.dart';
 import '../models/exercise.dart';
+import 'content_overlay.dart';
 import 'content_pack.dart';
 
 class ContentPackParser {
@@ -12,6 +13,7 @@ class ContentPackParser {
 
   ContentPackManifest parseManifest(String manifestYaml) {
     final map = _document(manifestYaml, 'manifest');
+    final overlays = _map(map['overlays'] ?? const {}, 'manifest.overlays');
     final manifest = ContentPackManifest(
       id: _requiredString(map, 'id', 'manifest'),
       name: _requiredString(map, 'name', 'manifest'),
@@ -21,6 +23,10 @@ class ContentPackParser {
       conceptsFile: _optionalString(map, 'concepts') ?? 'concepts.yaml',
       relationshipsFile:
           _optionalString(map, 'relationships') ?? 'relationships.yaml',
+      overlayFiles: {
+        for (final entry in overlays.entries)
+          entry.key: _stringList(entry.value, 'manifest.overlays.${entry.key}'),
+      },
       exerciseFiles: _stringList(
         map['exercises'],
         'manifest.exercises',
@@ -33,6 +39,16 @@ class ContentPackParser {
         'expected $supportedSchemaVersion',
       );
     }
+    final sources = {manifest.conceptsFile, ...manifest.exerciseFiles};
+    for (final entry in manifest.overlayFiles.entries) {
+      if (entry.key == manifest.locale ||
+          !RegExp(r'^[a-z]{2}$').hasMatch(entry.key) ||
+          entry.value.toSet().length != entry.value.length ||
+          !entry.value.every(sources.contains)) {
+        throw FormatException(
+            'Invalid overlay locale or source path: ${entry.key}');
+      }
+    }
     return manifest;
   }
 
@@ -41,6 +57,8 @@ class ContentPackParser {
     required String conceptsYaml,
     required String relationshipsYaml,
     required List<String> exerciseYamls,
+    Map<String, String> overlayYamls = const {},
+    bool preview = false,
   }) {
     final manifest = parseManifest(manifestYaml);
 
@@ -89,7 +107,8 @@ class ContentPackParser {
     }).toList(growable: false);
 
     final exercises = <Exercise>[];
-    for (final document in exerciseYamls) {
+    final exerciseFiles = <String, String>{};
+    for (final (index, document) in exerciseYamls.indexed) {
       final rows = _requiredList(
         _document(document, 'exercises'),
         'exercises',
@@ -98,8 +117,12 @@ class ContentPackParser {
       for (final value in rows) {
         final row = _map(value, 'exercise');
         final conceptMap = _map(row['concepts'], 'exercise.concepts');
+        final id = _requiredString(row, 'id', 'exercise');
+        if (index < manifest.exerciseFiles.length) {
+          exerciseFiles[id] = manifest.exerciseFiles[index];
+        }
         exercises.add(Exercise(
-          id: _requiredString(row, 'id', 'exercise'),
+          id: id,
           type: ExerciseType.fromStorage(
             _requiredString(row, 'type', 'exercise'),
           ),
@@ -139,7 +162,58 @@ class ContentPackParser {
       }
     }
 
+    final conceptsById = {for (final c in concepts) c.id: c};
+    final exercisesById = {for (final e in exercises) e.id: e};
+    if (concepts.length != conceptsById.length ||
+        exercises.length != exercisesById.length) {
+      throw const FormatException('Duplicate concept or exercise ID');
+    }
+
+    final conceptOverlays = <ContentOverlay>[];
+    final exerciseOverlays = <ContentOverlay>[];
+    for (final entry in manifest.overlayFiles.entries) {
+      for (final file in entry.value) {
+        final path = 'i18n/${entry.key}/$file';
+        final yaml = overlayYamls[path];
+        if (yaml == null) {
+          if (preview) continue;
+          throw FormatException('Missing overlay: $path');
+        }
+        final isConcept = file == manifest.conceptsFile;
+        final key = isConcept ? 'concepts' : 'exercises';
+        final rows = _requiredList(_document(yaml, path), key, path);
+        final seen = <String>{};
+        for (final row in rows) {
+          final overlay = ContentOverlay.parse(entry.key, _map(row, path));
+          final id = overlay.id;
+          final concept = conceptsById[id];
+          final exercise = exercisesById[id];
+          if (!seen.add(id) ||
+              (isConcept
+                  ? concept == null
+                  : exercise == null || exerciseFiles[id] != file)) {
+            throw FormatException('Duplicate or unknown ID in $path: $id');
+          }
+          final hash =
+              sourceHash(isConcept ? concept!.toMap() : exercise!.toMap());
+          if (overlay.sourceHash != hash) {
+            if (preview) continue;
+            throw FormatException('Outdated overlay in $path: $id');
+          }
+          if (isConcept) {
+            overlay.validateConcept(concept!);
+            conceptOverlays.add(overlay);
+          } else {
+            overlay.validateExercise(exercise!);
+            exerciseOverlays.add(overlay);
+          }
+        }
+      }
+    }
+
     return ContentPack(
+      conceptOverlays: List.unmodifiable(conceptOverlays),
+      exerciseOverlays: List.unmodifiable(exerciseOverlays),
       manifest: manifest,
       concepts: concepts,
       relationships: relationships,

@@ -1,0 +1,12 @@
+exercises:
+  - id: probability_application_001
+    review: pending
+    source_hash: 708abdb101247ca855dd44f89cbdf26e7c46c79dcbb3acf5945f83410cdd3e22
+    prompt: ¿Qué decisión toma en cuenta la probabilidad al planear el inventario?
+    choice_labels:
+      - Considerar varios niveles de demanda según la probabilidad estimada de cada uno
+      - Comprar la cantidad exacta que indica el pronóstico de demanda más optimista
+      - Aplazar la compra hasta conocer con certeza cuál será la demanda futura
+    explanation: >-
+      Dar un peso a cada nivel de demanda permite considerar varios resultados.
+      Si solo usas el pronóstico más optimista, dejas fuera la posibilidad de vender menos.

@@ -1,0 +1,10 @@
+exercises:
+  - id: opportunity_cost_explanation_001
+    review: pending
+    source_hash: 2d6c07b1691711669e6efeab36f4a5955b449d77dd4d2769d0d99ebfeeb0818e
+    prompt: >-
+      Dedicas el sábado a un trabajo por tu cuenta. Explica por qué el dinero que gastas no refleja todo el costo económico
+      y por qué tampoco debes sumar el valor de todas las demás cosas que podrías haber hecho.
+    explanation: >-
+      Identifica la mejor alternativa que el trabajo te impidió aprovechar, como estudiar o descansar, y explica cuánto valía para ti.
+      Si esas opciones ocupaban el mismo tiempo, no podías aprovecharlas todas a la vez.

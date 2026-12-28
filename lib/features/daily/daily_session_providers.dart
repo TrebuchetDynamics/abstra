@@ -42,7 +42,7 @@ final dailySessionPlanProvider = FutureProvider<DailySessionPlan>((ref) async {
     now: ref.watch(dailySessionClockProvider)(),
     concepts: concepts,
     masteries: masteries,
-    exercises: exercises,
+    exercises: exercises.map((e) => e.source).toList(growable: false),
     config: config,
   );
 });

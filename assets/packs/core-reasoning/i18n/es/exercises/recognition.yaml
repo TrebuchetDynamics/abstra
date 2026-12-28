@@ -1,0 +1,11 @@
+exercises:
+  - id: abstraction_software_001
+    review: pending
+    source_hash: 12e250378411f9f090b4057a246bf3cec6d0c9fb39d8c4e2b7687b4164eaedc5
+    prompt: >-
+      Una interfaz te permite usar enviarMensaje(destinatario, texto) sin ocuparte de los reintentos de conexión,
+      el cifrado ni el formato de los paquetes. ¿Qué concepto describe mejor este diseño?
+    choice_labels: [Abstracción, Probabilidad, Costo de oportunidad]
+    explanation: >-
+      La interfaz conserva la operación que necesitas y oculta cómo se realiza.
+      Aunque haya reintentos, el ejemplo no estima la probabilidad de que falle la conexión.
