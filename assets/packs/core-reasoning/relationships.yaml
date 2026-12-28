@@ -1,0 +1,298 @@
+relationships:
+  - source: base_rates
+    target: probability
+    type: REQUIRES
+  - source: regression_to_mean
+    target: probability
+    type: REQUIRES
+  - source: regression_to_mean
+    target: selection_bias
+    type: RELATED_TO
+  - source: selection_bias
+    target: base_rates
+    type: RELATED_TO
+  - source: probability
+    target: abstraction
+    type: APPLICATION_OF
+  - source: base_rates
+    target: selection_bias
+    type: CONTRASTS_WITH
+  - source: regression_to_mean
+    target: selection_bias
+    type: OFTEN_CONFUSED_WITH
+  - source: opportunity_cost
+    target: abstraction
+    type: APPLICATION_OF
+  - source: causation
+    target: abstraction
+    type: REQUIRES
+  - source: confounder
+    target: causation
+    type: REQUIRES
+  - source: mediator
+    target: causation
+    type: REQUIRES
+  - source: collider
+    target: causation
+    type: REQUIRES
+  - source: confounder
+    target: mediator
+    type: CONTRASTS_WITH
+  - source: confounder
+    target: collider
+    type: CONTRASTS_WITH
+  - source: mediator
+    target: collider
+    type: CONTRASTS_WITH
+  - source: collider
+    target: selection_bias
+    type: CAUSES
+  - source: selection_bias
+    target: collider
+    type: RELATED_TO
+  - source: logic
+    target: abstraction
+    type: RELATED_TO
+  - source: deduction
+    target: logic
+    type: REQUIRES
+  - source: induction
+    target: logic
+    type: REQUIRES
+  - source: abduction
+    target: logic
+    type: REQUIRES
+  - source: necessary_sufficient
+    target: logic
+    type: REQUIRES
+  - source: induction
+    target: probability
+    type: RELATED_TO
+  - source: abduction
+    target: causation
+    type: RELATED_TO
+  - source: deduction
+    target: induction
+    type: CONTRASTS_WITH
+  - source: deduction
+    target: abduction
+    type: CONTRASTS_WITH
+  - source: induction
+    target: abduction
+    type: CONTRASTS_WITH
+  - source: necessary_sufficient
+    target: causation
+    type: RELATED_TO
+  - source: conditional_probability
+    target: probability
+    type: REQUIRES
+  - source: base_rates
+    target: conditional_probability
+    type: RELATED_TO
+  - source: expected_value
+    target: probability
+    type: REQUIRES
+  - source: expected_value
+    target: opportunity_cost
+    type: RELATED_TO
+  - source: distribution
+    target: probability
+    type: REQUIRES
+  - source: distribution
+    target: mean_median
+    type: REQUIRES
+  - source: variance
+    target: mean_median
+    type: REQUIRES
+  - source: distribution
+    target: variance
+    type: RELATED_TO
+  - source: regression_to_mean
+    target: variance
+    type: REQUIRES
+  - source: mean_median
+    target: variance
+    type: CONTRASTS_WITH
+  - source: ratio
+    target: abstraction
+    type: APPLICATION_OF
+  - source: rate
+    target: ratio
+    type: SPECIAL_CASE_OF
+  - source: percentage
+    target: ratio
+    type: SPECIAL_CASE_OF
+  - source: stock_flow
+    target: rate
+    type: REQUIRES
+  - source: stock_flow
+    target: percentage
+    type: RELATED_TO
+  - source: correlation
+    target: distribution
+    type: REQUIRES
+  - source: correlation
+    target: causation
+    type: OFTEN_CONFUSED_WITH
+  - source: correlation
+    target: confounder
+    type: RELATED_TO
+  - source: ratio
+    target: rate
+    type: GENERALIZES
+  - source: ratio
+    target: percentage
+    type: GENERALIZES
+  - source: model
+    target: abstraction
+    type: SPECIAL_CASE_OF
+  - source: map_territory
+    target: model
+    type: REQUIRES
+  - source: map_territory
+    target: abstraction
+    type: RELATED_TO
+  - source: mechanism
+    target: causation
+    type: REQUIRES
+  - source: mechanism
+    target: mediator
+    type: RELATED_TO
+  - source: counterfactual
+    target: causation
+    type: REQUIRES
+  - source: counterfactual
+    target: opportunity_cost
+    type: RELATED_TO
+  - source: falsifiability
+    target: logic
+    type: REQUIRES
+  - source: falsifiability
+    target: induction
+    type: RELATED_TO
+  - source: model
+    target: mechanism
+    type: RELATED_TO
+  - source: order_of_magnitude
+    target: ratio
+    type: REQUIRES
+  - source: exponential_growth
+    target: percentage
+    type: REQUIRES
+  - source: exponential_growth
+    target: rate
+    type: RELATED_TO
+  - source: compounding
+    target: exponential_growth
+    type: APPLICATION_OF
+  - source: compounding
+    target: expected_value
+    type: RELATED_TO
+  - source: feedback
+    target: mechanism
+    type: REQUIRES
+  - source: feedback
+    target: stock_flow
+    type: RELATED_TO
+  - source: signal_noise
+    target: variance
+    type: RELATED_TO
+  - source: signal_noise
+    target: model
+    type: RELATED_TO
+  - source: regression_to_mean
+    target: signal_noise
+    type: REQUIRES
+  - source: trade_off
+    target: constraint
+    type: REQUIRES
+  - source: trade_off
+    target: opportunity_cost
+    type: RELATED_TO
+  - source: bottleneck
+    target: constraint
+    type: SPECIAL_CASE_OF
+  - source: bottleneck
+    target: rate
+    type: REQUIRES
+  - source: bottleneck
+    target: stock_flow
+    type: RELATED_TO
+  - source: equilibrium
+    target: feedback
+    type: RELATED_TO
+  - source: equilibrium
+    target: optimization
+    type: CONTRASTS_WITH
+  - source: optimization
+    target: constraint
+    type: REQUIRES
+  - source: optimization
+    target: trade_off
+    type: REQUIRES
+  - source: optimization
+    target: model
+    type: RELATED_TO
+  - source: marginal_thinking
+    target: opportunity_cost
+    type: REQUIRES
+  - source: marginal_thinking
+    target: expected_value
+    type: RELATED_TO
+  - source: incentives
+    target: marginal_thinking
+    type: RELATED_TO
+  - source: incentives
+    target: equilibrium
+    type: RELATED_TO
+  - source: second_order_effects
+    target: causation
+    type: REQUIRES
+  - source: second_order_effects
+    target: feedback
+    type: RELATED_TO
+  - source: reversibility
+    target: opportunity_cost
+    type: RELATED_TO
+  - source: reversibility
+    target: uncertainty
+    type: RELATED_TO
+  - source: probability
+    target: uncertainty
+    type: APPLICATION_OF
+  - source: uncertainty
+    target: signal_noise
+    type: RELATED_TO
+  - source: bayes_theorem
+    target: conditional_probability
+    type: REQUIRES
+  - source: bayes_theorem
+    target: base_rates
+    type: REQUIRES
+  - source: bayes_theorem
+    target: abduction
+    type: RELATED_TO
+  - source: survivorship_bias
+    target: selection_bias
+    type: SPECIAL_CASE_OF
+  - source: survivorship_bias
+    target: base_rates
+    type: RELATED_TO
+  - source: randomization
+    target: counterfactual
+    type: REQUIRES
+  - source: randomization
+    target: confounder
+    type: RELATED_TO
+  - source: measurement_error
+    target: signal_noise
+    type: RELATED_TO
+  - source: measurement_error
+    target: model
+    type: RELATED_TO
+  - source: calibration
+    target: probability
+    type: REQUIRES
+  - source: calibration
+    target: uncertainty
+    type: RELATED_TO

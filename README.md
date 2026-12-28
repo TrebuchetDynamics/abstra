@@ -73,13 +73,22 @@ flutter test
 
 | Suite | Tests |
 |---|---|
-| Quiz Provider | 14 (init, config, scoring, game-over, timeout) |
-| Streak Provider | 7 (gaps, consecutive days, edge cases) |
-| History Provider | 6 (accuracy, heatmap, category breakdown) |
-| Category Provider | 4 (filtering, description, isolation) |
-| Analytics Provider | 5 (aggregation, accuracy, time) |
+| Quiz Provider | 15 (init, config, scoring, game-over, timeout, overlapping submissions) |
+| Streak Provider | 10 (gaps, consecutive days, best streak, 14-day activity window) |
+| History Provider | 7 (accuracy, heatmap, category breakdown, selected-category filtering) |
+| Category Provider | 6 (filtering, description, isolation, subject question counts) |
+| Analytics Provider | 6 (aggregation, accuracy, time, zero-question attempts) |
 | Database Service | 9 (schema, CRUD, DLC merge, upsert) |
-| Core Utils | 15 (color parsing, icon mapping) |
+| Core Utils | 17 (color parsing, icon mapping, case handling) |
+
+## 📚 Project documents
+
+- [Product requirements](PRD.md) — released scope and open product questions
+- [Technical specification](spec.md) — current architecture and data behavior
+- [Test plan](test-plan.md) — verification scope and known gaps
+- [Local runbook](runbook.md) — setup and local operation
+- [Release notes](RELEASE_NOTES.md) — v1.0.0 release record
+- [TODO](TODO.md) — goal coverage and next tasks
 
 ## 📄 License
 

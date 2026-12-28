@@ -1,0 +1,173 @@
+exercises:
+  - id: ambiguity_contrast_001
+    type: contrast
+    concepts:
+      primary: [ambiguity]
+    difficulty: 2
+    domains: [operations]
+    prompt: The writer means that backups happen on Sundays and on no other day. Which version has only that reading?
+    choices:
+      - "We only back up the database on Sundays."
+      - "We back up the database on Sundays only."
+    answer:
+      - "We back up the database on Sundays only."
+    explanation: >
+      In the first version, “only” can limit “back up”, “the database”, or “on
+      Sundays”. Put “only” directly next to the word it limits.
+    transfer_domains: [software_engineering, logistics]
+
+  - id: one_term_one_meaning_contrast_001
+    type: contrast
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 2
+    domains: [customer_support]
+    prompt: The Account page and the Profile page are the same page. Which instruction is clearer?
+    choices:
+      - "Open Settings and select Account. On the Profile page, change your email address."
+      - "Open Settings and select Account. On the Account page, change your email address."
+    answer:
+      - "Open Settings and select Account. On the Account page, change your email address."
+    explanation: >
+      A second name makes the reader look for a second page. Use the name that the
+      screen shows, every time.
+    transfer_domains: [software_engineering, translation]
+
+  - id: explicit_actor_contrast_001
+    type: contrast
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 2
+    domains: [incident_response]
+    prompt: Which sentence tells the reader who is responsible?
+    choices:
+      - "The alert is acknowledged within five minutes."
+      - "The on-call engineer acknowledges the alert within five minutes."
+    answer:
+      - "The on-call engineer acknowledges the alert within five minutes."
+    explanation: >
+      The passive version does not say who acknowledges the alert, so during an
+      incident each person can assume someone else will do it.
+    transfer_domains: [operations, medicine]
+
+  - id: condition_before_action_contrast_001
+    type: contrast
+    concepts:
+      primary: [condition_before_action]
+    difficulty: 1
+    domains: [maintenance]
+    prompt: Which version is safer for a technician who acts while reading?
+    choices:
+      - "Disconnect the battery if you will work on the starter motor."
+      - "If you will work on the starter motor, disconnect the battery."
+    answer:
+      - "If you will work on the starter motor, disconnect the battery."
+    explanation: >
+      When the condition comes first, the reader knows if the action applies
+      before they start it.
+    transfer_domains: [medicine, software_engineering]
+
+  - id: one_instruction_per_step_contrast_001
+    type: contrast
+    concepts:
+      primary: [one_instruction_per_step]
+    difficulty: 1
+    domains: [software_engineering]
+    prompt: Which version of the deployment procedure is easier to follow and resume?
+    choices:
+      - "Step 2. Pull the latest code, run the migrations, and restart the worker."
+      - "Step 2. Pull the latest code. Step 3. Run the migrations. Step 4. Restart the worker."
+    answer:
+      - "Step 2. Pull the latest code. Step 3. Run the migrations. Step 4. Restart the worker."
+    explanation: >
+      Separate steps give the reader a place to stop, confirm, and continue. If
+      the migrations fail, the reader knows which step failed.
+    transfer_domains: [laboratory, maintenance]
+
+  - id: observable_result_contrast_001
+    type: contrast
+    concepts:
+      primary: [observable_result]
+    difficulty: 1
+    domains: [home_appliances]
+    prompt: Which version lets a user check that the step worked?
+    choices:
+      - "Run the self-test. The machine should work properly."
+      - "Run the self-test. The display shows PASS."
+    answer:
+      - "Run the self-test. The display shows PASS."
+    explanation: >
+      “Work properly” is a judgment. “The display shows PASS” is a signal that
+      the user can see.
+    transfer_domains: [software_engineering, laboratory]
+
+  - id: noun_cluster_contrast_001
+    type: contrast
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: Which version shows how the parts are related?
+    choices:
+      - "Check the session token expiry handler log."
+      - "Check the log of the handler that processes expired session tokens."
+    answer:
+      - "Check the log of the handler that processes expired session tokens."
+    explanation: >
+      The second version uses “of” and “that” to show the relationships that the
+      noun stack hides.
+    transfer_domains: [manufacturing, aviation]
+
+  - id: modal_precision_contrast_001
+    type: contrast
+    concepts:
+      primary: [modal_precision]
+    difficulty: 2
+    domains: [compliance]
+    prompt: The policy requires every visitor to sign in. Which rewrite keeps that obligation?
+    choices:
+      - "All visitors must sign in at reception."
+      - "Visitors should sign in at reception."
+    answer:
+      - "All visitors must sign in at reception."
+    explanation: >
+      “Should” turns a requirement into a recommendation. The modal must match
+      the obligation that the policy intends.
+    transfer_domains: [safety, api_design]
+
+  - id: safety_instruction_structure_contrast_001
+    type: contrast
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 2
+    domains: [laboratory]
+    prompt: Which safety instruction is better structured?
+    choices:
+      - "Hot surfaces can cause burns, and the press plate stays above 200 °C for one hour after use, so wait before you clean it."
+      - "Do not clean the press plate for one hour after use. It stays above 200 °C and can cause burns."
+    answer:
+      - "Do not clean the press plate for one hour after use. It stays above 200 °C and can cause burns."
+    explanation: >
+      The command comes first, then the hazard and the consequence. The reader
+      knows what to do even if they stop reading after the first sentence.
+    transfer_domains: [home_appliances, manufacturing]
+
+  - id: meaning_preservation_contrast_001
+    type: contrast
+    concepts:
+      primary: [meaning_preservation]
+      secondary: [modal_precision]
+    difficulty: 3
+    domains: [api_design]
+    prompt: >
+      Original: “If the request fails with a timeout, the client should retry up to
+      three times.” Which rewrite keeps the full meaning?
+    choices:
+      - "Retry failed requests up to three times."
+      - "If a request times out, the client should retry it up to three times."
+    answer:
+      - "If a request times out, the client should retry it up to three times."
+    explanation: >
+      The first rewrite drops the timeout condition, so it applies to all
+      failures. It also changes “should” to a command.
+    transfer_domains: [software_engineering, compliance]

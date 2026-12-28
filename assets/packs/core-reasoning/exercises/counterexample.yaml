@@ -1,0 +1,114 @@
+exercises:
+  - id: abstraction_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [everyday_life]
+    prompt: >
+      Which case is NOT primarily an abstraction?
+      Case A: A subway map preserves stops and connections while distorting distance.
+      Case B: A thermostat exposes a target temperature while hiding control cycles.
+      Case C: A clear window lets you inspect every physical detail behind it.
+      Case D: A recipe names reusable operations without modeling molecular chemistry.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      The clear window reveals detail rather than compressing it into a useful interface
+      or model; the other cases deliberately preserve selected structure and hide detail.
+    transfer_domains: [software_engineering, mathematics]
+
+  - id: probability_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [decision_making]
+    prompt: >
+      Which statement does NOT express uncertainty probabilistically?
+      Case A: There is a one-in-five chance the supplier misses Friday.
+      Case B: Either demand will rise or it will not, so both outcomes are equally likely.
+      Case C: Similar launches exceeded target 60% of the time.
+      Case D: The model assigns several outcomes different weights.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case B]
+    explanation: >
+      Listing two logical possibilities does not make them equally probable. The other
+      statements represent or estimate uncertainty with meaningful weights.
+    transfer_domains: [weather, medicine]
+
+  - id: base_rates_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [base_rates]
+    difficulty: 3
+    domains: [screening]
+    prompt: >
+      Which case does NOT specifically require attention to a background frequency?
+      Case A: Interpreting a fraud alert when fraud is rare.
+      Case B: Interpreting a positive test for a rare disease.
+      Case C: Calculating the exact perimeter of a measured rectangle.
+      Case D: Judging a hiring signal for an uncommon skill.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      The geometry calculation uses measurements and a formula, not prevalence. The
+      screening judgments all combine new evidence with how common the condition was.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: regression_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [regression_to_mean]
+    difficulty: 3
+    domains: [performance]
+    prompt: >
+      Which case is NOT explained by regression to the mean?
+      Case A: A top-scoring noisy branch is closer to average next quarter.
+      Case B: A patient treated at peak symptom severity improves as temporary variation fades.
+      Case C: Every machine slows after a permanent lower speed limit is installed.
+      Case D: Students selected after unusually low scores do better on a retest.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      A permanent speed constraint is a direct mechanism shifting every machine. The
+      other cases combine selection on an extreme observation with temporary variation.
+    transfer_domains: [sports, medicine]
+
+  - id: selection_bias_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [research]
+    prompt: >
+      Which case is NOT selection bias?
+      Case A: A fitness survey recruits only gym members.
+      Case B: A survivorship study excludes failed companies.
+      Case C: A random sample has a slightly high mean by chance despite full participation.
+      Case D: A poll reaches only people available during working hours.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      Random sampling variation can occur without a selection mechanism systematically
+      changing inclusion. The other cases make inclusion depend on relevant traits.
+    transfer_domains: [business, public_policy]
+
+  - id: opportunity_cost_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [strategy]
+    prompt: >
+      Which item is NOT the opportunity cost of choosing Project A?
+      Case A: The value of Project B when B is the best feasible alternative.
+      Case B: The benefit the team would have received from its best forgone use of time.
+      Case C: The sum of the values of Projects B, C, D, and every imaginary option.
+      Case D: The return from the best mutually exclusive investment not chosen.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      Opportunity cost is the value of the best forgone alternative, not the sum of all
+      unchosen or infeasible possibilities.
+    transfer_domains: [personal_finance, public_policy]

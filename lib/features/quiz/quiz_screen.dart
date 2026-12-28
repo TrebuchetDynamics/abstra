@@ -10,11 +10,13 @@ import '../../core/utils.dart';
 class QuizScreen extends ConsumerStatefulWidget {
   final String subjectId;
   final String colorHex;
+  final Duration timerTickInterval;
 
   const QuizScreen({
     super.key,
     required this.subjectId,
     required this.colorHex,
+    this.timerTickInterval = const Duration(seconds: 1),
   });
 
   @override
@@ -48,7 +50,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     _timer?.cancel();
     if (seconds <= 0) return;
     setState(() => _timeLeft = seconds);
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(widget.timerTickInterval, (timer) {
       setState(() => _timeLeft--);
       if (_timeLeft <= 0) {
         timer.cancel();
@@ -83,7 +85,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
     if (shouldLeave == true) {
       _timer?.cancel();
-      ref.read(quizProvider(widget.subjectId).notifier).endQuizEarly();
+      await ref.read(quizProvider(widget.subjectId).notifier).endQuizEarly();
     }
 
     return shouldLeave ?? false;
@@ -437,11 +439,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           actions: [
             if (_configDone)
               TextButton(
-                onPressed: () {
+                onPressed: () async {
                   _timer?.cancel();
-                  ref
+                  await ref
                       .read(quizProvider(widget.subjectId).notifier)
                       .endQuizEarly();
+                  if (context.mounted) context.pop();
                 },
                 child: Text('Quit',
                     style:

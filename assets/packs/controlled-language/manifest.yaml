@@ -1,0 +1,15 @@
+id: controlled_language
+name: Controlled Language
+version: 0.1.0
+schema_version: 1
+locale: en
+concepts: concepts.yaml
+relationships: relationships.yaml
+exercises:
+  - exercises/recognition.yaml
+  - exercises/contrast.yaml
+  - exercises/application.yaml
+  - exercises/counterexample.yaml
+  - exercises/ordering.yaml
+  - exercises/explanation.yaml
+  - exercises/generation.yaml

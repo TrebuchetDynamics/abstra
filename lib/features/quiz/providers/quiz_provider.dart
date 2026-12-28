@@ -124,6 +124,8 @@ class QuizProviderNotifier
   late String _categoryId;
   late String _attemptId;
   DateTime _questionStartTime = DateTime.now();
+  bool _answerInFlight = false;
+  bool _earlyQuitInFlight = false;
 
   @override
   Future<QuizState> build(String arg) async {
@@ -193,86 +195,93 @@ class QuizProviderNotifier
     final currentState = state.value;
     if (currentState == null ||
         currentState.isFinished ||
-        currentState.isGameOver) {
+        currentState.isGameOver ||
+        _answerInFlight) {
       return;
     }
 
-    final currentQuestion = currentState.questions[currentState.currentIndex];
-    bool isCorrect = selectedIndex == currentQuestion.correctIndex;
+    _answerInFlight = true;
+    try {
+      final currentQuestion = currentState.questions[currentState.currentIndex];
+      bool isCorrect = selectedIndex == currentQuestion.correctIndex;
 
-    // Log this answer
-    await _logAnswer(
-      questionId: currentQuestion.id,
-      questionIndex: currentState.currentIndex,
-      selectedIndex: selectedIndex,
-      correctIndex: currentQuestion.correctIndex,
-      isCorrect: isCorrect,
-    );
+      // Log this answer
+      await _logAnswer(
+        questionId: currentQuestion.id,
+        questionIndex: currentState.currentIndex,
+        selectedIndex: selectedIndex,
+        correctIndex: currentQuestion.correctIndex,
+        isCorrect: isCorrect,
+      );
 
-    final newScore = currentState.score + (isCorrect ? 1 : 0);
-    final List<String> newMissedIds = List.from(currentState.missedQuestionIds);
-    int newLives = currentState.livesRemaining;
+      final newScore = currentState.score + (isCorrect ? 1 : 0);
+      final List<String> newMissedIds =
+          List.from(currentState.missedQuestionIds);
+      int newLives = currentState.livesRemaining;
 
-    if (!isCorrect) {
-      newMissedIds.add(currentQuestion.id);
-
-      // Handle lives for non-PlotArmor modes
-      if (currentState.config.difficulty != Difficulty.plotArmor) {
-        newLives = newLives - 1;
-      }
-    }
-
-    // Check if game over (lives depleted in Almost Him or Canon Event mode)
-    if (newLives == 0 &&
-        currentState.config.difficulty != Difficulty.plotArmor) {
-      ref.read(audioServiceProvider).playIncorrect();
-      await _saveAttempt(currentState, newScore, newMissedIds);
-      state = AsyncValue.data(currentState.copyWith(
-        score: newScore,
-        missedQuestionIds: newMissedIds,
-        livesRemaining: 0,
-        isGameOver: true,
-        isFinished: true,
-      ));
-      return;
-    }
-
-    final isLastQuestion =
-        currentState.currentIndex + 1 >= currentState.questions.length;
-
-    if (!isLastQuestion) {
       if (!isCorrect) {
+        newMissedIds.add(currentQuestion.id);
+
+        // Handle lives for non-PlotArmor modes
+        if (currentState.config.difficulty != Difficulty.plotArmor) {
+          newLives = newLives - 1;
+        }
+      }
+
+      // Check if game over (lives depleted in Almost Him or Canon Event mode)
+      if (newLives == 0 &&
+          currentState.config.difficulty != Difficulty.plotArmor) {
         ref.read(audioServiceProvider).playIncorrect();
+        await _saveAttempt(currentState, newScore, newMissedIds);
+        state = AsyncValue.data(currentState.copyWith(
+          score: newScore,
+          missedQuestionIds: newMissedIds,
+          livesRemaining: 0,
+          isGameOver: true,
+          isFinished: true,
+        ));
+        return;
+      }
+
+      final isLastQuestion =
+          currentState.currentIndex + 1 >= currentState.questions.length;
+
+      if (!isLastQuestion) {
+        if (!isCorrect) {
+          ref.read(audioServiceProvider).playIncorrect();
+        } else {
+          ref.read(audioServiceProvider).playCorrect();
+        }
+      }
+
+      if (isLastQuestion) {
+        await _saveAttempt(currentState, newScore, newMissedIds);
+
+        ref.read(audioServiceProvider).playLevelUp();
+
+        if (newScore > 0) {
+          Future.delayed(const Duration(milliseconds: 1500), () {
+            ref.read(audioServiceProvider).playMagicalStreak();
+          });
+        }
+
+        state = AsyncValue.data(currentState.copyWith(
+          score: newScore,
+          missedQuestionIds: newMissedIds,
+          livesRemaining: newLives,
+          isFinished: true,
+        ));
       } else {
-        ref.read(audioServiceProvider).playCorrect();
+        _resetQuestionTimer();
+        state = AsyncValue.data(currentState.copyWith(
+          currentIndex: currentState.currentIndex + 1,
+          score: newScore,
+          missedQuestionIds: newMissedIds,
+          livesRemaining: newLives,
+        ));
       }
-    }
-
-    if (isLastQuestion) {
-      await _saveAttempt(currentState, newScore, newMissedIds);
-
-      ref.read(audioServiceProvider).playLevelUp();
-
-      if (newScore > 0) {
-        Future.delayed(const Duration(milliseconds: 1500), () {
-          ref.read(audioServiceProvider).playMagicalStreak();
-        });
-      }
-
-      state = AsyncValue.data(currentState.copyWith(
-        score: newScore,
-        missedQuestionIds: newMissedIds,
-        livesRemaining: newLives,
-        isFinished: true,
-      ));
-    } else {
-      _resetQuestionTimer();
-      state = AsyncValue.data(currentState.copyWith(
-        currentIndex: currentState.currentIndex + 1,
-        score: newScore,
-        missedQuestionIds: newMissedIds,
-        livesRemaining: newLives,
-      ));
+    } finally {
+      _answerInFlight = false;
     }
   }
 
@@ -285,16 +294,26 @@ class QuizProviderNotifier
   }
 
   /// End quiz early and save progress
-  void endQuizEarly() async {
+  Future<void> endQuizEarly() async {
     final currentState = state.value;
-    if (currentState == null || currentState.isFinished) return;
+    if (currentState == null ||
+        currentState.isFinished ||
+        _earlyQuitInFlight ||
+        _answerInFlight) {
+      return;
+    }
 
-    await _saveAttempt(
-        currentState, currentState.score, currentState.missedQuestionIds);
+    _earlyQuitInFlight = true;
+    try {
+      await _saveAttempt(
+          currentState, currentState.score, currentState.missedQuestionIds);
 
-    state = AsyncValue.data(currentState.copyWith(
-      isFinished: true,
-    ));
+      state = AsyncValue.data(currentState.copyWith(
+        isFinished: true,
+      ));
+    } finally {
+      _earlyQuitInFlight = false;
+    }
   }
 
   Future<void> _saveAttempt(

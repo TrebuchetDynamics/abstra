@@ -1,0 +1,164 @@
+exercises:
+  - id: abstraction_application_001
+    type: application
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [urban_planning]
+    prompt: Which situation best applies abstraction to make a complex system easier to reason about?
+    choices:
+      - A transit map keeps stations and connections while omitting exact street geometry
+      - A satellite image preserves every visible detail at maximum resolution
+      - A log records every event without grouping or summarizing it
+    answer:
+      - A transit map keeps stations and connections while omitting exact street geometry
+    explanation: The transit map deliberately preserves route structure and hides details irrelevant to navigation.
+    transfer_domains: [software_engineering, biology]
+
+  - id: probability_application_001
+    type: application
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [operations]
+    prompt: Which planning decision best applies probability rather than treating one forecast as certain?
+    choices:
+      - Stock supplies using several demand levels weighted by their estimated likelihoods
+      - Stock exactly the amount from the most optimistic forecast
+      - Refuse to plan until future demand is known perfectly
+    answer:
+      - Stock supplies using several demand levels weighted by their estimated likelihoods
+    explanation: Probability supports decisions by weighting multiple possible outcomes instead of asserting certainty.
+    transfer_domains: [weather, medicine]
+
+  - id: base_rates_application_001
+    type: application
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 3
+    domains: [fraud_detection]
+    prompt: A fraud detector flags a transaction. Which next step best applies base-rate reasoning?
+    choices:
+      - Combine detector performance with how rare fraud is among all transactions
+      - Treat every flag as fraud because the detector is usually accurate
+      - Ignore detector accuracy and inspect only the purchase amount
+    answer:
+      - Combine detector performance with how rare fraud is among all transactions
+    explanation: A flag must be interpreted against fraud prevalence, because false positives can dominate when the target is rare.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: regression_application_001
+    type: application
+    concepts:
+      primary: [regression_to_mean]
+    difficulty: 3
+    domains: [education]
+    prompt: Which response best applies regression-to-the-mean reasoning after unusually low exam scores?
+    choices:
+      - Predict some rebound even without intervention, then use a comparison group to estimate the program effect
+      - Credit any later improvement entirely to the new program
+      - Assume every student's next score will equal the population mean
+    answer:
+      - Predict some rebound even without intervention, then use a comparison group to estimate the program effect
+    explanation: Extreme noisy scores often become less extreme, so a counterfactual comparison is needed before assigning causal credit.
+    transfer_domains: [sports, medicine]
+
+  - id: selection_bias_application_001
+    type: application
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [customer_research]
+    prompt: Which redesign best addresses selection bias in a satisfaction survey answered mostly by angry customers?
+    choices:
+      - Invite a random sample of all recent customers and track nonresponse
+      - Collect many more responses through the existing complaint page
+      - Report the complaint-page average with additional decimal places
+    answer:
+      - Invite a random sample of all recent customers and track nonresponse
+    explanation: Changing the inclusion mechanism targets representativeness; merely enlarging the same selected sample does not.
+    transfer_domains: [media, scientific_research]
+
+  - id: opportunity_cost_application_001
+    type: application
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [product_strategy]
+    prompt: A team can build only one feature this month. Which analysis correctly applies opportunity cost?
+    choices:
+      - Compare the chosen feature with the value of the best feasible feature it displaces
+      - Add the value of every idea the team does not build
+      - Count only the salaries paid while building the chosen feature
+    answer:
+      - Compare the chosen feature with the value of the best feasible feature it displaces
+    explanation: Opportunity cost is the value of the single best feasible alternative forgone, not all alternatives or only cash expense.
+    transfer_domains: [personal_finance, public_policy]
+
+  - id: causation_application_001
+    type: application
+    concepts:
+      primary: [causation]
+    difficulty: 3
+    domains: [product_analytics]
+    prompt: Usage and retention are correlated. Which study best investigates whether a feature causes retention?
+    choices:
+      - Randomly vary feature access and compare later retention between assigned groups
+      - Rank existing users by usage and compare the highest with the lowest
+      - Ask retained users whether they remember using the feature
+    answer:
+      - Randomly vary feature access and compare later retention between assigned groups
+    explanation: Random intervention creates a defensible counterfactual comparison and separates causal effect from self-selection.
+    transfer_domains: [medicine, economics]
+
+  - id: confounder_application_001
+    type: application
+    concepts:
+      primary: [confounder]
+      secondary: [causation]
+    difficulty: 3
+    domains: [workplace_research]
+    prompt: Remote work X predicts productivity Y, while job autonomy Z influences both. How should Z be treated?
+    choices:
+      - As a plausible confounder whose common-cause role must be addressed
+      - As a mediator merely because it is a third measured variable
+      - As a collider because productivity is one of its causes
+    answer:
+      - As a plausible confounder whose common-cause role must be addressed
+    explanation: Job autonomy can influence both remote-work access and productivity, creating a backdoor explanation for their association.
+    transfer_domains: [epidemiology, education]
+
+  - id: mediator_application_001
+    type: application
+    concepts:
+      primary: [mediator]
+      secondary: [causation]
+    difficulty: 3
+    domains: [medicine]
+    prompt: A therapy reduces inflammation, which then reduces pain. Which analysis applies mediator reasoning?
+    choices:
+      - Examine how much of the therapy effect travels through reduced inflammation
+      - Treat inflammation as a pre-treatment common cause of therapy assignment
+      - Select only pain-free patients and compare therapy uptake
+    answer:
+      - Examine how much of the therapy effect travels through reduced inflammation
+    explanation: Inflammation is an intermediate mechanism on the path from therapy to pain reduction.
+    transfer_domains: [management, biology]
+
+  - id: collider_application_001
+    type: application
+    concepts:
+      primary: [collider]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [hiring]
+    prompt: Skill and referrals both increase hiring. Which analysis best avoids collider bias?
+    choices:
+      - Do not infer the population relation between skill and referrals from hired candidates alone
+      - Restrict the sample to hired candidates to hold hiring constant
+      - Control for hiring before checking which variables cause it
+    answer:
+      - Do not infer the population relation between skill and referrals from hired candidates alone
+    explanation: Hiring is a shared effect of skill and referrals, so conditioning on it can induce a relationship absent in the applicant pool.
+    transfer_domains: [medicine, education]

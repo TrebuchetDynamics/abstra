@@ -1,0 +1,90 @@
+exercises:
+  - id: abstraction_communication_001
+    type: contrast
+    concepts:
+      primary: [abstraction]
+      secondary: [selection_bias]
+    difficulty: 2
+    domains: [communication]
+    prompt: >
+      A briefing replaces hundreds of operational details with three causal
+      dependencies needed for a decision. Is this primarily abstraction or selection bias?
+    choices: [abstraction, selection_bias]
+    answer: [abstraction]
+    explanation: The details are intentionally compressed around decision-relevant structure, not sampled as evidence about a population.
+    transfer_domains: [software_engineering, biology]
+
+  - id: probability_projects_001
+    type: contrast
+    concepts:
+      primary: [probability]
+      secondary: [base_rates]
+    difficulty: 2
+    domains: [project_management]
+    prompt: >
+      A team assigns a 40 percent chance that a supplier delay will affect launch.
+      Is the number itself probability or the historical frequency used to estimate it?
+    choices: [probability, base_rates]
+    answer: [probability]
+    explanation: The 40 percent is the uncertainty estimate; historical frequencies may be base-rate evidence used to construct it.
+    transfer_domains: [weather, logistics]
+
+  - id: base_rates_hiring_001
+    type: contrast
+    concepts:
+      primary: [base_rates]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [hiring]
+    prompt: >
+      A rare skill is found in only 2 percent of applicants. Before interpreting a
+      noisy interview signal, is the 2 percent chiefly a base rate or selection bias?
+    choices: [base_rates, selection_bias]
+    answer: [base_rates]
+    explanation: It is the background prevalence before applicant-specific interview evidence is considered.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: regression_education_001
+    type: contrast
+    concepts:
+      primary: [regression_to_mean]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [education]
+    prompt: >
+      Students are chosen for tutoring because of one unusually poor test. Their
+      next scores improve even before tutoring begins. Which explains the change itself?
+    choices: [regression_to_mean, selection_bias]
+    answer: [regression_to_mean]
+    explanation: Selection identifies the group, but regression to the mean explains why an extreme noisy score is likely followed by a less extreme one.
+    transfer_domains: [sports, medicine]
+
+  - id: selection_product_001
+    type: contrast
+    concepts:
+      primary: [selection_bias]
+      secondary: [regression_to_mean]
+    difficulty: 3
+    domains: [product_analytics]
+    prompt: >
+      An app surveys only users who completed a difficult onboarding flow and
+      concludes that all new users find onboarding easy. Which problem dominates?
+    choices: [selection_bias, regression_to_mean]
+    answer: [selection_bias]
+    explanation: Completion determines inclusion, excluding precisely the users most likely to struggle.
+    transfer_domains: [media, scientific_research]
+
+  - id: opportunity_business_001
+    type: contrast
+    concepts:
+      primary: [opportunity_cost]
+      secondary: [probability]
+    difficulty: 2
+    domains: [business]
+    prompt: >
+      A factory uses its only free production line for Product A, preventing it
+      from producing the more profitable Product B. Is the lost profit opportunity cost or probability?
+    choices: [opportunity_cost, probability]
+    answer: [opportunity_cost]
+    explanation: The forgone profit from the best displaced use of the line is an opportunity cost.
+    transfer_domains: [personal_finance, public_policy]

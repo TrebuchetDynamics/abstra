@@ -1,0 +1,336 @@
+exercises:
+  - id: ratio_recognition_001
+    type: recognition
+    concepts:
+      primary: [ratio]
+    difficulty: 1
+    domains: [cooking]
+    prompt: A recipe uses three cups of flour for every two cups of water. Which representation preserves the relative composition?
+    choices: [3 to 2, 3 minus 2, 3 plus 2]
+    answer: [3 to 2]
+    explanation: A ratio compares the quantities by division and remains three to two when the recipe is scaled proportionally.
+    transfer_domains: [chemistry, finance]
+
+  - id: ratio_contrast_001
+    type: contrast
+    concepts:
+      primary: [ratio]
+    difficulty: 2
+    domains: [business]
+    prompt: Store A has 20 returns among 200 sales and Store B has 15 among 100. Which comparison is informative?
+    choices:
+      - Compare return-to-sale ratios of 10 percent and 15 percent
+      - Compare only the raw difference of five returns
+      - Conclude Store A is worse because 20 exceeds 15
+    answer:
+      - Compare return-to-sale ratios of 10 percent and 15 percent
+    explanation: Unequal sales volumes require a common denominator; raw counts alone reverse the meaningful comparison.
+    transfer_domains: [medicine, quality_control]
+
+  - id: ratio_application_001
+    type: application
+    concepts:
+      primary: [ratio]
+    difficulty: 2
+    domains: [staffing]
+    prompt: Which measure best compares staffing adequacy across hospitals of different sizes?
+    choices:
+      - Nurses per occupied bed
+      - Total nurses alone
+      - Difference between nurses and beds without division
+    answer:
+      - Nurses per occupied bed
+    explanation: Normalizing staff by occupied beds creates a comparable ratio across differently sized hospitals.
+    transfer_domains: [education, operations]
+
+  - id: ratio_transfer_001
+    type: transfer
+    concepts:
+      primary: [ratio]
+    difficulty: 2
+    domains: [design]
+    prompt: An image is resized from 1200 by 800 pixels. Which new size preserves its shape?
+    choices: [600 by 400 pixels, 600 by 500 pixels, 400 by 400 pixels]
+    answer: [600 by 400 pixels]
+    explanation: Both dimensions are halved, preserving the width-to-height ratio of three to two.
+    transfer_domains: [mapping, engineering]
+
+  - id: ratio_explanation_001
+    type: explanation
+    concepts:
+      primary: [ratio]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain why comparing two numerators without checking their denominators can produce a misleading conclusion.
+    explanation: A strong answer shows that raw counts reflect both relative frequency and group size, while a ratio normalizes by the relevant base.
+    transfer_domains: [public_policy, science]
+
+  - id: rate_recognition_001
+    type: recognition
+    concepts:
+      primary: [rate]
+      secondary: [ratio]
+    difficulty: 1
+    domains: [manufacturing]
+    prompt: A line produces 120 parts in two hours. Which value describes its average production rate?
+    choices: [60 parts per hour, 120 parts, 122 part-hours]
+    answer: [60 parts per hour]
+    explanation: Dividing output by elapsed time gives a rate of 60 parts for each hour.
+    transfer_domains: [transportation, computing]
+
+  - id: rate_contrast_001
+    type: contrast
+    concepts:
+      primary: [rate]
+      secondary: [stock_flow]
+    difficulty: 2
+    domains: [finance]
+    prompt: Which quantity is a rate rather than a total amount?
+    choices: [Interest earned per year, Account balance today, Total lifetime deposits]
+    answer: [Interest earned per year]
+    explanation: The per-year unit marks a rate over an interval; the other quantities are accumulated amounts.
+    transfer_domains: [climate, inventory]
+
+  - id: rate_application_001
+    type: application
+    concepts:
+      primary: [rate]
+    difficulty: 2
+    domains: [epidemiology]
+    prompt: Two towns report different infection counts and populations. Which measure best compares current incidence?
+    choices:
+      - New infections per 100,000 people per week
+      - Total infections without population or time
+      - The difference between town populations
+    answer:
+      - New infections per 100,000 people per week
+    explanation: Incidence requires normalization by both population exposure and time.
+    transfer_domains: [reliability, public_safety]
+
+  - id: rate_transfer_001
+    type: transfer
+    concepts:
+      primary: [rate]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: Traffic doubled and error count rose from 100 to 150. Which measure reveals whether reliability improved?
+    choices: [Errors per request, Error count alone, Requests minus errors]
+    answer: [Errors per request]
+    explanation: Error rate accounts for changing traffic volume; raw errors can rise while the proportion of failed requests falls.
+    transfer_domains: [medicine, manufacturing]
+
+  - id: rate_explanation_001
+    type: explanation
+    concepts:
+      primary: [rate]
+    difficulty: 2
+    domains: [transportation]
+    prompt: Explain why a rate should always be interpreted together with its numerator and denominator units.
+    explanation: A strong answer shows that identical numbers can describe different processes when they mean kilometers per hour, events per person, or failures per request.
+    transfer_domains: [science, finance]
+
+  - id: percentage_recognition_001
+    type: recognition
+    concepts:
+      primary: [percentage]
+      secondary: [ratio]
+    difficulty: 1
+    domains: [education]
+    prompt: Fifteen of sixty students selected an option. What percentage selected it?
+    choices: [25 percent, 15 percent, 40 percent]
+    answer: [25 percent]
+    explanation: Fifteen divided by sixty is one quarter, which is 25 per hundred.
+    transfer_domains: [polling, quality_control]
+
+  - id: percentage_contrast_001
+    type: contrast
+    concepts:
+      primary: [percentage]
+    difficulty: 2
+    domains: [polling]
+    prompt: Support rises from 40 percent to 50 percent. Which description is correct?
+    choices:
+      - An increase of 10 percentage points and 25 percent relative to the original level
+      - An increase of 10 percent and 25 percentage points
+      - An increase of 90 percentage points
+    answer:
+      - An increase of 10 percentage points and 25 percent relative to the original level
+    explanation: The absolute difference is 10 points, while 10 divided by the original 40 equals a 25 percent relative increase.
+    transfer_domains: [finance, public_health]
+
+  - id: percentage_application_001
+    type: application
+    concepts:
+      primary: [percentage]
+    difficulty: 2
+    domains: [retail]
+    prompt: A price falls 20 percent and then rises 20 percent. What happens relative to the starting price?
+    choices: [It ends 4 percent lower, It returns to the starting price, It ends 4 percent higher]
+    answer: [It ends 4 percent lower]
+    explanation: Starting at 100 gives 80 after the decrease and 96 after increasing 80 by 20 percent; sequential changes use different bases.
+    transfer_domains: [investing, demographics]
+
+  - id: percentage_transfer_001
+    type: transfer
+    concepts:
+      primary: [percentage]
+    difficulty: 2
+    domains: [energy]
+    prompt: A battery's usable capacity falls from 80 units to 60 units. What is the percentage decrease from the original capacity?
+    choices: [25 percent, 20 percent, 33.3 percent]
+    answer: [25 percent]
+    explanation: The loss is 20 units relative to the original 80, and 20 divided by 80 equals 25 percent.
+    transfer_domains: [finance, engineering]
+
+  - id: percentage_explanation_001
+    type: explanation
+    concepts:
+      primary: [percentage]
+    difficulty: 2
+    domains: [data_journalism]
+    prompt: Explain how a percentage can legitimately exceed 100 percent and give an example.
+    explanation: A strong answer notes that a ratio can exceed one, such as output rising from 40 to more than 80 or a value being more than twice its reference amount.
+    transfer_domains: [science, business]
+
+  - id: stock_flow_recognition_001
+    type: recognition
+    concepts:
+      primary: [stock_flow]
+      secondary: [rate]
+    difficulty: 2
+    domains: [hydrology]
+    prompt: Which pairing correctly labels a lake system?
+    choices:
+      - Water volume is a stock and river inflow per day is a flow
+      - Water volume is a flow and river inflow per day is a stock
+      - Both are stocks because both involve water
+    answer:
+      - Water volume is a stock and river inflow per day is a flow
+    explanation: Volume is measured at a moment, while inflow has volume-per-time units and changes that stock.
+    transfer_domains: [finance, inventory]
+
+  - id: stock_flow_contrast_001
+    type: contrast
+    concepts:
+      primary: [stock_flow]
+    difficulty: 2
+    domains: [climate]
+    prompt: Emissions per year begin falling but remain above annual removal. What happens to atmospheric accumulation?
+    choices:
+      - The stock keeps rising, but more slowly
+      - The stock immediately falls because inflow fell
+      - The stock becomes equal to the inflow rate
+    answer:
+      - The stock keeps rising, but more slowly
+    explanation: A declining inflow still increases the stock while it exceeds outflow; the sign of net flow controls stock change.
+    transfer_domains: [debt, queues]
+
+  - id: stock_flow_application_001
+    type: application
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [inventory]
+    prompt: A warehouse starts with 500 units, receives 80, and ships 120 during the day. What is the closing stock?
+    choices: [460 units, 540 units, 700 units]
+    answer: [460 units]
+    explanation: Closing stock equals starting stock plus inflow minus outflow, or 500 plus 80 minus 120.
+    transfer_domains: [finance, staffing]
+
+  - id: stock_flow_transfer_001
+    type: transfer
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [software_operations]
+    prompt: A support backlog contains 200 tickets. Teams resolve 40 per day while 55 arrive. Which conclusion follows?
+    choices:
+      - The backlog grows by 15 tickets per day
+      - The backlog shrinks because 40 tickets are resolved
+      - The backlog remains 200 because arrivals are a flow
+    answer:
+      - The backlog grows by 15 tickets per day
+    explanation: The backlog is a stock and net flow is 55 minus 40, adding 15 tickets each day.
+    transfer_domains: [healthcare, transportation]
+
+  - id: stock_flow_explanation_001
+    type: explanation
+    concepts:
+      primary: [stock_flow]
+    difficulty: 2
+    domains: [personal_finance]
+    prompt: Explain how debt can continue rising even after monthly borrowing has fallen.
+    explanation: A strong answer says the debt stock rises whenever borrowing and accrued interest still exceed repayments, even if that positive net inflow is smaller.
+    transfer_domains: [climate, inventory]
+
+  - id: correlation_recognition_001
+    type: recognition
+    concepts:
+      primary: [correlation]
+    difficulty: 2
+    domains: [finance]
+    prompt: Two asset prices tend to rise and fall together, without a claim that one changes the other. Which concept describes this pattern?
+    choices: [correlation, causation, variance]
+    answer: [correlation]
+    explanation: Correlation describes statistical co-movement without specifying its mechanism.
+    transfer_domains: [medicine, product_analytics]
+
+  - id: correlation_contrast_001
+    type: contrast
+    concepts:
+      primary: [correlation]
+      secondary: [causation, confounder]
+    difficulty: 3
+    domains: [public_health]
+    prompt: Ice-cream sales and drownings rise together during hot weather. What is the strongest justified conclusion from their correlation alone?
+    choices:
+      - They co-vary, while temperature is a plausible common cause to investigate
+      - Buying ice cream is proven to cause drowning
+      - Preventing ice-cream sales must eliminate drowning
+    answer:
+      - They co-vary, while temperature is a plausible common cause to investigate
+    explanation: Correlation establishes association; the seasonal common cause offers a mechanism that does not require a direct causal link.
+    transfer_domains: [economics, education]
+
+  - id: correlation_application_001
+    type: application
+    concepts:
+      primary: [correlation]
+      secondary: [causation]
+    difficulty: 3
+    domains: [product_analytics]
+    prompt: Feature usage correlates with retention. Which next step best tests whether changing usage would change retention?
+    choices:
+      - Run a defensible intervention or natural experiment and compare counterfactual outcomes
+      - Treat the correlation coefficient as a causal effect
+      - Keep only the most retained users and recalculate the association
+    answer:
+      - Run a defensible intervention or natural experiment and compare counterfactual outcomes
+    explanation: A causal question needs intervention or another design that addresses selection and common causes; correlation alone is insufficient.
+    transfer_domains: [medicine, public_policy]
+
+  - id: correlation_transfer_001
+    type: transfer
+    concepts:
+      primary: [correlation]
+    difficulty: 3
+    domains: [time_series]
+    prompt: Two unrelated quantities both rise steadily over ten years and therefore correlate strongly. Which check best addresses the shared-trend problem?
+    choices:
+      - Examine changes or detrended series and look for a mechanism
+      - Declare causation because the correlation is high
+      - Add more years with the same trend and ignore timing
+    answer:
+      - Examine changes or detrended series and look for a mechanism
+    explanation: Common trends can create spurious level correlations; transformations and mechanism checks test whether co-movement remains meaningful.
+    transfer_domains: [economics, climate]
+
+  - id: correlation_explanation_001
+    type: explanation
+    concepts:
+      primary: [correlation]
+    difficulty: 3
+    domains: [data_science]
+    prompt: Explain how two variables can have near-zero linear correlation while still having a strong relationship.
+    explanation: A strong answer gives a nonlinear or symmetric pattern, such as Y depending on X squared, where opposing linear trends cancel.
+    transfer_domains: [physics, machine_learning]

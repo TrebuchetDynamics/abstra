@@ -1,0 +1,232 @@
+exercises:
+  - id: causation_intervention_001
+    type: causal_structure
+    concepts:
+      primary: [causation]
+    difficulty: 2
+    domains: [product_management]
+    prompt: >
+      In a randomized test, X is a price decrease and Y is demand. Changing X changes Y
+      without an intermediate variable in the model. Choose the represented structure.
+    choices: [direct_cause, chain, common_cause, collider]
+    answer: [direct_cause]
+    explanation: Random assignment and deliberate intervention represent the direct arrow X → Y in this simplified model.
+    payload:
+      choice_diagrams:
+        direct_cause: "X → Y"
+        chain: "X → Z → Y"
+        common_cause: "X ← Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [medicine, economics]
+
+  - id: causation_shared_driver_001
+    type: causal_structure
+    concepts:
+      primary: [causation]
+      secondary: [confounder]
+    difficulty: 2
+    domains: [public_health]
+    prompt: >
+      Ice-cream sales X and drownings Y rise together because hot weather Z increases
+      both. Which structure shows why X need not cause Y?
+    choices: [chain, common_cause, collider]
+    answer: [common_cause]
+    explanation: Hot weather is a shared cause, so association between its effects does not establish a causal arrow between them.
+    payload:
+      choice_diagrams:
+        chain: "X → Z → Y"
+        common_cause: "X ← Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [business, epidemiology]
+
+  - id: confounder_deadline_001
+    type: causal_structure
+    concepts:
+      primary: [confounder]
+      secondary: [causation]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: >
+      Coffee consumption X is associated with coding errors Y. Deadline pressure Z
+      increases both coffee use and errors. Choose the graph.
+    choices: [common_cause, chain, collider]
+    answer: [common_cause]
+    explanation: Deadline pressure sends causal arrows into both measured variables, making it a confounder.
+    payload:
+      choice_diagrams:
+        common_cause: "X ← Z → Y"
+        chain: "X → Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [medicine, operations]
+
+  - id: confounder_motivation_001
+    type: causal_structure
+    concepts:
+      primary: [confounder]
+    difficulty: 3
+    domains: [education]
+    prompt: >
+      Tutoring X predicts grades Y, but prior motivation Z makes students more likely
+      to seek tutoring and to study independently. Which graph captures the concern?
+    choices: [chain, collider, common_cause]
+    answer: [common_cause]
+    explanation: Motivation is a plausible common cause of tutoring uptake and grades, so the raw association mixes effects.
+    payload:
+      choice_diagrams:
+        chain: "X → Z → Y"
+        collider: "X → Z ← Y"
+        common_cause: "X ← Z → Y"
+    transfer_domains: [health, product_analytics]
+
+  - id: mediator_training_001
+    type: causal_structure
+    concepts:
+      primary: [mediator]
+      secondary: [causation]
+    difficulty: 3
+    domains: [management]
+    prompt: >
+      Training X improves skill Z, and improved skill raises output Y. Which structure
+      represents skill transmitting the effect?
+    choices: [collider, common_cause, chain]
+    answer: [chain]
+    explanation: Skill lies on the causal path from training to output and is therefore a mediator.
+    payload:
+      choice_diagrams:
+        collider: "X → Z ← Y"
+        common_cause: "X ← Z → Y"
+        chain: "X → Z → Y"
+    transfer_domains: [medicine, education]
+
+  - id: mediator_price_001
+    type: causal_structure
+    concepts:
+      primary: [mediator]
+    difficulty: 3
+    domains: [public_policy]
+    prompt: >
+      A tax X raises retail price Z, and the higher price reduces consumption Y. Choose
+      the graph that represents the proposed mechanism.
+    choices: [common_cause, chain, collider]
+    answer: [chain]
+    explanation: Retail price is an intermediate mechanism carrying the tax's effect to consumption.
+    payload:
+      choice_diagrams:
+        common_cause: "X ← Z → Y"
+        chain: "X → Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [business, medicine]
+
+  - id: collider_admission_001
+    type: causal_structure
+    concepts:
+      primary: [collider]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [education]
+    prompt: >
+      Academic talent X and athletic ability Y both improve admission Z. A study keeps
+      only admitted students. Which graph shows the variable conditioned on?
+    choices: [chain, collider, common_cause]
+    answer: [collider]
+    explanation: Admission is a common effect where arrows collide; selecting on it can make its independent causes appear related.
+    payload:
+      choice_diagrams:
+        chain: "X → Z → Y"
+        collider: "X → Z ← Y"
+        common_cause: "X ← Z → Y"
+    transfer_domains: [hiring, medicine]
+
+  - id: collider_hospital_001
+    type: causal_structure
+    concepts:
+      primary: [collider]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [medicine]
+    prompt: >
+      Chronic illness X and serious injury Y can each cause hospitalization Z. The data
+      include only hospitalized people. Which structure warns against conditioning on Z?
+    choices: [common_cause, collider, chain]
+    answer: [collider]
+    explanation: Hospitalization is a shared effect of illness and injury; restricting data to it can induce an association between its causes.
+    payload:
+      choice_diagrams:
+        common_cause: "X ← Z → Y"
+        collider: "X → Z ← Y"
+        chain: "X → Z → Y"
+    transfer_domains: [hiring, social_science]
+
+  - id: causation_relay_001
+    type: causal_structure
+    concepts:
+      primary: [causation]
+      secondary: [mediator]
+    difficulty: 2
+    domains: [engineering]
+    prompt: A switch X activates relay Z, and the relay powers motor Y. Which graph represents this mechanism?
+    choices: [common_cause, collider, chain]
+    answer: [chain]
+    explanation: The relay transmits the switch's causal effect to the motor, forming a mechanistic chain.
+    payload:
+      choice_diagrams:
+        common_cause: "X ← Z → Y"
+        collider: "X → Z ← Y"
+        chain: "X → Z → Y"
+    transfer_domains: [biology, operations]
+
+  - id: confounder_baseline_health_001
+    type: causal_structure
+    concepts:
+      primary: [confounder]
+    difficulty: 3
+    domains: [medicine]
+    prompt: >
+      Supplement adherence X predicts recovery Y, but baseline health Z makes adherence
+      easier and independently improves recovery. Choose the graph.
+    choices: [collider, chain, common_cause]
+    answer: [common_cause]
+    explanation: Baseline health is a cause of both adherence and recovery, so it can confound their association.
+    payload:
+      choice_diagrams:
+        collider: "X → Z ← Y"
+        chain: "X → Z → Y"
+        common_cause: "X ← Z → Y"
+    transfer_domains: [education, economics]
+
+  - id: mediator_photosynthesis_001
+    type: causal_structure
+    concepts:
+      primary: [mediator]
+    difficulty: 3
+    domains: [biology]
+    prompt: Sunlight X increases photosynthesis Z, which increases plant growth Y. Choose the causal structure.
+    choices: [chain, common_cause, collider]
+    answer: [chain]
+    explanation: Photosynthesis is the intermediate process carrying the effect of sunlight to growth.
+    payload:
+      choice_diagrams:
+        chain: "X → Z → Y"
+        common_cause: "X ← Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [management, medicine]
+
+  - id: collider_hiring_001
+    type: causal_structure
+    concepts:
+      primary: [collider]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [hiring]
+    prompt: >
+      Technical skill X and strong referrals Y each increase hiring Z. An analysis only
+      includes hired employees. Which structure shows the selection hazard?
+    choices: [common_cause, chain, collider]
+    answer: [collider]
+    explanation: Hiring is the shared effect of skill and referrals; selecting employees by it can make those causes look negatively related.
+    payload:
+      choice_diagrams:
+        common_cause: "X ← Z → Y"
+        chain: "X → Z → Y"
+        collider: "X → Z ← Y"
+    transfer_domains: [education, medicine]

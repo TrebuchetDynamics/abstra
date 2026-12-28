@@ -1,0 +1,360 @@
+exercises:
+  - id: logic_recognition_001
+    type: recognition
+    concepts:
+      primary: [logic]
+    difficulty: 1
+    domains: [law]
+    prompt: A lawyer separates whether the evidence is true from whether the conclusion follows if the evidence is accepted. Which discipline of reasoning is being used?
+    choices: [logic, probability, abduction]
+    answer: [logic]
+    explanation: Logic evaluates the structure of an inference independently from the truth of its starting premises.
+    transfer_domains: [mathematics, software_engineering]
+
+  - id: logic_contrast_001
+    type: contrast
+    concepts:
+      primary: [logic]
+      secondary: [deduction]
+    difficulty: 2
+    domains: [philosophy]
+    prompt: An argument has a valid form but begins from a false premise. Which judgment is correct?
+    choices:
+      - The inference can be valid without the whole argument being sound
+      - A valid form guarantees every premise is true
+      - A false premise makes the inference form invalid
+    answer:
+      - The inference can be valid without the whole argument being sound
+    explanation: Validity concerns whether the conclusion follows; soundness additionally requires true premises.
+    transfer_domains: [law, science]
+
+  - id: logic_transfer_001
+    type: transfer
+    concepts:
+      primary: [logic]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: A permission rule says every administrator may deploy. Kai is not an administrator. What does logic permit you to conclude?
+    choices:
+      - Nothing yet about whether Kai may deploy
+      - Kai definitely may not deploy
+      - Kai must be an administrator
+    answer:
+      - Nothing yet about whether Kai may deploy
+    explanation: The rule gives a sufficient route to permission, not the claim that only administrators may deploy.
+    transfer_domains: [policy, mathematics]
+
+  - id: logic_application_001
+    type: application
+    concepts:
+      primary: [logic]
+    difficulty: 2
+    domains: [public_policy]
+    prompt: Which action best applies logic when evaluating a policy argument?
+    choices:
+      - Write the premises explicitly and test whether the conclusion follows from them
+      - Accept the conclusion because it is popular
+      - Reject every premise when the conclusion feels uncomfortable
+    answer:
+      - Write the premises explicitly and test whether the conclusion follows from them
+    explanation: Explicit premises and inference steps make hidden assumptions and invalid transitions inspectable.
+    transfer_domains: [business, law]
+
+  - id: logic_explanation_001
+    type: explanation
+    concepts:
+      primary: [logic]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain the difference between a valid argument and a sound argument without relying on jargon alone.
+    explanation: A strong answer says validity preserves the conclusion if premises are accepted, while soundness also requires those premises to be true.
+    transfer_domains: [education, philosophy]
+
+  - id: deduction_recognition_001
+    type: recognition
+    concepts:
+      primary: [deduction]
+      secondary: [logic]
+    difficulty: 1
+    domains: [mathematics]
+    prompt: Every even integer is divisible by two. Forty-six is even. Therefore forty-six is divisible by two. Which form of reasoning is this?
+    choices: [deduction, induction, abduction]
+    answer: [deduction]
+    explanation: The conclusion is guaranteed by a general premise plus a case that satisfies it.
+    transfer_domains: [law, computing]
+
+  - id: deduction_contrast_001
+    type: contrast
+    concepts:
+      primary: [deduction]
+      secondary: [induction]
+    difficulty: 2
+    domains: [scientific_reasoning]
+    prompt: Which inference is deductive rather than inductive?
+    choices:
+      - All sealed samples exclude air; this sample is sealed; therefore it excludes air
+      - Ninety sampled devices worked; therefore the next device will probably work
+      - The symptoms fit influenza better than the alternatives
+    answer:
+      - All sealed samples exclude air; this sample is sealed; therefore it excludes air
+    explanation: Its premises guarantee the conclusion; the other options generalize or select an explanation.
+    transfer_domains: [engineering, medicine]
+
+  - id: deduction_transfer_001
+    type: transfer
+    concepts:
+      primary: [deduction]
+    difficulty: 2
+    domains: [debugging]
+    prompt: A service cannot start without a configuration file. The service started. Which conclusion follows deductively?
+    choices:
+      - A configuration file was available to the service
+      - The configuration file was written correctly
+      - The service will never stop
+    answer:
+      - A configuration file was available to the service
+    explanation: If startup requires the file, observed startup entails that the requirement was met; it says nothing about quality or future uptime.
+    transfer_domains: [logic, operations]
+
+  - id: deduction_application_001
+    type: application
+    concepts:
+      primary: [deduction]
+    difficulty: 2
+    domains: [compliance]
+    prompt: A rule requires review for every contract above one million dollars. Which use of deduction is correct?
+    choices:
+      - This contract is above one million dollars, so the rule requires review
+      - Most large contracts are reviewed, so this small contract certainly was
+      - This contract was reviewed, so it must exceed one million dollars
+    answer:
+      - This contract is above one million dollars, so the rule requires review
+    explanation: The case satisfies the rule's stated condition, so its required consequence follows.
+    transfer_domains: [software, mathematics]
+
+  - id: deduction_explanation_001
+    type: explanation
+    concepts:
+      primary: [deduction]
+    difficulty: 2
+    domains: [education]
+    prompt: Explain why a valid deduction can be certain conditionally even when people disagree about its premises.
+    explanation: A strong answer distinguishes certainty of the premise-to-conclusion link from uncertainty about whether the premises are actually true.
+    transfer_domains: [law, philosophy]
+
+  - id: induction_recognition_001
+    type: recognition
+    concepts:
+      primary: [induction]
+    difficulty: 2
+    domains: [quality_control]
+    prompt: An engineer tests a random sample of bolts and uses the failure rate to estimate reliability of future production. Which reasoning mode is this?
+    choices: [induction, deduction, abduction]
+    answer: [induction]
+    explanation: Evidence from observed cases supports a revisable generalization about unobserved bolts.
+    transfer_domains: [medicine, polling]
+
+  - id: induction_contrast_001
+    type: contrast
+    concepts:
+      primary: [induction]
+      secondary: [deduction]
+    difficulty: 2
+    domains: [biology]
+    prompt: Thousands of observed members of a species share a trait. Why is extending that trait to every member inductive rather than deductive?
+    choices:
+      - Unobserved members could still be exceptions
+      - The observations logically guarantee the universal claim
+      - Generalization never uses evidence
+    answer:
+      - Unobserved members could still be exceptions
+    explanation: A finite sample can strongly support a generalization without entailing a universal conclusion.
+    transfer_domains: [astronomy, social_science]
+
+  - id: induction_transfer_001
+    type: transfer
+    concepts:
+      primary: [induction]
+    difficulty: 3
+    domains: [site_reliability]
+    prompt: A service met its latency target on 99.9 percent of representative requests last month. Which conclusion is appropriately inductive?
+    choices:
+      - It will probably meet the target on a similar request, subject to changed conditions
+      - It must meet the target on every future request
+      - The latency target caused the traffic pattern
+    answer:
+      - It will probably meet the target on a similar request, subject to changed conditions
+    explanation: Past representative frequency informs future expectation while remaining defeasible if the system or traffic changes.
+    transfer_domains: [manufacturing, medicine]
+
+  - id: induction_application_001
+    type: application
+    concepts:
+      primary: [induction]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [market_research]
+    prompt: Which study best supports an inductive generalization about all customers?
+    choices:
+      - Observe a representative sample and quantify uncertainty around the estimate
+      - Interview only the most active customers and claim certainty
+      - Choose examples after learning which ones support the claim
+    answer:
+      - Observe a representative sample and quantify uncertainty around the estimate
+    explanation: Induction becomes more reliable when observed cases represent the target population and uncertainty remains explicit.
+    transfer_domains: [public_health, manufacturing]
+
+  - id: induction_explanation_001
+    type: explanation
+    concepts:
+      primary: [induction]
+    difficulty: 2
+    domains: [forecasting]
+    prompt: Explain why more confirming observations can strengthen a forecast without turning it into a guarantee.
+    explanation: A strong answer notes that observations support stable patterns probabilistically while future cases or conditions may differ.
+    transfer_domains: [science, business]
+
+  - id: abduction_recognition_001
+    type: recognition
+    concepts:
+      primary: [abduction]
+    difficulty: 2
+    domains: [medicine]
+    prompt: A clinician compares several diseases and selects the one that best explains the fever, rash, and test results together. Which reasoning mode is this?
+    choices: [abduction, induction, deduction]
+    answer: [abduction]
+    explanation: The clinician reasons from observed effects toward the best available explanatory cause.
+    transfer_domains: [debugging, investigation]
+
+  - id: abduction_contrast_001
+    type: contrast
+    concepts:
+      primary: [abduction]
+      secondary: [induction]
+    difficulty: 2
+    domains: [science]
+    prompt: Which move is abductive rather than inductive?
+    choices:
+      - Propose a hidden planet because it would explain an observed orbital disturbance
+      - Estimate a defect rate from a random sample of products
+      - Derive a theorem from accepted axioms
+    answer:
+      - Propose a hidden planet because it would explain an observed orbital disturbance
+    explanation: It introduces a candidate cause to explain clues, rather than generalizing a frequency or deriving a necessity.
+    transfer_domains: [medicine, engineering]
+
+  - id: abduction_transfer_001
+    type: transfer
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [archaeology]
+    prompt: Similar pottery fragments appear along an ancient route. Which next step appropriately applies abductive reasoning?
+    choices:
+      - Treat trade as the leading explanation, then test it against migration and imitation
+      - Trade is deductively proven and alternatives are impossible
+      - Every future excavation must contain the same pottery
+    answer:
+      - Treat trade as the leading explanation, then test it against migration and imitation
+    explanation: Trade may best explain the pattern, but abduction remains comparative and open to competing mechanisms.
+    transfer_domains: [cybersecurity, astronomy]
+
+  - id: abduction_application_001
+    type: application
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: Several systems fail simultaneously. Which action best applies abductive reasoning?
+    choices:
+      - Rank hypotheses by how well each explains all clues, then seek discriminating evidence
+      - Commit to the first plausible cause and ignore conflicting logs
+      - Average the names of all possible failures
+    answer:
+      - Rank hypotheses by how well each explains all clues, then seek discriminating evidence
+    explanation: Good abduction compares explanatory coverage and then tests observations that separate the leading hypotheses.
+    transfer_domains: [medicine, operations]
+
+  - id: abduction_explanation_001
+    type: explanation
+    concepts:
+      primary: [abduction]
+    difficulty: 2
+    domains: [criminal_investigation]
+    prompt: Explain why the best current explanation should guide investigation without being treated as a conviction.
+    explanation: A strong answer says explanatory fit prioritizes hypotheses, while alternatives and new discriminating evidence must remain open.
+    transfer_domains: [debugging, diagnosis]
+
+  - id: necessary_sufficient_recognition_001
+    type: recognition
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 2
+    domains: [security]
+    prompt: A valid badge is required to enter a lab, but badge holders must also pass a biometric check. How should the badge condition be classified?
+    choices:
+      - Necessary but not sufficient
+      - Sufficient but not necessary
+      - Both necessary and sufficient
+    answer:
+      - Necessary but not sufficient
+    explanation: Entry cannot occur without a badge, but a badge alone does not guarantee entry.
+    transfer_domains: [medicine, engineering]
+
+  - id: necessary_sufficient_contrast_001
+    type: contrast
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 2
+    domains: [mathematics]
+    prompt: Being divisible by four guarantees being even, but some even numbers are not divisible by four. Which statement is correct?
+    choices:
+      - Divisibility by four is sufficient but not necessary for being even
+      - Divisibility by four is necessary but not sufficient for being even
+      - Being even is sufficient for divisibility by four
+    answer:
+      - Divisibility by four is sufficient but not necessary for being even
+    explanation: Every multiple of four is even, while evenness can occur without divisibility by four.
+    transfer_domains: [logic, computing]
+
+  - id: necessary_sufficient_transfer_001
+    type: transfer
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [medicine]
+    prompt: A pathogen is required for a disease, but many exposed people never become ill. Which description fits pathogen exposure?
+    choices:
+      - Necessary but not sufficient under the stated model
+      - Sufficient but not necessary
+      - Neither relevant nor required
+    answer:
+      - Necessary but not sufficient under the stated model
+    explanation: The disease requires exposure, yet exposure alone does not guarantee disease because other conditions matter.
+    transfer_domains: [security, engineering]
+
+  - id: necessary_sufficient_application_001
+    type: application
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [engineering]
+    prompt: A machine will start only with power, coolant, and an unlocked guard. Which diagnosis correctly uses necessary-condition reasoning?
+    choices:
+      - Missing power is enough to rule out startup even if the other conditions hold
+      - Available power guarantees startup by itself
+      - An unlocked guard makes coolant unnecessary
+    answer:
+      - Missing power is enough to rule out startup even if the other conditions hold
+    explanation: Each stated prerequisite is necessary; failure of any one blocks startup, while no single prerequisite guarantees it.
+    transfer_domains: [software, policy]
+
+  - id: necessary_sufficient_explanation_001
+    type: explanation
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 2
+    domains: [policy_design]
+    prompt: Explain the difference between a prerequisite and a guarantee using your own nontechnical example.
+    explanation: A strong answer shows that a necessary condition must be present, while a sufficient condition ensures the outcome when present.
+    transfer_domains: [medicine, everyday_decisions]

@@ -1,0 +1,69 @@
+exercises:
+  - id: synthesis_branch_performance_001
+    type: multi_concept
+    concepts:
+      primary: [regression_to_mean, selection_bias]
+    difficulty: 4
+    domains: [business]
+    prompt: >
+      A retailer studies only its ten fastest-growing stores, copies their tactics,
+      and celebrates when the group still beats the chain average next quarter—even
+      though the gap shrinks sharply. Which abstractions are needed to audit the claim?
+    choices:
+      - regression_to_mean
+      - selection_bias
+      - opportunity_cost
+      - abstraction
+    answer: [regression_to_mean, selection_bias]
+    explanation: >
+      The sample was selected using extreme growth, creating selection bias, and the
+      noisy extreme measurements are expected to move closer to average later.
+    payload:
+      max_selections: 3
+    transfer_domains: [sports, education]
+
+  - id: synthesis_screening_signal_001
+    type: multi_concept
+    concepts:
+      primary: [probability, base_rates]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: >
+      An alert catches 95% of real intrusions but also flags some normal traffic.
+      Intrusions are very rare. Which abstractions must an analyst combine before
+      treating an alert as proof of compromise?
+    choices:
+      - probability
+      - base_rates
+      - regression_to_mean
+      - opportunity_cost
+    answer: [probability, base_rates]
+    explanation: >
+      The alert supplies uncertain evidence, while the rarity of real intrusions
+      supplies the base rate needed to interpret that evidence.
+    payload:
+      max_selections: 3
+    transfer_domains: [medicine, quality_control]
+
+  - id: synthesis_product_workflow_001
+    type: multi_concept
+    concepts:
+      primary: [abstraction, opportunity_cost]
+    difficulty: 3
+    domains: [product_management]
+    prompt: >
+      A team considers building one reusable intake workflow instead of maintaining
+      five custom forms. Doing so delays its best alternative project. Which two
+      abstractions clarify both parts of the decision?
+    choices:
+      - abstraction
+      - opportunity_cost
+      - selection_bias
+      - base_rates
+    answer: [abstraction, opportunity_cost]
+    explanation: >
+      A reusable interface compresses repeated form-handling details, while the value
+      of the best delayed project is the choice's opportunity cost.
+    payload:
+      max_selections: 3
+    transfer_domains: [operations, software_engineering]

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/content/bundled_content_pack_loader.dart';
+import 'core/content/bundled_curriculum_bootstrapper.dart';
 import 'core/router/app_router.dart';
 import 'core/database/database_service.dart';
 
@@ -15,26 +18,30 @@ void main() async {
   // Initialize SQLite
   final dbService = DatabaseService();
   await dbService.init();
+  await BundledCurriculumBootstrapper(
+    database: dbService,
+    loader: BundledContentPackLoader(bundle: rootBundle),
+  ).ensureInstalled();
 
   runApp(
     ProviderScope(
       overrides: [
         databaseServiceProvider.overrideWithValue(dbService),
       ],
-      child: const ErgoApp(),
+      child: const AbstraApp(),
     ),
   );
 }
 
-class ErgoApp extends ConsumerWidget {
-  const ErgoApp({super.key});
+class AbstraApp extends ConsumerWidget {
+  const AbstraApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
-      title: 'Ergo',
+      title: 'Abstra',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF6200EE),

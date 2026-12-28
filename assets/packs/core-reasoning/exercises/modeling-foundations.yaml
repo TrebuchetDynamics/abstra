@@ -1,0 +1,358 @@
+exercises:
+  - id: model_recognition_001
+    type: recognition
+    concepts:
+      primary: [model]
+      secondary: [abstraction]
+    difficulty: 1
+    domains: [epidemiology]
+    prompt: A researcher builds a purpose-specific representation with compartments for susceptible, infected, and recovered people. Which concept names this tool?
+    choices: [model, correlation, ratio]
+    answer: [model]
+    explanation: The compartment system is a simplified representation that preserves processes relevant to disease spread.
+    transfer_domains: [climate, business]
+
+  - id: model_contrast_001
+    type: contrast
+    concepts:
+      primary: [model]
+      secondary: [map_territory]
+    difficulty: 2
+    domains: [engineering]
+    prompt: A wind-tunnel model predicts one aircraft behavior well but omits cabin economics. Which judgment is best?
+    choices:
+      - Its usefulness depends on the question, not on representing every aircraft feature
+      - Its detailed physical resemblance alone guarantees accurate aerodynamic prediction
+      - Accurate aerodynamic prediction justifies using it unchanged for cabin-pricing decisions
+    answer:
+      - Its usefulness depends on the question, not on representing every aircraft feature
+    explanation: Model adequacy is purpose-relative; useful simplification for one task does not guarantee adequacy for another.
+    transfer_domains: [medicine, strategy]
+
+  - id: model_application_001
+    type: application
+    concepts:
+      primary: [model]
+    difficulty: 2
+    domains: [business]
+    prompt: Which practice best applies model-based reasoning to a sales forecast?
+    choices:
+      - State assumptions, test predictions, and revise the model when conditions change
+      - Prefer in-sample fit even when the model's assumptions cannot be inspected
+      - Choose the most detailed model even when a simpler one validates better
+    answer:
+      - State assumptions, test predictions, and revise the model when conditions change
+    explanation: Explicit assumptions and out-of-sample feedback make a simplified representation inspectable and correctable.
+    transfer_domains: [science, public_policy]
+
+  - id: model_transfer_001
+    type: transfer
+    concepts:
+      primary: [model]
+    difficulty: 2
+    domains: [personal_finance]
+    prompt: A retirement spreadsheet assumes constant contributions and several possible returns. How should its result be interpreted?
+    choices:
+      - As a conditional projection useful within stated assumptions
+      - As the single most likely balance without testing sensitivity to its assumptions
+      - As useless because it cannot include every unexpected expense
+    answer:
+      - As a conditional projection useful within stated assumptions
+    explanation: The spreadsheet explores consequences of assumptions; it does not eliminate uncertainty or omitted events.
+    transfer_domains: [project_management, ecology]
+
+  - id: model_explanation_001
+    type: explanation
+    concepts:
+      primary: [model]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain why every useful model can be wrong in some respects without being useless.
+    explanation: A strong answer says models omit detail deliberately and should be judged by whether retained structure supports the intended explanation, prediction, or decision.
+    transfer_domains: [science, engineering]
+
+  - id: map_territory_recognition_001
+    type: recognition
+    concepts:
+      primary: [map_territory]
+      secondary: [model]
+    difficulty: 2
+    domains: [management]
+    prompt: A team improves a dashboard metric while customers become less satisfied because the metric captured only response speed. Which distinction was forgotten?
+    choices: [map_territory, expected_value, variance]
+    answer: [map_territory]
+    explanation: The metric is a representation of service quality, not service quality itself; optimizing it can exploit omitted dimensions.
+    transfer_domains: [education, public_policy]
+
+  - id: map_territory_contrast_001
+    type: contrast
+    concepts:
+      primary: [map_territory]
+    difficulty: 2
+    domains: [navigation]
+    prompt: A road map shows a short route that is currently flooded. Which statement best respects the map-territory distinction?
+    choices:
+      - The map can encode distance accurately while missing a changed real-world condition
+      - The map's encoded route should outrank newer field reports about current conditions
+      - The map should be discarded rather than updated with the changed condition
+    answer:
+      - The map can encode distance accurately while missing a changed real-world condition
+    explanation: A representation can be locally useful and still stale or incomplete relative to present reality.
+    transfer_domains: [strategy, medicine]
+
+  - id: map_territory_application_001
+    type: application
+    concepts:
+      primary: [map_territory]
+    difficulty: 3
+    domains: [product_analytics]
+    prompt: Which action best applies the map-territory distinction when a company uses weekly active users as its success metric?
+    choices:
+      - Check whether the metric still tracks durable customer value and inspect omitted harms
+      - Treat weekly activity as sufficient because it previously correlated with retention
+      - Increase activity and infer customer value from that proxy without checking outcomes
+    answer:
+      - Check whether the metric still tracks durable customer value and inspect omitted harms
+    explanation: A proxy must remain connected to the underlying outcome and be audited for dimensions it fails to represent.
+    transfer_domains: [healthcare, education]
+
+  - id: map_territory_transfer_001
+    type: transfer
+    concepts:
+      primary: [map_territory]
+    difficulty: 3
+    domains: [law]
+    prompt: A legal category treats two businesses alike even though their operating risks differ. Which response uses map-territory reasoning?
+    choices:
+      - Treat the category as a useful rule while checking whether its simplification fits this decision
+      - Apply the category without checking whether its omitted risk difference matters here
+      - Replace the category with another broad label without examining its purpose
+    answer:
+      - Treat the category as a useful rule while checking whether its simplification fits this decision
+    explanation: Categories compress reality for a purpose and should be tested where omitted differences may matter.
+    transfer_domains: [medicine, finance]
+
+  - id: map_territory_explanation_001
+    type: explanation
+    concepts:
+      primary: [map_territory]
+    difficulty: 2
+    domains: [data_journalism]
+    prompt: Explain how a measurement can be accurate yet still give a misleading picture of the phenomenon readers care about.
+    explanation: A strong answer distinguishes measurement accuracy for one feature from completeness and relevance to the broader real-world construct.
+    transfer_domains: [management, science]
+
+  - id: mechanism_recognition_001
+    type: recognition
+    concepts:
+      primary: [mechanism]
+      secondary: [causation]
+    difficulty: 2
+    domains: [engineering]
+    prompt: A blocked air filter reduces airflow, retained heat raises component temperature, and a sensor triggers shutdown. What does this traced sequence describe?
+    choices: [mechanism, correlation, distribution]
+    answer: [mechanism]
+    explanation: The sequence identifies intermediate interactions that transmit change from an obstruction to the observed shutdown.
+    transfer_domains: [biology, economics]
+
+  - id: mechanism_contrast_001
+    type: contrast
+    concepts:
+      primary: [mechanism]
+      secondary: [correlation]
+    difficulty: 3
+    domains: [medicine]
+    prompt: A biomarker correlates with recovery. Which additional evidence most directly supports a proposed mechanism?
+    choices:
+      - Intervening on the intermediate pathway changes recovery as the pathway predicts
+      - The biomarker association replicates in a larger observational sample
+      - Adjustment for measured variables leaves a residual association
+    answer:
+      - Intervening on the intermediate pathway changes recovery as the pathway predicts
+    explanation: A mechanism makes claims about intermediate causal steps that can be manipulated or independently observed.
+    transfer_domains: [engineering, social_science]
+
+  - id: mechanism_application_001
+    type: application
+    concepts:
+      primary: [mechanism]
+    difficulty: 3
+    domains: [pharmacology]
+    prompt: Which study best investigates how a drug lowers blood pressure rather than only whether it does?
+    choices:
+      - Measure predicted intermediate changes in vessel relaxation and test whether blocking them removes the effect
+      - Measure vessel relaxation only after recovery and infer that it preceded the outcome
+      - Show the drug and blood pressure are associated in routine records without tracing the pathway
+    answer:
+      - Measure predicted intermediate changes in vessel relaxation and test whether blocking them removes the effect
+    explanation: Mechanistic evidence links the intervention through predicted intermediate processes to the outcome.
+    transfer_domains: [software, organizational_design]
+
+  - id: mechanism_transfer_001
+    type: transfer
+    concepts:
+      primary: [mechanism]
+    difficulty: 3
+    domains: [software_operations]
+    prompt: Adding servers made response time worse. Which investigation is most mechanistic?
+    choices:
+      - Trace requests through load balancing, shared locks, queues, and database contention
+      - Add servers and treat any later improvement as confirmation of the proposed contention path
+      - Replicate the aggregate server-count association without measuring intermediate queues
+    answer:
+      - Trace requests through load balancing, shared locks, queues, and database contention
+    explanation: Following intermediate interactions can reveal coordination or bottleneck pathways hidden by aggregate association.
+    transfer_domains: [management, transportation]
+
+  - id: mechanism_explanation_001
+    type: explanation
+    concepts:
+      primary: [mechanism]
+    difficulty: 2
+    domains: [scientific_communication]
+    prompt: Explain why a plausible mechanism is more explanatory and testable than a label but provides weaker evidence than a pathway tested at its intermediate steps.
+    explanation: A strong answer distinguishes causal detail and predictions from an untested story, emphasizing evidence for each link.
+    transfer_domains: [medicine, engineering]
+
+  - id: counterfactual_recognition_001
+    type: recognition
+    concepts:
+      primary: [counterfactual]
+      secondary: [causation]
+    difficulty: 2
+    domains: [medicine]
+    prompt: To estimate a treatment effect, a researcher asks what the same patient's outcome would have been without treatment. Which concept is this?
+    choices: [counterfactual, correlation, base_rates]
+    answer: [counterfactual]
+    explanation: The unobserved alternative outcome under no treatment is the causal counterfactual.
+    transfer_domains: [policy, personal_decisions]
+
+  - id: counterfactual_contrast_001
+    type: contrast
+    concepts:
+      primary: [counterfactual]
+      secondary: [regression_to_mean]
+    difficulty: 3
+    domains: [education]
+    prompt: Students enter a program after unusually low scores and improve later. Why is their earlier score alone a weak counterfactual?
+    choices:
+      - Scores might rebound without the program, and other conditions may change
+      - Use a later cohort as the counterfactual merely because it attends the same school
+      - Subtract before and after scores and label the entire difference the program effect
+    answer:
+      - Scores might rebound without the program, and other conditions may change
+    explanation: A credible counterfactual estimates the no-program path, including regression and concurrent changes.
+    transfer_domains: [medicine, business]
+
+  - id: counterfactual_application_001
+    type: application
+    concepts:
+      primary: [counterfactual]
+    difficulty: 3
+    domains: [public_policy]
+    prompt: A city changes transit fares and ridership rises. Which design best estimates what ridership would otherwise have been?
+    choices:
+      - Compare with a credible control city while checking the parallel-trends assumption
+      - Attribute the change to fares after adjusting only for variables chosen from the same treated series
+      - Use the city's pre-policy trend without checking whether it plausibly would have continued
+    answer:
+      - Compare with a credible control city while checking the parallel-trends assumption
+    explanation: A relevant comparison approximates the missing no-policy trajectory while making its assumptions explicit.
+    transfer_domains: [economics, product_experiments]
+
+  - id: counterfactual_transfer_001
+    type: transfer
+    concepts:
+      primary: [counterfactual]
+      secondary: [opportunity_cost]
+    difficulty: 3
+    domains: [strategy]
+    prompt: A company celebrates revenue from a chosen project. Which question adds counterfactual reasoning?
+    choices:
+      - What revenue and capability would the best feasible alternative project have produced?
+      - Compare realized revenue only with the chosen project's original forecast
+      - Compare with a different project completed years earlier without adjusting for changed conditions
+    answer:
+      - What revenue and capability would the best feasible alternative project have produced?
+    explanation: Decision quality depends on the difference from a relevant alternative path, not success measured in isolation.
+    transfer_domains: [personal_finance, history]
+
+  - id: counterfactual_explanation_001
+    type: explanation
+    concepts:
+      primary: [counterfactual]
+    difficulty: 2
+    domains: [history]
+    prompt: Explain why causal effects depend on unobserved alternatives and how researchers can still learn about them.
+    explanation: A strong answer notes only one path is observed per case and describes randomized or carefully justified comparison groups as approximations.
+    transfer_domains: [medicine, policy]
+
+  - id: falsifiability_recognition_001
+    type: recognition
+    concepts:
+      primary: [falsifiability]
+    difficulty: 2
+    domains: [science]
+    prompt: A theory states exactly which observations would contradict its prediction. Which property does the theory exhibit?
+    choices: [falsifiability, abstraction, induction]
+    answer: [falsifiability]
+    explanation: The claim exposes itself to possible evidence that would count against it.
+    transfer_domains: [forecasting, product_experiments]
+
+  - id: falsifiability_contrast_001
+    type: contrast
+    concepts:
+      primary: [falsifiability]
+    difficulty: 2
+    domains: [philosophy]
+    prompt: Which claim is least falsifiable as stated?
+    choices:
+      - An invisible force explains the result and can accommodate every possible observed outcome
+      - This sensor reads within one degree under the listed laboratory conditions
+      - This intervention lowers the measured average within eight weeks
+    answer:
+      - An invisible force explains the result and can accommodate every possible observed outcome
+    explanation: No possible observation is allowed to count against the first claim, while the others make testable commitments.
+    transfer_domains: [science, auditing]
+
+  - id: falsifiability_application_001
+    type: application
+    concepts:
+      primary: [falsifiability]
+    difficulty: 3
+    domains: [forecasting]
+    prompt: Which practice most improves the falsifiability of a quarterly forecast?
+    choices:
+      - Specify the metric, time window, predicted range, and what outcome would count as failure
+      - Evaluate success using a broad qualitative goal selected in advance
+      - Specify a metric but no range or threshold that would count against the forecast
+    answer:
+      - Specify the metric, time window, predicted range, and what outcome would count as failure
+    explanation: Advance commitments prevent the claim from expanding after the fact to absorb every result.
+    transfer_domains: [business, public_policy]
+
+  - id: falsifiability_transfer_001
+    type: transfer
+    concepts:
+      primary: [falsifiability]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: A developer claims a cache always improves performance. Which test makes that claim vulnerable to evidence?
+    choices:
+      - Define workloads and a latency threshold, then compare cache-on and cache-off results
+      - Compare cached results with last year's uncached system despite changed workloads
+      - Select evaluation workloads after seeing which ones favor the cache
+    answer:
+      - Define workloads and a latency threshold, then compare cache-on and cache-off results
+    explanation: Operational conditions and failure thresholds identify observations that could contradict the performance claim.
+    transfer_domains: [medicine, engineering]
+
+  - id: falsifiability_explanation_001
+    type: explanation
+    concepts:
+      primary: [falsifiability]
+    difficulty: 2
+    domains: [education]
+    prompt: Explain why a falsifiable claim is not necessarily false and why one surprising result may not settle the matter.
+    explanation: A strong answer separates testability from truth and considers measurement error, auxiliary assumptions, and replication when interpreting failed predictions.
+    transfer_domains: [science, journalism]

@@ -1,0 +1,265 @@
+{
+  "goals": [
+    {
+      "depends_on": [],
+      "evidence": [
+        {
+          "kind": "executed",
+          "ref": "flutter test --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/quiz/quiz_screen_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "git diff --check",
+          "result": "pass"
+        }
+      ],
+      "id": "V1-QUIZ",
+      "priority": 1,
+      "source": "PRD.md#released-product-goals",
+      "status": "met",
+      "tasks": [
+        "V1Q-01",
+        "V1Q-02"
+      ],
+      "title": "Provide the released multiple-choice quiz modes"
+    },
+    {
+      "depends_on": [],
+      "evidence": [
+        {
+          "kind": "executed",
+          "ref": "dart format test/core/database_migration_preserves_history_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/core/database_migration_preserves_history_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test test/core/database_service_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "git diff --check",
+          "result": "pass"
+        }
+      ],
+      "id": "V1-LOCAL-DATA",
+      "priority": 2,
+      "source": "PRD.md#released-product-goals",
+      "status": "met",
+      "tasks": [
+        "V1D-01",
+        "V1D-02"
+      ],
+      "title": "Keep learning data available in local SQLite storage"
+    },
+    {
+      "depends_on": [],
+      "evidence": [
+        {
+          "kind": "executed",
+          "ref": "dart format test/features/storefront/storefront_failed_download_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/storefront/storefront_failed_download_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/storefront/storefront_screen_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "git diff --check",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "python ~/.hermes/shared-skills/repo-docs/scripts/goals.py validate /home/xel/git/trebuchet-dynamics/abstra",
+          "result": "pass"
+        }
+      ],
+      "id": "V1-PACKS",
+      "priority": 3,
+      "source": "PRD.md#released-product-goals",
+      "status": "met",
+      "tasks": [
+        "V1P-01",
+        "V1P-02"
+      ],
+      "title": "Browse and download quiz packs from a catalog"
+    },
+    {
+      "depends_on": [],
+      "evidence": [
+        {
+          "kind": "executed",
+          "ref": "dart format test/features/history/history_empty_filtered_persisted_flow_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub --concurrency=1 test/features/history/history_persisted_flow_test.dart",
+          "result": "fail"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub --concurrency=2",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/history/history_empty_filtered_persisted_flow_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/history/history_persisted_flow_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "flutter test --no-pub test/features/history/history_screen_test.dart && flutter test --no-pub test/features/history/providers/history_provider_test.dart",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "git diff --check",
+          "result": "pass"
+        },
+        {
+          "kind": "executed",
+          "ref": "python ~/.hermes/shared-skills/repo-docs/scripts/goals.py validate /home/xel/git/trebuchet-dynamics/abstra",
+          "result": "pass"
+        }
+      ],
+      "id": "V1-ANALYTICS",
+      "priority": 4,
+      "source": "PRD.md#released-product-goals",
+      "status": "met",
+      "tasks": [
+        "V1A-01",
+        "V1A-02"
+      ],
+      "title": "Present learning activity, performance and streak analytics"
+    }
+  ],
+  "tasks": [
+    {
+      "depends_on": [],
+      "goal": "V1-ANALYTICS",
+      "id": "V1A-01",
+      "section": "Done",
+      "status": "done",
+      "title": "Prove quiz activity appears in analytics after a session"
+    },
+    {
+      "depends_on": [
+        "V1A-01"
+      ],
+      "goal": "V1-ANALYTICS",
+      "id": "V1A-02",
+      "section": "Done",
+      "status": "done",
+      "title": "Verify analytics empty and filtered states in an app-level check"
+    },
+    {
+      "depends_on": [],
+      "goal": "V1-LOCAL-DATA",
+      "id": "V1D-01",
+      "section": "Done",
+      "status": "done",
+      "title": "Prove quiz progress persists across app restart"
+    },
+    {
+      "depends_on": [
+        "V1D-01"
+      ],
+      "goal": "V1-LOCAL-DATA",
+      "id": "V1D-02",
+      "section": "Done",
+      "status": "done",
+      "title": "Verify upgrade preserves existing quiz history"
+    },
+    {
+      "depends_on": [],
+      "goal": "V1-PACKS",
+      "id": "V1P-01",
+      "section": "Done",
+      "status": "done",
+      "title": "Prove catalog browsing and pack download in a user-flow test"
+    },
+    {
+      "depends_on": [
+        "V1P-01"
+      ],
+      "goal": "V1-PACKS",
+      "id": "V1P-02",
+      "section": "Done",
+      "status": "done",
+      "title": "Verify download failure leaves installed pack data intact"
+    },
+    {
+      "depends_on": [],
+      "goal": "V1-QUIZ",
+      "id": "V1Q-01",
+      "section": "Done",
+      "status": "done",
+      "title": "Prove released quiz modes in a user-flow test"
+    },
+    {
+      "depends_on": [
+        "V1Q-01"
+      ],
+      "goal": "V1-QUIZ",
+      "id": "V1Q-02",
+      "section": "Done",
+      "status": "done",
+      "title": "Verify quiz timeout and offline behavior in an app-level check"
+    }
+  ],
+  "version": 1
+}

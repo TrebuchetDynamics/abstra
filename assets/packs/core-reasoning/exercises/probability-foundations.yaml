@@ -1,0 +1,354 @@
+exercises:
+  - id: conditional_probability_recognition_001
+    type: recognition
+    concepts:
+      primary: [conditional_probability]
+      secondary: [base_rates]
+    difficulty: 2
+    domains: [medicine]
+    prompt: A clinician asks for the chance a patient has a disease specifically among people whose screening test is positive. Which concept frames that question?
+    choices: [conditional_probability, expected_value, variance]
+    answer: [conditional_probability]
+    explanation: The positive result defines a restricted reference group, so the target is disease probability conditional on that evidence.
+    transfer_domains: [cybersecurity, forecasting]
+
+  - id: conditional_probability_contrast_001
+    type: contrast
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [hiring]
+    prompt: Eighty percent of hired applicants passed a skills test. Which reversed claim is not supplied by that fact?
+    choices:
+      - Eighty percent of applicants who passed the test were hired
+      - The stated percentage conditions on being hired
+      - The stated percentage uses hired applicants as its reference group
+    answer:
+      - Eighty percent of applicants who passed the test were hired
+    explanation: P(pass given hired) does not determine P(hired given pass); reversing the condition changes the denominator.
+    transfer_domains: [medicine, education]
+
+  - id: conditional_probability_application_001
+    type: application
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [weather]
+    prompt: Rain occurs on 20 percent of all days but 70 percent of days with this storm pattern. Which estimate should guide a decision after the pattern is observed?
+    choices:
+      - The 70 percent rate within days having the observed pattern
+      - The unconditional 20 percent rate only
+      - The average of 20 and 70 percent without weighting
+    answer:
+      - The 70 percent rate within days having the observed pattern
+    explanation: Once the pattern is known, the relevant reference class is days where that condition holds.
+    transfer_domains: [logistics, agriculture]
+
+  - id: conditional_probability_transfer_001
+    type: transfer
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [reliability]
+    prompt: A warning light is on. Which quantity directly answers how worried an operator should be about component failure now?
+    choices:
+      - Probability of failure given the warning light
+      - Probability of the warning light given failure
+      - Overall probability that any light is on
+    answer:
+      - Probability of failure given the warning light
+    explanation: The operator observes the warning and needs failure probability within that conditioned set, not the likelihood in the reverse direction.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: conditional_probability_explanation_001
+    type: explanation
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain in plain language why the chance of smoke given fire is not the same question as the chance of fire given smoke.
+    explanation: A strong answer identifies the different reference groups and notes that smoke can have other common causes even if fire often produces smoke.
+    transfer_domains: [diagnosis, security]
+
+  - id: expected_value_recognition_001
+    type: recognition
+    concepts:
+      primary: [expected_value]
+      secondary: [probability]
+    difficulty: 2
+    domains: [insurance]
+    prompt: An insurer multiplies each possible claim size by its probability and adds the results. Which abstraction is being calculated?
+    choices: [expected_value, mean_median, variance]
+    answer: [expected_value]
+    explanation: Expected value is the probability-weighted sum of possible outcomes.
+    transfer_domains: [finance, product_strategy]
+
+  - id: expected_value_contrast_001
+    type: contrast
+    concepts:
+      primary: [expected_value]
+      secondary: [probability]
+    difficulty: 2
+    domains: [games]
+    prompt: A game pays 100 units with probability 10 percent and zero otherwise. Which statement correctly distinguishes expected value from the most likely outcome?
+    choices:
+      - Its expected value is 10 units even though zero is the most likely single outcome
+      - Its expected value must be zero because zero is most likely
+      - A player should expect to receive exactly 10 units on every play
+    answer:
+      - Its expected value is 10 units even though zero is the most likely single outcome
+    explanation: Expected value is a weighted average across repetitions, not necessarily an available or modal one-trial result.
+    transfer_domains: [insurance, forecasting]
+
+  - id: expected_value_application_001
+    type: application
+    concepts:
+      primary: [expected_value]
+      secondary: [opportunity_cost]
+    difficulty: 3
+    domains: [product_strategy]
+    prompt: Which comparison best applies expected value when choosing between uncertain projects?
+    choices:
+      - Weight each project's possible benefits and costs by their probabilities before comparing totals
+      - Compare only each project's best possible result
+      - Choose whichever project has the largest number of possible outcomes
+    answer:
+      - Weight each project's possible benefits and costs by their probabilities before comparing totals
+    explanation: Expected value combines outcome magnitude and likelihood so alternatives share a common probabilistic basis.
+    transfer_domains: [public_policy, finance]
+
+  - id: expected_value_transfer_001
+    type: transfer
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [public_health]
+    prompt: A prevention program has several possible effects across communities. Which summary captures its expected benefit per community?
+    choices:
+      - Sum each possible benefit multiplied by its probability
+      - Report only the largest possible benefit
+      - Average possible benefits without accounting for how likely each is
+    answer:
+      - Sum each possible benefit multiplied by its probability
+    explanation: Probability-weighted outcomes yield the expected benefit over comparable deployments.
+    transfer_domains: [ecology, operations]
+
+  - id: expected_value_explanation_001
+    type: explanation
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [personal_finance]
+    prompt: Explain why a positive expected value does not by itself make a gamble safe for someone who cannot survive the worst loss.
+    explanation: A strong answer separates average payoff from outcome spread, sequence, resources, and risk of ruin.
+    transfer_domains: [business, insurance]
+
+  - id: distribution_recognition_001
+    type: recognition
+    concepts:
+      primary: [distribution]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: An engineer examines the full pattern of part diameters, including clusters, spread, and tails rather than only the average. Which concept is central?
+    choices: [distribution, mean_median, expected_value]
+    answer: [distribution]
+    explanation: A distribution describes how frequency is allocated across the complete range of observed values.
+    transfer_domains: [finance, medicine]
+
+  - id: distribution_contrast_001
+    type: contrast
+    concepts:
+      primary: [distribution]
+      secondary: [mean_median, variance]
+    difficulty: 2
+    domains: [education]
+    prompt: Two classes have the same mean score. What can still differ in their distributions?
+    choices:
+      - Their spread, skew, clusters, and extreme values
+      - Nothing because equal means imply identical observations
+      - Only the labels assigned to students
+    answer:
+      - Their spread, skew, clusters, and extreme values
+    explanation: Equal central tendency does not determine distribution shape or variability.
+    transfer_domains: [economics, quality_control]
+
+  - id: distribution_application_001
+    type: application
+    concepts:
+      primary: [distribution]
+    difficulty: 3
+    domains: [site_reliability]
+    prompt: A service's average latency looks acceptable, but users report stalls. Which analysis best applies distribution thinking?
+    choices:
+      - Inspect percentiles, tail frequency, and whether requests form distinct clusters
+      - Recalculate the same average with more decimal places
+      - Remove the slowest requests before plotting anything
+    answer:
+      - Inspect percentiles, tail frequency, and whether requests form distinct clusters
+    explanation: User pain may live in a heavy tail or subgroup that the overall mean conceals.
+    transfer_domains: [transportation, medicine]
+
+  - id: distribution_transfer_001
+    type: transfer
+    concepts:
+      primary: [distribution]
+    difficulty: 3
+    domains: [ecology]
+    prompt: Two forests contain the same average tree height. Which observation most clearly shows why their distributions matter?
+    choices:
+      - One forest is uniform while the other mixes seedlings with very tall old trees
+      - Their equal average implies their age and height structures must match
+      - One forest contains more trees but has the same relative height pattern
+    answer:
+      - One forest is uniform while the other mixes seedlings with very tall old trees
+    explanation: The same average can arise from very different age structures, spreads, and shapes.
+    transfer_domains: [demography, finance]
+
+  - id: distribution_explanation_001
+    type: explanation
+    concepts:
+      primary: [distribution]
+    difficulty: 2
+    domains: [data_journalism]
+    prompt: Explain why publishing only an average can hide practically important information about a population.
+    explanation: A strong answer mentions variation, skew, subgroups, tails, or multiple shapes compatible with the same average.
+    transfer_domains: [public_policy, science]
+
+  - id: mean_median_recognition_001
+    type: recognition
+    concepts:
+      primary: [mean_median]
+      secondary: [distribution]
+    difficulty: 1
+    domains: [housing]
+    prompt: A few extremely expensive homes pull the average price far above what a typical buyer sees. Which summary is likely more representative of the middle listing?
+    choices: [median, mean, variance]
+    answer: [median]
+    explanation: The median depends on ordered position and is less affected by a small number of extreme prices.
+    transfer_domains: [income, website_latency]
+
+  - id: mean_median_contrast_001
+    type: contrast
+    concepts:
+      primary: [mean_median]
+    difficulty: 2
+    domains: [mathematics]
+    prompt: For the values 2, 3, 4, and 100, which statement is correct?
+    choices:
+      - The mean is 27.25 and the median is 3.5
+      - The mean and median are both 27.25
+      - The median is 100 because it is the largest value
+    answer:
+      - The mean is 27.25 and the median is 3.5
+    explanation: The mean uses all magnitudes, while the even-sized median averages the two middle ordered values.
+    transfer_domains: [statistics, finance]
+
+  - id: mean_median_application_001
+    type: application
+    concepts:
+      primary: [mean_median]
+    difficulty: 2
+    domains: [compensation]
+    prompt: Executive pay is extremely skewed. Which reporting choice best helps employees understand both the payroll total and a typical salary?
+    choices:
+      - Report both mean and median and explain why they differ
+      - Report only the larger summary
+      - Remove high salaries until both summaries match
+    answer:
+      - Report both mean and median and explain why they differ
+    explanation: The mean reflects total magnitude per person while the median locates the middle employee; skew makes both informative.
+    transfer_domains: [housing, public_policy]
+
+  - id: mean_median_transfer_001
+    type: transfer
+    concepts:
+      primary: [mean_median]
+    difficulty: 2
+    domains: [network_performance]
+    prompt: Most requests finish in 50 milliseconds, but a few take several seconds. Which summary better describes the experience of the middle request?
+    choices: [median, mean, variance]
+    answer: [median]
+    explanation: The median identifies the middle ordered request and resists the small number of extreme delays that pull up the mean.
+    transfer_domains: [emergency_response, logistics]
+
+  - id: mean_median_explanation_001
+    type: explanation
+    concepts:
+      primary: [mean_median]
+    difficulty: 2
+    domains: [economics]
+    prompt: Explain how mean income can rise while the income of the median person stays unchanged.
+    explanation: A strong answer notes that sufficiently large gains near the top raise the arithmetic average without moving the middle ordered person.
+    transfer_domains: [business, demographics]
+
+  - id: variance_recognition_001
+    type: recognition
+    concepts:
+      primary: [variance]
+      secondary: [mean_median]
+    difficulty: 2
+    domains: [quality_control]
+    prompt: Two machines produce the same average diameter, but one machine's parts fluctuate much more widely. Which measure distinguishes them?
+    choices: [variance, median, expected_value]
+    answer: [variance]
+    explanation: Variance captures spread around the mean even when central values match.
+    transfer_domains: [finance, medicine]
+
+  - id: variance_contrast_001
+    type: contrast
+    concepts:
+      primary: [variance]
+      secondary: [mean_median]
+    difficulty: 2
+    domains: [statistics]
+    prompt: Which dataset has the same mean of 10 as [9, 10, 11] but greater variance?
+    choices:
+      - "[0, 10, 20]"
+      - "[9, 10, 11]"
+      - "[10, 10, 10]"
+    answer:
+      - "[0, 10, 20]"
+    explanation: Both nonconstant sets average 10, but deviations of 10 are much larger than deviations of 1 and therefore produce greater squared spread.
+    transfer_domains: [science, engineering]
+
+  - id: variance_application_001
+    type: application
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [finance]
+    prompt: Two investments have the same historical mean return. Which comparison best applies variance?
+    choices:
+      - Compare how widely each investment's returns deviate around its mean
+      - Choose either because equal means imply identical risk
+      - Compare only the largest return from each
+    answer:
+      - Compare how widely each investment's returns deviate around its mean
+    explanation: Variance exposes volatility hidden by equal average returns, though it is not a complete measure of investment risk.
+    transfer_domains: [manufacturing, forecasting]
+
+  - id: variance_transfer_001
+    type: transfer
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [logistics]
+    prompt: Two couriers average 30-minute delivery. Which pattern indicates higher variance?
+    choices:
+      - Deliveries alternate between about 10 and 50 minutes
+      - Nearly every delivery takes between 29 and 31 minutes
+      - Both couriers complete the same number of deliveries
+    answer:
+      - Deliveries alternate between about 10 and 50 minutes
+    explanation: Outcomes farther from the shared mean contribute larger squared deviations and therefore greater variance.
+    transfer_domains: [healthcare, project_management]
+
+  - id: variance_explanation_001
+    type: explanation
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [communication]
+    prompt: Explain why variance is useful for comparison but should not be described as an ordinary distance in the original units.
+    explanation: A strong answer notes that variance averages squared deviations, so its units are squared; standard deviation restores the original units.
+    transfer_domains: [education, data_analysis]

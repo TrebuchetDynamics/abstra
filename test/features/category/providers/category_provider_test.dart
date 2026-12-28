@@ -36,6 +36,12 @@ void main() {
                   description TEXT NOT NULL DEFAULT ''
                 );
               ''');
+              await db.execute('''
+                CREATE TABLE questions (
+                  id TEXT PRIMARY KEY,
+                  subject_id TEXT NOT NULL
+                );
+              ''');
               // Seed test data
               await db.insert('categories', {
                 'id': 'cat_1',
@@ -66,6 +72,14 @@ void main() {
                 'category_id': 'cat_2',
                 'name': 'Physics',
                 'description': 'Gravity, light, and motion.',
+              });
+              await db.insert('questions', {
+                'id': 'question_1',
+                'subject_id': 'sub_1',
+              });
+              await db.insert('questions', {
+                'id': 'question_2',
+                'subject_id': 'sub_1',
               });
             }));
 
@@ -122,5 +136,27 @@ void main() {
     final subjects = await container.read(subjectsProvider('cat_2').future);
 
     expect(subjects[0].description, 'Gravity, light, and motion.');
+  });
+
+  test('Returns the question count for a subject', () async {
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+
+    final questionCount =
+        await container.read(questionCountProvider('sub_1').future);
+
+    expect(questionCount, 2);
+  });
+
+  test('Returns zero when a subject has no matching questions', () async {
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+
+    final questionCount =
+        await container.read(questionCountProvider('sub_2').future);
+
+    expect(questionCount, 0);
   });
 }

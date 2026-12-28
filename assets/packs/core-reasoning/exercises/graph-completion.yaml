@@ -1,0 +1,154 @@
+exercises:
+  - id: abstraction_graph_001
+    type: graph_completion
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: Which conceptual handle completes this compression graph?
+    choices: [probability, abstraction, opportunity_cost]
+    answer: [abstraction]
+    explanation: An abstraction compresses repeated details into a representation that preserves reusable structure.
+    payload:
+      graph_template: "Repeated details → ? → Reusable representation"
+      missing_kind: concept
+    transfer_domains: [design, biology]
+
+  - id: probability_graph_001
+    type: graph_completion
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [decision_making]
+    prompt: Which abstraction connects possible outcomes to an uncertainty-aware decision?
+    choices: [probability, base_rates, causation]
+    answer: [probability]
+    explanation: Probability assigns relative weight to possible outcomes so choices can reflect uncertainty.
+    payload:
+      graph_template: "Possible outcomes → ? → Weighted decision"
+      missing_kind: concept
+    transfer_domains: [weather, logistics]
+
+  - id: base_rates_graph_001
+    type: graph_completion
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 2
+    domains: [cybersecurity]
+    prompt: Which concept must enter before a case-specific alert is interpreted?
+    choices: [selection_bias, base_rates, regression_to_mean]
+    answer: [base_rates]
+    explanation: Base rates supply the background prevalence against which new case evidence must be weighed.
+    payload:
+      graph_template: "Population prevalence → ? → Interpreted alert"
+      missing_kind: concept
+    transfer_domains: [medicine, hiring]
+
+  - id: regression_graph_001
+    type: graph_completion
+    concepts:
+      primary: [regression_to_mean]
+    difficulty: 3
+    domains: [sports]
+    prompt: Which pattern completes the transition from an extreme noisy result to a milder follow-up?
+    choices: [selection_bias, causation, regression_to_mean]
+    answer: [regression_to_mean]
+    explanation: When an extreme measurement includes unusual noise, a fresh measurement tends to be less extreme.
+    payload:
+      graph_template: "Extreme result + noise → ? → Less-extreme follow-up"
+      missing_kind: concept
+    transfer_domains: [medicine, business]
+
+  - id: selection_bias_graph_001
+    type: graph_completion
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [user_research]
+    prompt: Which failure mode can selective inclusion insert between a target population and an observed sample?
+    choices: [base_rates, selection_bias, mediator]
+    answer: [selection_bias]
+    explanation: When inclusion depends on outcome-related traits, the observed sample can encode selection bias.
+    payload:
+      graph_template: "Target population → Selective inclusion → ?"
+      missing_kind: concept
+    transfer_domains: [media, science]
+
+  - id: opportunity_cost_graph_001
+    type: graph_completion
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [strategy]
+    prompt: Which concept links a chosen action to the best feasible option it displaces?
+    choices: [abstraction, opportunity_cost, probability]
+    answer: [opportunity_cost]
+    explanation: Opportunity cost is specifically the value of the best feasible alternative forgone by the choice.
+    payload:
+      graph_template: "Chosen action → ? → Best forgone alternative"
+      missing_kind: concept
+    transfer_domains: [personal_finance, public_policy]
+
+  - id: causation_graph_001
+    type: graph_completion
+    concepts:
+      primary: [causation]
+    difficulty: 2
+    domains: [scientific_research]
+    prompt: Which relation connects an intervention with the outcome difference it produces?
+    choices: [correlation, causation, selection_bias]
+    answer: [causation]
+    explanation: Causation concerns how an outcome would change under intervention, not association alone.
+    payload:
+      graph_template: "Intervention → ? → Outcome difference"
+      missing_kind: relationship
+    transfer_domains: [engineering, economics]
+
+  - id: confounder_graph_001
+    type: graph_completion
+    concepts:
+      primary: [confounder]
+      secondary: [causation]
+    difficulty: 3
+    domains: [epidemiology]
+    prompt: Which causal role belongs at the shared source of exposure and outcome?
+    choices: [collider, mediator, confounder]
+    answer: [confounder]
+    explanation: A confounder is a common cause with arrows into both the exposure and outcome.
+    payload:
+      graph_template: "Exposure ← ? → Outcome"
+      missing_kind: concept
+    transfer_domains: [economics, product_analytics]
+
+  - id: mediator_graph_001
+    type: graph_completion
+    concepts:
+      primary: [mediator]
+      secondary: [causation]
+    difficulty: 3
+    domains: [biology]
+    prompt: Which causal role completes this mechanistic path?
+    choices: [confounder, mediator, collider]
+    answer: [mediator]
+    explanation: A mediator is the intermediate node through which a causal effect travels.
+    payload:
+      graph_template: "Cause → ? → Outcome"
+      missing_kind: concept
+    transfer_domains: [management, medicine]
+
+  - id: collider_graph_001
+    type: graph_completion
+    concepts:
+      primary: [collider]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [hiring]
+    prompt: Which causal role belongs where arrows from two causes meet?
+    choices: [mediator, confounder, collider]
+    answer: [collider]
+    explanation: A collider is a shared effect; conditioning on it can create a misleading association between its causes.
+    payload:
+      graph_template: "Cause A → ? ← Cause B"
+      missing_kind: concept
+    transfer_domains: [medicine, education]

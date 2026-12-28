@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({super.key, this.readOnboardingComplete});
+
+  final Future<bool> Function()? readOnboardingComplete;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -35,12 +37,22 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(seconds: 2), () async {
       if (!mounted) return;
-      final prefs = await SharedPreferences.getInstance();
-      final onboardingDone = prefs.getBool('onboarding_complete') ?? false;
+      var onboardingDone = false;
+      try {
+        onboardingDone = await (widget.readOnboardingComplete?.call() ??
+            _readOnboardingComplete());
+      } catch (_) {
+        // A failed read uses the same default as a missing key.
+      }
       if (mounted) {
         context.goNamed(onboardingDone ? 'home' : 'onboarding');
       }
     });
+  }
+
+  Future<bool> _readOnboardingComplete() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('onboarding_complete') ?? false;
   }
 
   @override

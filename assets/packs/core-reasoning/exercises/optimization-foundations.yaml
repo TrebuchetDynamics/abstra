@@ -1,0 +1,359 @@
+exercises:
+  - id: constraint_recognition_001
+    type: recognition
+    concepts:
+      primary: [constraint]
+    difficulty: 1
+    domains: [construction]
+    prompt: A design must fit the available site, meet safety code, and cost no more than the approved budget. What do these conditions represent?
+    choices: [Constraints, Correlations, Counterfactuals]
+    answer: [Constraints]
+    explanation: Each condition excludes otherwise imaginable designs from the feasible set.
+    transfer_domains: [software, public_policy]
+
+  - id: constraint_contrast_001
+    type: contrast
+    concepts:
+      primary: [constraint]
+    difficulty: 2
+    domains: [project_management]
+    prompt: Which statement distinguishes a hard constraint from a preference?
+    choices:
+      - Violating a hard constraint makes an option infeasible, while a preference affects how feasible options are ranked
+      - Any stated preference is physically impossible to relax
+      - A constraint is simply the option with the highest score
+    answer:
+      - Violating a hard constraint makes an option infeasible, while a preference affects how feasible options are ranked
+    explanation: Constraints define admissibility; objectives and preferences compare candidates that remain admissible.
+    transfer_domains: [engineering, personal_decisions]
+
+  - id: constraint_application_001
+    type: application
+    concepts:
+      primary: [constraint]
+    difficulty: 2
+    domains: [scheduling]
+    prompt: A project repeatedly misses deadlines because one required specialist is available only two hours daily. What is the best first response?
+    choices:
+      - Model specialist availability as a capacity constraint and test ways to relax or route around it
+      - Refine tasks that never require the specialist
+      - Treat the deadline as proof that capacity is unlimited
+    answer:
+      - Model specialist availability as a capacity constraint and test ways to relax or route around it
+    explanation: Making the limiting requirement explicit focuses redesign on the boundary that excludes feasible schedules.
+    transfer_domains: [healthcare, manufacturing]
+
+  - id: constraint_transfer_001
+    type: transfer
+    concepts:
+      primary: [constraint]
+    difficulty: 2
+    domains: [ecology]
+    prompt: A population cannot keep growing because nesting habitat is scarce despite abundant food. Which reasoning move is most useful?
+    choices:
+      - Identify habitat as the active constraint rather than averaging all resources together
+      - Conclude every resource is equally limiting
+      - Increase food and assume habitat capacity must rise
+    answer:
+      - Identify habitat as the active constraint rather than averaging all resources together
+    explanation: A single scarce requirement can bound feasible population size even when other inputs are plentiful.
+    transfer_domains: [computing, business]
+
+  - id: constraint_explanation_001
+    type: explanation
+    concepts:
+      primary: [constraint]
+    difficulty: 2
+    domains: [strategy]
+    prompt: Explain why distinguishing fixed constraints from assumptions that can be changed improves problem solving.
+    explanation: A strong answer separates genuine feasibility boundaries from inherited choices and shows how relaxing one assumption can open a new solution space.
+    transfer_domains: [engineering, policy]
+
+  - id: trade_off_recognition_001
+    type: recognition
+    concepts:
+      primary: [trade_off]
+      secondary: [constraint]
+    difficulty: 1
+    domains: [product_design]
+    prompt: Under a fixed device size, adding a larger battery leaves less room for a high-power speaker. Which concept describes this tension?
+    choices: [Trade-off, Equilibrium, Selection bias]
+    answer: [Trade-off]
+    explanation: Two valued features compete for the same constrained space, so gaining one sacrifices some of the other.
+    transfer_domains: [policy, personal_finance]
+
+  - id: trade_off_contrast_001
+    type: contrast
+    concepts:
+      primary: [trade_off]
+      secondary: [opportunity_cost]
+    difficulty: 2
+    domains: [economics]
+    prompt: Which statement best contrasts a trade-off with opportunity cost?
+    choices:
+      - A trade-off describes competing outcomes, while opportunity cost values the best alternative forgone by a choice
+      - Opportunity cost means all competing outcomes can be maximized together
+      - A trade-off exists only when money changes hands
+    answer:
+      - A trade-off describes competing outcomes, while opportunity cost values the best alternative forgone by a choice
+    explanation: The ideas are linked but answer different questions about tension and the value sacrificed.
+    transfer_domains: [engineering, time_management]
+
+  - id: trade_off_application_001
+    type: application
+    concepts:
+      primary: [trade_off]
+    difficulty: 3
+    domains: [public_policy]
+    prompt: A city can reduce traffic delay with faster roads, but induced demand may increase emissions and neighborhood disruption. What should analysis do?
+    choices:
+      - Compare multiple valued outcomes under explicit constraints rather than optimize travel time alone
+      - Treat travel time as the only possible objective because it is easy to measure
+      - Add the outcomes together without choosing units or values
+    answer:
+      - Compare multiple valued outcomes under explicit constraints rather than optimize travel time alone
+    explanation: Trade-off analysis makes competing objectives visible instead of hiding sacrifices inside one metric.
+    transfer_domains: [healthcare, energy]
+
+  - id: trade_off_transfer_001
+    type: transfer
+    concepts:
+      primary: [trade_off]
+    difficulty: 3
+    domains: [machine_learning]
+    prompt: Lowering a fraud detector threshold catches more fraud but blocks more legitimate purchases. Which approach respects the trade-off?
+    choices:
+      - Evaluate detection and false-block costs across thresholds for the intended context
+      - Select the threshold with the most alerts regardless of false blocks
+      - Assume one threshold maximizes every metric
+    answer:
+      - Evaluate detection and false-block costs across thresholds for the intended context
+    explanation: Threshold changes move between competing error types whose consequences must be valued in context.
+    transfer_domains: [medicine, security]
+
+  - id: trade_off_explanation_001
+    type: explanation
+    concepts:
+      primary: [trade_off]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain why discovering a trade-off does not prove that its current frontier can never improve.
+    explanation: A strong answer distinguishes movement along a frontier from innovations that relax constraints and shift the frontier outward.
+    transfer_domains: [technology, policy]
+
+  - id: bottleneck_recognition_001
+    type: recognition
+    concepts:
+      primary: [bottleneck]
+      secondary: [rate]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: Cutting takes 100 parts hourly, assembly 90, and inspection 55. Finished output remains near 55 despite faster cutting. What is inspection?
+    choices: [The bottleneck, The equilibrium, The median]
+    answer: [The bottleneck]
+    explanation: Inspection has the lowest effective capacity and therefore limits end-to-end throughput.
+    transfer_domains: [software, healthcare]
+
+  - id: bottleneck_contrast_001
+    type: contrast
+    concepts:
+      primary: [bottleneck]
+      secondary: [constraint]
+    difficulty: 2
+    domains: [operations]
+    prompt: Which observation most strongly identifies a bottleneck rather than merely a busy stage?
+    choices:
+      - Work persistently queues before it and downstream stages wait for its output
+      - Its employees report high effort during one unusual hour
+      - Its equipment has the highest purchase price
+    answer:
+      - Work persistently queues before it and downstream stages wait for its output
+    explanation: A bottleneck is defined by system-level flow limitation, not cost or local busyness alone.
+    transfer_domains: [logistics, computing]
+
+  - id: bottleneck_application_001
+    type: application
+    concepts:
+      primary: [bottleneck]
+    difficulty: 3
+    domains: [healthcare]
+    prompt: Clinics add examination rooms, but patient discharge still waits on one daily pharmacy batch. Which change is most likely to improve throughput?
+    choices:
+      - Increase or spread pharmacy release capacity, then measure where the constraint moves
+      - Add more examination rooms while leaving pharmacy timing unchanged
+      - Maximize arrivals without tracking queues
+    answer:
+      - Increase or spread pharmacy release capacity, then measure where the constraint moves
+    explanation: Improving the current limiting stage can raise throughput, after which another stage may become the bottleneck.
+    transfer_domains: [manufacturing, public_services]
+
+  - id: bottleneck_transfer_001
+    type: transfer
+    concepts:
+      primary: [bottleneck]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: Ten application servers all wait on a database connection pool capped at twenty requests. Which experiment targets the suspected bottleneck?
+    choices:
+      - Measure queueing at the pool and vary its safe capacity while observing end-to-end throughput
+      - Add application servers without measuring database waits
+      - Optimize client animations and infer database capacity improved
+    answer:
+      - Measure queueing at the pool and vary its safe capacity while observing end-to-end throughput
+    explanation: The experiment changes the limiting shared resource and tests whether overall throughput follows.
+    transfer_domains: [transportation, telecommunications]
+
+  - id: bottleneck_explanation_001
+    type: explanation
+    concepts:
+      primary: [bottleneck]
+    difficulty: 2
+    domains: [management]
+    prompt: Explain why improving a bottleneck often causes a different bottleneck to appear.
+    explanation: A strong answer says system capacity is determined by the tightest current limit, so relaxing it exposes the next-lowest effective capacity.
+    transfer_domains: [engineering, personal_productivity]
+
+  - id: equilibrium_recognition_001
+    type: recognition
+    concepts:
+      primary: [equilibrium]
+    difficulty: 2
+    domains: [chemistry]
+    prompt: Forward and reverse reactions continue at equal rates, so concentrations remain stable. Which concept describes the state?
+    choices: [Equilibrium, Optimization, Exponential growth]
+    answer: [Equilibrium]
+    explanation: The stable concentrations result from balanced opposing flows, not from an absence of molecular activity.
+    transfer_domains: [economics, ecology]
+
+  - id: equilibrium_contrast_001
+    type: contrast
+    concepts:
+      primary: [equilibrium]
+      secondary: [optimization]
+    difficulty: 3
+    domains: [economics]
+    prompt: A congested road pattern persists because no single driver can improve their trip by switching routes. What does persistence prove?
+    choices:
+      - The pattern can be an equilibrium without minimizing total travel time
+      - The pattern must be socially optimal because it persists
+      - No vehicles are moving because equilibrium means inactivity
+    answer:
+      - The pattern can be an equilibrium without minimizing total travel time
+    explanation: Individual incentives can stabilize a collectively inefficient state; equilibrium and optimality are distinct.
+    transfer_domains: [game_theory, ecology]
+
+  - id: equilibrium_application_001
+    type: application
+    concepts:
+      primary: [equilibrium]
+    difficulty: 3
+    domains: [markets]
+    prompt: At the current price, buyers demand far more units than sellers offer. Which conclusion follows in a simple responsive market model?
+    choices:
+      - The state is not a market-clearing equilibrium and shortage pressures may change price or quantity
+      - Demand and supply are balanced because a price exists
+      - The shortage proves the current price is globally optimal
+    answer:
+      - The state is not a market-clearing equilibrium and shortage pressures may change price or quantity
+    explanation: Market-clearing equilibrium requires offered and demanded quantities to balance under the model.
+    transfer_domains: [labor, energy]
+
+  - id: equilibrium_transfer_001
+    type: transfer
+    concepts:
+      primary: [equilibrium]
+      secondary: [feedback]
+    difficulty: 3
+    domains: [ecology]
+    prompt: A predator-prey system fluctuates around recurring ranges rather than settling at fixed counts. Can equilibrium reasoning still help?
+    choices:
+      - Yes, a dynamic pattern can persist through balancing responses without static values
+      - No, equilibrium requires every measured value to be constant
+      - Yes, because any fluctuation is automatically optimal
+    answer:
+      - Yes, a dynamic pattern can persist through balancing responses without static values
+    explanation: Persistent dynamic regimes can reflect balanced system responses even though individual stocks continue changing.
+    transfer_domains: [physiology, economics]
+
+  - id: equilibrium_explanation_001
+    type: explanation
+    concepts:
+      primary: [equilibrium]
+    difficulty: 2
+    domains: [systems]
+    prompt: Explain why an equilibrium may be stable yet undesirable and how a policy could move the system elsewhere.
+    explanation: A strong answer separates persistence from value and describes changing incentives, constraints, or feedback so the old state no longer balances.
+    transfer_domains: [economics, organizational_design]
+
+  - id: optimization_recognition_001
+    type: recognition
+    concepts:
+      primary: [optimization]
+      secondary: [constraint]
+    difficulty: 2
+    domains: [logistics]
+    prompt: A planner chooses routes minimizing delivery time while respecting vehicle capacity and driver-hour limits. Which abstraction is used?
+    choices: [Optimization, Correlation, Induction]
+    answer: [Optimization]
+    explanation: The planner searches feasible choices for the one scoring best on an explicit objective.
+    transfer_domains: [engineering, finance]
+
+  - id: optimization_contrast_001
+    type: contrast
+    concepts:
+      primary: [optimization]
+      secondary: [model]
+    difficulty: 2
+    domains: [data_science]
+    prompt: Which statement distinguishes optimization from prediction?
+    choices:
+      - Prediction estimates outcomes, while optimization chooses actions using an objective, constraints, and outcome estimates
+      - Optimization only describes what is likely to happen without selecting an action
+      - A predictive model automatically knows which consequences people value
+    answer:
+      - Prediction estimates outcomes, while optimization chooses actions using an objective, constraints, and outcome estimates
+    explanation: Choosing the best action requires value and feasibility judgments beyond forecasting outcomes.
+    transfer_domains: [medicine, strategy]
+
+  - id: optimization_application_001
+    type: application
+    concepts:
+      primary: [optimization]
+    difficulty: 3
+    domains: [nutrition]
+    prompt: A meal planner minimizes cost but must meet nutrient targets and allergy restrictions. Which candidate is admissible?
+    choices:
+      - The lowest-cost meal among those satisfying every hard requirement
+      - The cheapest meal even if it violates the allergy restriction
+      - The meal with most calories regardless of the stated objective
+    answer:
+      - The lowest-cost meal among those satisfying every hard requirement
+    explanation: Optimization ranks only feasible options according to the declared objective.
+    transfer_domains: [manufacturing, scheduling]
+
+  - id: optimization_transfer_001
+    type: transfer
+    concepts:
+      primary: [optimization]
+      secondary: [map_territory]
+    difficulty: 3
+    domains: [machine_learning]
+    prompt: A ranking system maximizes clicks but increases regret and misinformation exposure. What failed?
+    choices:
+      - The optimized proxy omitted important outcomes from the real objective
+      - The algorithm failed because optimization can never use a measurable objective
+      - High clicks prove the full social objective was optimized
+    answer:
+      - The optimized proxy omitted important outcomes from the real objective
+    explanation: An optimizer can perform exactly as specified while producing poor results when its metric is an incomplete map of value.
+    transfer_domains: [management, public_policy]
+
+  - id: optimization_explanation_001
+    type: explanation
+    concepts:
+      primary: [optimization]
+    difficulty: 2
+    domains: [decision_making]
+    prompt: Explain why every claim that an option is optimal is incomplete without an objective and feasible set.
+    explanation: A strong answer says optimal means best only relative to what is valued, how it is measured, and which alternatives and constraints are admitted.
+    transfer_domains: [engineering, economics]

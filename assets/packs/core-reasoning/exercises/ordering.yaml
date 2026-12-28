@@ -1,0 +1,134 @@
+exercises:
+  - id: abstraction_ordering_001
+    type: ordering
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [design]
+    prompt: Arrange the steps for building and using a useful abstraction.
+    choices:
+      - Use the compact representation
+      - Notice repeated concrete details
+      - Decide which differences can be hidden
+      - Identify the shared structure
+    answer:
+      - Notice repeated concrete details
+      - Identify the shared structure
+      - Decide which differences can be hidden
+      - Use the compact representation
+    explanation: >
+      Useful compression begins with concrete repetitions, preserves their shared
+      structure, deliberately hides irrelevant variation, and only then supports reuse.
+    transfer_domains: [software_engineering, mathematics]
+
+  - id: probability_ordering_001
+    type: ordering
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [project_management]
+    prompt: Arrange a disciplined uncertainty-aware decision process.
+    choices:
+      - Observe the outcome and update later estimates
+      - List relevant possible outcomes
+      - Choose using the weighted possibilities
+      - Assign defensible relative likelihoods
+    answer:
+      - List relevant possible outcomes
+      - Assign defensible relative likelihoods
+      - Choose using the weighted possibilities
+      - Observe the outcome and update later estimates
+    explanation: >
+      The decision requires possible outcomes before likelihoods, likelihoods before
+      action, and observed results afterward to improve future estimates.
+    transfer_domains: [weather, medicine]
+
+  - id: base_rates_ordering_001
+    type: ordering
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 3
+    domains: [screening]
+    prompt: Arrange the steps for interpreting a positive screening signal with natural frequencies.
+    choices:
+      - Compare true positives with all positive signals
+      - Apply sensitivity and false-positive rates to those groups
+      - Start with a concrete population size
+      - Split the population using prevalence
+    answer:
+      - Start with a concrete population size
+      - Split the population using prevalence
+      - Apply sensitivity and false-positive rates to those groups
+      - Compare true positives with all positive signals
+    explanation: >
+      Natural frequencies make the background population visible before test behavior
+      is applied, so the final positive pool can be interpreted correctly.
+    transfer_domains: [cybersecurity, hiring]
+
+  - id: regression_ordering_001
+    type: ordering
+    concepts:
+      primary: [regression_to_mean]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [performance_analysis]
+    prompt: Arrange the diagnostic checks before claiming an intervention caused improvement.
+    choices:
+      - Compare against an untreated or independently selected baseline
+      - Check whether cases were selected at an extreme
+      - Separate stable differences from temporary variation
+      - Ask whether less-extreme follow-up was expected anyway
+    answer:
+      - Check whether cases were selected at an extreme
+      - Separate stable differences from temporary variation
+      - Ask whether less-extreme follow-up was expected anyway
+      - Compare against an untreated or independently selected baseline
+    explanation: >
+      Selection and noise establish the regression prediction; an independent comparison
+      is then needed before giving the intervention causal credit.
+    transfer_domains: [sports, medicine]
+
+  - id: selection_bias_ordering_001
+    type: ordering
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [research]
+    prompt: Arrange an audit of whether sample selection distorted a study.
+    choices:
+      - Judge the likely direction of distortion
+      - Define the population the claim concerns
+      - Ask whether inclusion relates to the measured outcome
+      - Map how observations entered the sample
+    answer:
+      - Define the population the claim concerns
+      - Map how observations entered the sample
+      - Ask whether inclusion relates to the measured outcome
+      - Judge the likely direction of distortion
+    explanation: >
+      A selection audit starts from the target population, identifies the inclusion
+      mechanism, connects it to relevant traits, and then estimates the resulting bias.
+    transfer_domains: [user_research, public_policy]
+
+  - id: opportunity_cost_ordering_001
+    type: ordering
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [strategy]
+    prompt: Arrange the steps for identifying the opportunity cost of a proposed action.
+    choices:
+      - Name the highest-value forgone option
+      - Identify feasible mutually exclusive alternatives
+      - Compare the chosen action with that alternative
+      - Estimate the value of each alternative
+    answer:
+      - Identify feasible mutually exclusive alternatives
+      - Estimate the value of each alternative
+      - Name the highest-value forgone option
+      - Compare the chosen action with that alternative
+    explanation: >
+      Opportunity cost requires feasible alternatives, their values, and selection of
+      the single best forgone option—not a sum of everything unchosen.
+    transfer_domains: [personal_finance, public_policy]

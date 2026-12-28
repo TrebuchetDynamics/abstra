@@ -89,7 +89,11 @@ class _SubjectCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final questionCountAsync = ref.watch(questionCountProvider(subject.id));
-    final qCount = questionCountAsync.valueOrNull ?? 0;
+    final questionCountLabel = questionCountAsync.when(
+      data: (count) => '$count questions',
+      loading: () => 'Loading questions…',
+      error: (error, stackTrace) => 'Questions unavailable',
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -173,7 +177,7 @@ class _SubjectCard extends ConsumerWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          '$qCount questions',
+                          questionCountLabel,
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,

@@ -1,0 +1,167 @@
+exercises:
+  - id: ambiguity_generation_001
+    type: generation
+    concepts:
+      primary: [ambiguity]
+    difficulty: 3
+    domains: [customer_support]
+    prompt: >
+      Rewrite “We will call you after we review your account with the new
+      information” so that it has only one meaning. Select one meaning and say
+      which one you selected.
+    explanation: >
+      Example: “When you send us the new information, we will review your account.
+      Then we will call you.” Check: the rewrite has one reading, and you did not
+      add a promise that the original did not make.
+    transfer_domains: [operations, compliance]
+
+  - id: one_term_one_meaning_generation_001
+    type: generation
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 2
+    domains: [maintenance]
+    prompt: >
+      The housing, the casing, and the cover are the same part. Rewrite “Remove the
+      housing. Clean the inside of the casing. Install the cover.” so that the part
+      has one name.
+    explanation: >
+      Example: “Remove the housing. Clean the inside of the housing. Install the
+      housing.” Check: you used one term every time, and the term matches the name
+      on the parts list.
+    transfer_domains: [software_engineering, translation]
+
+  - id: explicit_actor_generation_001
+    type: generation
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: >
+      Rewrite “The database is migrated before the release and the old tables are
+      dropped after it is verified” so that each action has an actor. Select
+      reasonable actors.
+    explanation: >
+      Example: “Before the release, the release engineer migrates the database.
+      After the release engineer verifies the migration, they drop the old
+      tables.” Check: every action has an actor, and you decided what “it” refers
+      to, the release or the migration.
+    transfer_domains: [operations, incident_response]
+
+  - id: condition_before_action_generation_001
+    type: generation
+    concepts:
+      primary: [condition_before_action]
+      secondary: [one_instruction_per_step]
+    difficulty: 3
+    domains: [maintenance]
+    prompt: >
+      Rewrite “Replace the fuse with a 10 A fuse only after you disconnect the
+      battery and if the indicator stays off” so that the reader meets each
+      condition before the action.
+    explanation: >
+      Example: “1. Disconnect the battery. 2. If the indicator stays off, replace
+      the fuse with a 10 A fuse.” Check: the disconnection comes first, the
+      condition comes before the replacement, and the 10 A value is still there.
+    transfer_domains: [home_appliances, medicine]
+
+  - id: one_instruction_per_step_generation_001
+    type: generation
+    concepts:
+      primary: [one_instruction_per_step]
+      secondary: [observable_result]
+    difficulty: 2
+    domains: [operations]
+    prompt: >
+      Rewrite as numbered steps: “Log in to the console, open the Backups tab,
+      select the latest snapshot and click Restore, then wait for the status to
+      change to Complete.”
+    explanation: >
+      Example: “1. Log in to the console. 2. Open the Backups tab. 3. Select the
+      latest snapshot. 4. Click Restore. 5. Wait until the status shows Complete.”
+      Check: each step has one action, and the last step gives a result that the
+      reader can see.
+    transfer_domains: [software_engineering, customer_support]
+
+  - id: observable_result_generation_001
+    type: generation
+    concepts:
+      primary: [observable_result]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: >
+      Rewrite “Make sure that the deployment worked” as a result that a new
+      engineer can check. You can invent a reasonable signal.
+    explanation: >
+      Example: “The /health endpoint returns status 200, and the version field
+      shows 2.4.1.” Check: a person with no experience of the system can see or
+      measure each part of the result.
+    transfer_domains: [laboratory, manufacturing]
+
+  - id: noun_cluster_generation_001
+    type: generation
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 3
+    domains: [manufacturing]
+    prompt: >
+      Rewrite “Check the hydraulic system pressure relief valve test port cap” so
+      that the relationship between the parts is clear.
+    explanation: >
+      Example: “Check the cap on the test port of the pressure relief valve in the
+      hydraulic system.” Check: you kept every part of the name, and each
+      relationship is shown with words such as “on”, “of”, or “in”.
+    transfer_domains: [aviation, software_engineering]
+
+  - id: modal_precision_generation_001
+    type: generation
+    concepts:
+      primary: [modal_precision]
+      secondary: [meaning_preservation]
+    difficulty: 4
+    domains: [api_design]
+    prompt: >
+      Make this sentence shorter without changing the level of obligation: “It is
+      strongly recommended that clients do not exceed a rate of 50 requests per
+      second.”
+    explanation: >
+      Example: “Clients should send no more than 50 requests per second.” Check:
+      the text is still a recommendation. A direct command such as “Send no more
+      than 50 requests per second” makes it a rule.
+    transfer_domains: [compliance, security]
+
+  - id: safety_instruction_structure_generation_001
+    type: generation
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 3
+    domains: [home_appliances]
+    prompt: >
+      Rewrite as a safety instruction: “Because the steam outlet can reach
+      temperatures that cause severe burns, hands must be kept away from it during
+      the cleaning cycle.”
+    explanation: >
+      Example: “CAUTION: Keep your hands away from the steam outlet during the
+      cleaning cycle. The steam can cause severe burns.” Check: the command comes
+      first, the hazard and consequence follow, and the obligation is still a
+      requirement.
+    transfer_domains: [manufacturing, laboratory]
+
+  - id: meaning_preservation_generation_001
+    type: generation
+    concepts:
+      primary: [meaning_preservation]
+      secondary: [modal_precision]
+    difficulty: 4
+    domains: [compliance]
+    prompt: >
+      Simplify this policy without losing any meaning: “Employees who have
+      completed at least six months of continuous service may request remote
+      work, subject to manager approval.”
+    explanation: >
+      Example: “After at least six months of continuous service, you may ask to
+      work remotely. Your manager decides whether to approve the request.” Check:
+      at least six months, continuous, a request and not a right, and approval by
+      the manager. Trap: “Your manager must approve the request” can mean that the
+      manager is obliged to say yes.
+    transfer_domains: [customer_support, technical_writing]

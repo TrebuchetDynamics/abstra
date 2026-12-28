@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,15 +8,18 @@ final audioServiceProvider = Provider<AudioService>((ref) {
 });
 
 class AudioService {
+  AudioService({Future<void> Function(AudioPlayer, Source)? preloadSource})
+      : _preloadSource = preloadSource ?? _setSource {
+    _initPlayers();
+  }
+
+  final Future<void> Function(AudioPlayer, Source) _preloadSource;
+
   late final AudioPlayer _correctPlayer;
   late final AudioPlayer _incorrectPlayer;
   late final AudioPlayer _fanfarePlayer;
   late final AudioPlayer _clickPlayer;
   late final AudioPlayer _streakPlayer;
-
-  AudioService() {
-    _initPlayers();
-  }
 
   void _initPlayers() {
     _correctPlayer = AudioPlayer(playerId: 'correct')
@@ -29,11 +34,26 @@ class AudioService {
       ..setReleaseMode(ReleaseMode.stop);
 
     // Preload sources for instant playback
-    _correctPlayer.setSource(AssetSource('audio/correct-answer.mp3'));
-    _incorrectPlayer.setSource(AssetSource('audio/wrong-answer.mp3'));
-    _fanfarePlayer.setSource(AssetSource('audio/level-up.mp3'));
-    _clickPlayer.setSource(AssetSource('audio/click.mp3'));
-    _streakPlayer.setSource(AssetSource('audio/magical-streak.mp3'));
+    _preload(_correctPlayer, AssetSource('audio/correct-answer.mp3'));
+    _preload(_incorrectPlayer, AssetSource('audio/wrong-answer.mp3'));
+    _preload(_fanfarePlayer, AssetSource('audio/level-up.mp3'));
+    _preload(_clickPlayer, AssetSource('audio/click.mp3'));
+    _preload(_streakPlayer, AssetSource('audio/magical-streak.mp3'));
+  }
+
+  static Future<void> _setSource(AudioPlayer player, Source source) =>
+      player.setSource(source);
+
+  void _preload(AudioPlayer player, Source source) {
+    unawaited(_containPreloadFailure(player, source));
+  }
+
+  Future<void> _containPreloadFailure(AudioPlayer player, Source source) async {
+    try {
+      await _preloadSource(player, source);
+    } catch (_) {
+      // Preloading is optional; never surface an asynchronous startup failure.
+    }
   }
 
   Future<void> _playFromStart(AudioPlayer player) async {

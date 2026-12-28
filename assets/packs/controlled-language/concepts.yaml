@@ -1,0 +1,120 @@
+concepts:
+  - id: ambiguity
+    name: Ambiguity
+    domains: [controlled_language, communication, technical_writing]
+    difficulty: 1
+    summary: A sentence that a careful reader can interpret in more than one valid way.
+    intuition: The writer knows what they meant, so they cannot see the second reading. The reader only has the words.
+    canonical_example: "'Check the valve with the gauge' can mean use the gauge to check, or check the valve that has a gauge."
+    why_it_happens: Words carry several meanings and sentence structure often leaves attachment open, while context that removes the doubt stays in the writer's head.
+    common_mistake: Testing a sentence by asking whether it can be read correctly instead of whether it can be read incorrectly.
+    applications: [maintenance, software_engineering, safety]
+    tags: [meaning, interpretation, clarity]
+
+  - id: one_term_one_meaning
+    name: One Term, One Meaning
+    domains: [controlled_language, communication, technical_writing]
+    difficulty: 1
+    summary: Use exactly one word for each thing, and use each word for exactly one thing.
+    intuition: In instructions, a new word signals a new thing. Variety that helps an essay confuses a procedure.
+    canonical_example: "If a manual says 'server', 'host', and 'node' for the same machine, a reader may look for three machines."
+    why_it_happens: Writers avoid repetition for style, and different teams name the same part differently.
+    common_mistake: Replacing a repeated term with a synonym to make the text read more smoothly.
+    applications: [software_engineering, maintenance, translation]
+    tags: [terminology, consistency, vocabulary]
+
+  - id: explicit_actor
+    name: Explicit Actor
+    domains: [controlled_language, communication, technical_writing]
+    difficulty: 2
+    summary: State who or what does the action instead of hiding the actor in a passive construction.
+    intuition: "'The file is deleted' does not tell you whether you must delete it or whether the system already did."
+    canonical_example: "'The cache is cleared on restart' becomes 'The service clears the cache when it restarts.'"
+    why_it_happens: Passive voice sounds formal and objective, and the writer already knows who acts.
+    common_mistake: Assuming the actor is obvious because it is obvious to the author.
+    applications: [operations, software_engineering, incident_response]
+    tags: [voice, responsibility, agency]
+
+  - id: condition_before_action
+    name: Condition Before Action
+    domains: [controlled_language, communication, procedures]
+    difficulty: 2
+    summary: Put the condition that limits an instruction before the instruction itself.
+    intuition: Readers act as they read. If the condition comes last, they may already have done the action.
+    canonical_example: "'Remove the cover if the light is off' becomes 'If the light is off, remove the cover.'"
+    why_it_happens: Writers think of the main action first and add limits as an afterthought.
+    common_mistake: Treating condition order as style when it controls what a fast reader does.
+    applications: [maintenance, safety, operations]
+    tags: [ordering, procedures, conditions]
+
+  - id: one_instruction_per_step
+    name: One Instruction per Step
+    domains: [controlled_language, procedures, technical_writing]
+    difficulty: 1
+    summary: Give each procedural step one action, so a reader can do it, confirm it, and continue.
+    intuition: A step with three actions hides two places where the reader can stop, skip, or lose their place.
+    canonical_example: "'Stop the pump, close the valve and drain the line' becomes three numbered steps."
+    why_it_happens: Related actions feel like one task to an expert, and long steps make a procedure look shorter.
+    common_mistake: Joining actions with 'and' or 'then' inside one step to save space.
+    applications: [maintenance, operations, software_engineering]
+    tags: [procedures, steps, sequencing]
+
+  - id: observable_result
+    name: Observable Result
+    domains: [controlled_language, procedures, technical_writing]
+    difficulty: 2
+    summary: Describe the result of a step as something the reader can see, hear, or measure.
+    intuition: "'Make sure it works' cannot be checked. 'The green light comes on' can."
+    canonical_example: "'Verify the deployment succeeded' becomes 'The health check returns status 200.'"
+    why_it_happens: The writer recognizes success by experience and forgets that the reader has no such experience.
+    common_mistake: Writing judgments such as 'correct', 'properly', or 'sufficient' as if they were observations.
+    applications: [operations, maintenance, quality_assurance]
+    tags: [verification, testability, results]
+
+  - id: noun_cluster
+    name: Noun Clusters
+    domains: [controlled_language, communication, technical_writing]
+    difficulty: 3
+    summary: A chain of nouns that hides the relationships between them.
+    intuition: Each noun in a stack could modify any other. The reader must guess which goes with which.
+    canonical_example: "'Engine oil pressure warning light test switch' is easier as 'the switch that tests the warning light for engine oil pressure.'"
+    why_it_happens: Stacking nouns is compact, and the writer already knows the structure the stack compresses.
+    common_mistake: Keeping a noun stack because it is the official component name, without explaining it on first use.
+    applications: [maintenance, software_engineering, translation]
+    tags: [compression, structure, readability]
+
+  - id: modal_precision
+    name: Modal Precision
+    domains: [controlled_language, communication, requirements]
+    difficulty: 3
+    summary: Words such as must, should, can, and may change obligation, so they must match the intended force.
+    intuition: Changing 'should' to 'must' or the reverse changes a recommendation into a rule, which no rewrite is allowed to do silently.
+    canonical_example: "'The client should retry' and 'The client must retry' describe different contracts."
+    why_it_happens: Modals feel like tone, and writers pick them for politeness instead of obligation.
+    common_mistake: Strengthening or weakening a modal while shortening a sentence.
+    applications: [software_engineering, compliance, safety]
+    tags: [obligation, requirements, precision]
+
+  - id: safety_instruction_structure
+    name: Safety Instruction Structure
+    domains: [controlled_language, safety, procedures]
+    difficulty: 3
+    summary: A safety instruction starts with the command, then gives the hazard and the consequence, and comes before the step it protects.
+    intuition: In a hazard, the reader needs to know what to do first. Why comes second.
+    canonical_example: "'Do not touch the terminals. They stay energized after shutdown and can cause electric shock.'"
+    why_it_happens: Writers explain the hazard first because that is how they reasoned about it.
+    common_mistake: Putting the safety instruction after the step it applies to, or hiding the command at the end of a long explanation.
+    applications: [maintenance, manufacturing, medicine]
+    tags: [safety, warnings, hazards]
+
+  - id: meaning_preservation
+    name: Meaning Preservation
+    domains: [controlled_language, communication, technical_writing]
+    difficulty: 4
+    summary: A simplified sentence must keep every condition, quantity, actor, and level of obligation in the original.
+    intuition: Shorter is only better if nothing true was lost and nothing false was added.
+    canonical_example: "'Retry after at least 5 seconds' is not the same as 'Wait 5 seconds, then retry.' The first allows a longer wait."
+    why_it_happens: Simplifying rewards cutting words, and qualifiers look like the easiest words to cut.
+    common_mistake: Judging a rewrite by how clear it reads instead of by what it now says.
+    applications: [software_engineering, translation, compliance]
+    tags: [rewriting, fidelity, simplification]

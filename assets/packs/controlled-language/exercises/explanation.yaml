@@ -1,0 +1,161 @@
+exercises:
+  - id: ambiguity_explanation_001
+    type: explanation
+    concepts:
+      primary: [ambiguity]
+    difficulty: 3
+    domains: [customer_support]
+    prompt: >
+      Explain two different meanings of “The team reviewed the incidents reported
+      by customers last week.” For each meaning, write a version that has only
+      that meaning.
+    explanation: >
+      A strong answer shows that “last week” can attach to “reviewed” or to
+      “reported”, and gives one rewrite for each, for example “Last week, the team
+      reviewed…” and “…the incidents that customers reported last week.”
+    transfer_domains: [operations, software_engineering]
+
+  - id: one_term_one_meaning_explanation_001
+    type: explanation
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 2
+    domains: [technical_writing]
+    prompt: >
+      Explain why using synonyms is good style in an essay but a risk in a
+      procedure.
+    explanation: >
+      A strong answer says that an essay reader looks for ideas, but a procedure
+      reader looks for things to act on. A new word can make that reader look for
+      a new thing, and synonyms are also harder to translate consistently.
+    transfer_domains: [maintenance, translation]
+
+  - id: explicit_actor_explanation_001
+    type: explanation
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 3
+    domains: [medicine]
+    prompt: >
+      A ward procedure says “The patient is monitored for two hours after the
+      dose.” Explain what information is missing and how two staff members could
+      act differently because of it.
+    explanation: >
+      A strong answer says that the sentence does not say who monitors the
+      patient. A nurse can think a monitor does it, and a technician can think a
+      nurse does it, so nobody does it.
+    transfer_domains: [operations, incident_response]
+
+  - id: condition_before_action_explanation_001
+    type: explanation
+    concepts:
+      primary: [condition_before_action]
+    difficulty: 2
+    domains: [maintenance]
+    prompt: >
+      Explain why “Close the valve if the gauge shows more than 8 bar” can cause an
+      error, although every word in it is correct.
+    explanation: >
+      A strong answer says that readers start to act when they read the action. A
+      reader can close the valve before they read the condition, so the order of
+      the sentence controls what they do.
+    transfer_domains: [medicine, software_engineering]
+
+  - id: one_instruction_per_step_explanation_001
+    type: explanation
+    concepts:
+      primary: [one_instruction_per_step]
+    difficulty: 2
+    domains: [aviation]
+    prompt: >
+      A technician is interrupted during a step that contains three actions.
+      Explain why it is harder to continue correctly than after a step that
+      contains one action.
+    explanation: >
+      A strong answer says that a step with one action is either done or not
+      done. In a step with three actions, the technician must remember which
+      actions they completed, and that memory is what the interruption breaks.
+    transfer_domains: [laboratory, operations]
+
+  - id: observable_result_explanation_001
+    type: explanation
+    concepts:
+      primary: [observable_result]
+    difficulty: 2
+    domains: [home_appliances]
+    prompt: >
+      Explain why a new technician cannot check “Make sure that the connection is
+      secure”, and what makes a result statement easy to check.
+    explanation: >
+      A strong answer says that “secure” needs experience to judge. A checkable
+      result names something the reader can see, hear, or measure, for example
+      “The connector clicks” or “The latch covers the red line.”
+    transfer_domains: [software_engineering, manufacturing]
+
+  - id: noun_cluster_explanation_001
+    type: explanation
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 3
+    domains: [translation]
+    prompt: >
+      Give two possible meanings of “emergency light battery test”. Then explain
+      why noun clusters are a particular problem for translators.
+    explanation: >
+      A strong answer gives two readings, for example a test of the battery in
+      the emergency light, or an emergency test of the light battery. It also says
+      that many languages must state the relationship explicitly, so the
+      translator must guess it.
+    transfer_domains: [aviation, software_engineering]
+
+  - id: modal_precision_explanation_001
+    type: explanation
+    concepts:
+      primary: [modal_precision]
+      secondary: [meaning_preservation]
+    difficulty: 3
+    domains: [security]
+    prompt: >
+      Original: “Passwords should be at least 12 characters long.” Rewrite: “Use a
+      password of 12 or more characters.” Explain what changed in meaning, and
+      when that change matters.
+    explanation: >
+      A strong answer says that the length limit is kept, but the recommendation
+      became a command, so the rewrite is stronger than the original. That matters
+      when the text is a requirement or contract that someone will enforce.
+    transfer_domains: [compliance, api_design]
+
+  - id: safety_instruction_structure_explanation_001
+    type: explanation
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 2
+    domains: [maintenance]
+    prompt: >
+      Explain why a safety instruction gives the command before the reason, and
+      why it must come before the step that it protects.
+    explanation: >
+      A strong answer says that a reader in a hurry may read only the first words,
+      so those words must say what to do. If the instruction comes after the step,
+      the reader is already in danger when they read it.
+    transfer_domains: [manufacturing, laboratory]
+
+  - id: meaning_preservation_explanation_001
+    type: explanation
+    concepts:
+      primary: [meaning_preservation]
+      secondary: [condition_before_action, modal_precision, explicit_actor]
+    difficulty: 4
+    domains: [software_engineering]
+    prompt: >
+      Original: “If the connection cannot be successfully established, the
+      application should make another attempt after a period of five seconds.”
+      Rewrite: “If the connection fails, wait five seconds. Then try to connect
+      again.” Explain what the rewrite improved and what it may have changed.
+    explanation: >
+      A strong answer names the improvements: shorter sentences, the condition
+      first, and one action for each sentence. It also finds the changes: the
+      actor changed from the application to the reader, and “should” became a
+      command. A careful answer asks if “after five seconds” meant exactly five
+      seconds or at least five seconds.
+    transfer_domains: [api_design, technical_writing]

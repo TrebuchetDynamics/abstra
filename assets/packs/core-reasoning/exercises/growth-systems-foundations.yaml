@@ -1,0 +1,332 @@
+exercises:
+  - id: order_of_magnitude_recognition_001
+    type: recognition
+    concepts:
+      primary: [order_of_magnitude]
+      secondary: [ratio]
+    difficulty: 1
+    domains: [data_science]
+    prompt: Dataset A has about 3,000 rows and Dataset B about 3,000,000. How do their scales compare?
+    choices:
+      - Dataset B is three orders of magnitude larger
+      - Dataset B is three times larger
+      - They have the same order of magnitude
+    answer:
+      - Dataset B is three orders of magnitude larger
+    explanation: The ratio is 1,000, or ten cubed, so the scales differ by three powers of ten.
+    transfer_domains: [astronomy, budgeting]
+
+  - id: order_of_magnitude_contrast_001
+    type: contrast
+    concepts:
+      primary: [order_of_magnitude]
+    difficulty: 2
+    domains: [engineering]
+    prompt: Which comparison represents approximately a one-order-of-magnitude difference?
+    choices: [8 watts versus 90 watts, 900 watts versus 1100 watts, 48 watts versus 52 watts]
+    answer: [8 watts versus 90 watts]
+    explanation: Ninety is roughly ten times eight, while the other pairs differ by small factors near one.
+    transfer_domains: [finance, biology]
+
+  - id: order_of_magnitude_application_001
+    type: application
+    concepts:
+      primary: [order_of_magnitude]
+    difficulty: 2
+    domains: [project_planning]
+    prompt: A service needs roughly 4 million requests per day. Which capacity estimate is on the right order of magnitude?
+    choices: [About 50 requests per second, About 0.5 requests per second, About 50000 requests per second]
+    answer: [About 50 requests per second]
+    explanation: Four million divided by about 100,000 seconds per day is tens of requests per second; exact seconds are unnecessary for scale.
+    transfer_domains: [logistics, public_policy]
+
+  - id: order_of_magnitude_transfer_001
+    type: transfer
+    concepts:
+      primary: [order_of_magnitude]
+    difficulty: 2
+    domains: [medicine]
+    prompt: A dose intended as 5 micrograms is entered as 5 milligrams. What scale error occurred?
+    choices: [Three orders of magnitude too large, One order too large, No scale error]
+    answer: [Three orders of magnitude too large]
+    explanation: A milligram is 1,000 micrograms, creating a ten-cubed error with potentially severe consequences.
+    transfer_domains: [chemistry, manufacturing]
+
+  - id: order_of_magnitude_explanation_001
+    type: explanation
+    concepts:
+      primary: [order_of_magnitude]
+    difficulty: 2
+    domains: [scientific_communication]
+    prompt: Explain why estimating scale before calculating precise digits can improve reasoning.
+    explanation: A strong answer notes that scale checks expose impossible results, focus effort on consequential factors, and avoid false precision.
+    transfer_domains: [budgeting, engineering]
+
+  - id: exponential_growth_recognition_001
+    type: recognition
+    concepts:
+      primary: [exponential_growth]
+    difficulty: 2
+    domains: [biology]
+    prompt: A culture doubles each hour, following 100, 200, 400, and 800 cells. Which growth pattern is this?
+    choices: [exponential_growth, mean_median, linear change]
+    answer: [exponential_growth]
+    explanation: Each interval multiplies the current amount by the same factor rather than adding a fixed amount.
+    transfer_domains: [finance, computing]
+
+  - id: exponential_growth_contrast_001
+    type: contrast
+    concepts:
+      primary: [exponential_growth]
+      secondary: [rate]
+    difficulty: 2
+    domains: [business]
+    prompt: Which sequence is linear rather than exponential?
+    choices:
+      - Ten then twenty then thirty then forty
+      - Ten then twenty then forty then eighty
+      - Ten then fifteen then 22.5 then 33.75
+    answer:
+      - Ten then twenty then thirty then forty
+    explanation: The first sequence adds ten each step; the others repeatedly multiply by constant factors.
+    transfer_domains: [epidemiology, technology]
+
+  - id: exponential_growth_application_001
+    type: application
+    concepts:
+      primary: [exponential_growth]
+    difficulty: 2
+    domains: [microbiology]
+    prompt: A population starts at 100 and doubles every hour. How many are present after three doubling intervals?
+    choices: [Eight hundred, Four hundred, Three hundred]
+    answer: [Eight hundred]
+    explanation: Three repeated doublings multiply 100 by two cubed, giving 800.
+    transfer_domains: [computing, ecology]
+
+  - id: exponential_growth_transfer_001
+    type: transfer
+    concepts:
+      primary: [exponential_growth]
+      secondary: [feedback]
+    difficulty: 3
+    domains: [communication]
+    prompt: Every recipient forwards a message to two new people each round. What feature creates early exponential spread?
+    choices:
+      - New recipients themselves become senders in the next round
+      - A fixed two people total receive it each round
+      - The audience size never changes the next increment
+    answer:
+      - New recipients themselves become senders in the next round
+    explanation: The number generating new shares grows with the reached population, creating proportional rather than fixed additions.
+    transfer_domains: [epidemiology, marketing]
+
+  - id: exponential_growth_explanation_001
+    type: explanation
+    concepts:
+      primary: [exponential_growth]
+    difficulty: 2
+    domains: [public_policy]
+    prompt: Explain why exponential growth can surprise people and why it rarely continues unchanged forever.
+    explanation: A strong answer contrasts repeated multiplication with intuitive linear extrapolation and identifies constraints, depletion, or behavior changes that eventually alter the rate.
+    transfer_domains: [ecology, computing]
+
+  - id: compounding_recognition_001
+    type: recognition
+    concepts:
+      primary: [compounding]
+      secondary: [percentage]
+    difficulty: 2
+    domains: [finance]
+    prompt: One hundred units grow by 10 percent in each of two periods and become 121. Which abstraction explains the extra unit beyond 120?
+    choices: [compounding, correlation, variance]
+    answer: [compounding]
+    explanation: The second return applies to 110, including the first period's gain, rather than only to the original 100.
+    transfer_domains: [learning, maintenance]
+
+  - id: compounding_contrast_001
+    type: contrast
+    concepts:
+      primary: [compounding]
+      secondary: [exponential_growth]
+    difficulty: 2
+    domains: [banking]
+    prompt: Which account applies compounding rather than simple interest?
+    choices:
+      - Each period's interest is added before the next interest calculation
+      - Every period adds interest calculated only from the original principal
+      - The balance receives one fixed deposit and never changes
+    answer:
+      - Each period's interest is added before the next interest calculation
+    explanation: Compounding updates the base so previous interest earns subsequent interest.
+    transfer_domains: [debt, population]
+
+  - id: compounding_application_001
+    type: application
+    concepts:
+      primary: [compounding]
+    difficulty: 3
+    domains: [investing]
+    prompt: Two strategies return 8 percent and 6 percent annually before risk and fees. Why can the two-point gap become large over decades?
+    choices:
+      - Each year's gap affects a growing base and itself earns future returns
+      - Percentage points stop mattering after one year
+      - Long horizons turn proportional returns into fixed additions
+    answer:
+      - Each year's gap affects a growing base and itself earns future returns
+    explanation: Repeated reinvestment compounds both strategies and magnifies persistent proportional differences.
+    transfer_domains: [learning, energy_efficiency]
+
+  - id: compounding_transfer_001
+    type: transfer
+    concepts:
+      primary: [compounding]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: A shortcut makes each future feature slower to change, causing more shortcuts and still slower changes. Which pattern is most relevant?
+    choices: [Compounding technical debt, A one-time fixed cost, Median resistance to outliers]
+    answer: [Compounding technical debt]
+    explanation: Earlier shortcuts alter the base conditions for later work, allowing recurring costs to accumulate and reinforce future shortcuts.
+    transfer_domains: [health, organizational_design]
+
+  - id: compounding_explanation_001
+    type: explanation
+    concepts:
+      primary: [compounding]
+    difficulty: 3
+    domains: [risk_communication]
+    prompt: Explain why losing 50 percent and then gaining 50 percent does not restore the starting value.
+    explanation: A strong answer notes that the gain applies to the reduced base; 100 falls to 50 and then rises only to 75, requiring a 100 percent gain to recover.
+    transfer_domains: [ecology, business]
+
+  - id: feedback_recognition_001
+    type: recognition
+    concepts:
+      primary: [feedback]
+      secondary: [mechanism]
+    difficulty: 2
+    domains: [control_systems]
+    prompt: A thermostat measures the result of heating and uses that measurement to change future heating. Which structure is present?
+    choices: [feedback, correlation, selection_bias]
+    answer: [feedback]
+    explanation: The system's output returns as input to the control process, forming a balancing loop.
+    transfer_domains: [biology, management]
+
+  - id: feedback_contrast_001
+    type: contrast
+    concepts:
+      primary: [feedback]
+    difficulty: 3
+    domains: [finance]
+    prompt: Depositors fear a bank run, withdraw money, weaken the bank, and increase others' fear. What kind of feedback dominates?
+    choices: [Reinforcing feedback, Balancing feedback, No feedback because fear is subjective]
+    answer: [Reinforcing feedback]
+    explanation: Each round amplifies the driver of the next round, pushing the system farther in the same direction.
+    transfer_domains: [climate, social_media]
+
+  - id: feedback_application_001
+    type: application
+    concepts:
+      primary: [feedback]
+    difficulty: 3
+    domains: [product_design]
+    prompt: A recommendation system promotes popular content, which gains exposure and becomes more popular. Which intervention best tests the loop?
+    choices:
+      - Randomize some exposure and measure whether popularity changes independently of prior rank
+      - Assume ranked popularity measures intrinsic quality only
+      - Remove all outcome measurement from the system
+    answer:
+      - Randomize some exposure and measure whether popularity changes independently of prior rank
+    explanation: Breaking the link from prior popularity to exposure reveals how much observed popularity is generated by the feedback loop.
+    transfer_domains: [hiring, markets]
+
+  - id: feedback_transfer_001
+    type: transfer
+    concepts:
+      primary: [feedback]
+    difficulty: 2
+    domains: [physiology]
+    prompt: Rising body temperature triggers sweating that cools the body. How should this loop be classified?
+    choices: [Balancing feedback, Reinforcing feedback, Exponential growth]
+    answer: [Balancing feedback]
+    explanation: The response opposes the initial temperature deviation and tends to restore a range.
+    transfer_domains: [engineering, economics]
+
+  - id: feedback_explanation_001
+    type: explanation
+    concepts:
+      primary: [feedback]
+    difficulty: 3
+    domains: [operations]
+    prompt: Explain how delay in a balancing feedback loop can create overshoot or oscillation.
+    explanation: A strong answer says corrections continue while their effects remain unseen, so the system passes its target and later overcorrects in the opposite direction.
+    transfer_domains: [supply_chains, ecology]
+
+  - id: signal_noise_recognition_001
+    type: recognition
+    concepts:
+      primary: [signal_noise]
+    difficulty: 2
+    domains: [medicine]
+    prompt: A heart monitor separates a recurring waveform from electrical interference and motion artifacts. Which distinction is central?
+    choices: [signal_noise, stock_flow, necessary_sufficient]
+    answer: [signal_noise]
+    explanation: The heartbeat pattern is relevant signal for the task, while interference obscures its measurement.
+    transfer_domains: [telecommunications, forecasting]
+
+  - id: signal_noise_contrast_001
+    type: contrast
+    concepts:
+      primary: [signal_noise]
+    difficulty: 3
+    domains: [measurement]
+    prompt: Repeated measurements fluctuate randomly around a value that is always five units too high. Which statement is correct?
+    choices:
+      - Averaging can reduce random noise but will not remove the systematic bias
+      - Averaging enough measurements must remove both noise and bias
+      - The fixed five-unit error is random noise
+    answer:
+      - Averaging can reduce random noise but will not remove the systematic bias
+    explanation: Random deviations tend to cancel, while a consistent offset remains in the average.
+    transfer_domains: [polling, manufacturing]
+
+  - id: signal_noise_application_001
+    type: application
+    concepts:
+      primary: [signal_noise]
+    difficulty: 3
+    domains: [product_experiments]
+    prompt: A daily conversion rate rises for one day after a redesign and then returns to its usual range. What is the best response?
+    choices:
+      - Compare a sufficiently powered treatment group over a planned window before declaring a signal
+      - Treat the single high day as conclusive proof
+      - Discard every observation that disagrees with the hoped-for effect
+    answer:
+      - Compare a sufficiently powered treatment group over a planned window before declaring a signal
+    explanation: Replication and planned aggregation help distinguish a persistent intervention effect from ordinary fluctuation.
+    transfer_domains: [medicine, education]
+
+  - id: signal_noise_transfer_001
+    type: transfer
+    concepts:
+      primary: [signal_noise]
+    difficulty: 3
+    domains: [investing]
+    prompt: A trader changes strategy after every small daily price move. Which risk is most relevant?
+    choices:
+      - Reacting to noise as if each fluctuation were durable signal
+      - Ignoring a guaranteed causal mechanism in every price change
+      - Confusing a stock price with a percentage
+    answer:
+      - Reacting to noise as if each fluctuation were durable signal
+    explanation: High-frequency variation may have little relevance to the strategy's time horizon and can provoke costly overreaction.
+    transfer_domains: [sports, management]
+
+  - id: signal_noise_explanation_001
+    type: explanation
+    concepts:
+      primary: [signal_noise]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain why the same feature can be signal for one question and noise for another.
+    explanation: A strong answer makes relevance task-dependent, such as voice tone being signal for emotion analysis but noise for word transcription.
+    transfer_domains: [science, machine_learning]

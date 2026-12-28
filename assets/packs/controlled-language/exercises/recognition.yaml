@@ -1,0 +1,167 @@
+exercises:
+  - id: ambiguity_recognition_001
+    type: recognition
+    concepts:
+      primary: [ambiguity]
+    difficulty: 1
+    domains: [maintenance]
+    prompt: >
+      A work card says “Connect the cable to the port near the panel with the red
+      label.” The technician cannot tell if the red label is on the port or on the
+      panel. Which problem is this?
+    choices: [ambiguity, noun_cluster, observable_result]
+    answer: [ambiguity]
+    explanation: >
+      “With the red label” can attach to the port or to the panel. Each reading is
+      grammatical, so the sentence has two valid meanings.
+    transfer_domains: [software_engineering, logistics]
+
+  - id: one_term_one_meaning_recognition_001
+    type: recognition
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 1
+    domains: [software_engineering]
+    prompt: >
+      A runbook calls the same database “primary”, “main”, and “writer” in three
+      steps in a row. An on-call engineer stops to check whether there are three
+      databases. Which problem is this?
+    choices: [one_term_one_meaning, explicit_actor, noun_cluster]
+    answer: [one_term_one_meaning]
+    explanation: >
+      Three names for one thing make a reader look for three things. One term,
+      used every time, removes the doubt.
+    transfer_domains: [maintenance, translation]
+
+  - id: explicit_actor_recognition_001
+    type: recognition
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 1
+    domains: [operations]
+    prompt: >
+      A procedure says “Backups are verified weekly.” Nobody can tell if the team
+      must verify them or if an automated job already does. Which problem is this?
+    choices: [explicit_actor, observable_result, modal_precision]
+    answer: [explicit_actor]
+    explanation: >
+      The passive sentence removes the actor. The reader cannot tell if the action
+      is their task or a description of the system.
+    transfer_domains: [incident_response, medicine]
+
+  - id: condition_before_action_recognition_001
+    type: recognition
+    concepts:
+      primary: [condition_before_action]
+    difficulty: 1
+    domains: [manufacturing]
+    prompt: >
+      A panel label says “Press RESET to clear the alarm only if the tank pressure
+      is below 2 bar.” Operators often press RESET before they read the full
+      sentence. Which problem is this?
+    choices: [condition_before_action, one_instruction_per_step, ambiguity]
+    answer: [condition_before_action]
+    explanation: >
+      The action comes first and the limit comes last. A reader who acts while
+      reading does the action before they see the condition.
+    transfer_domains: [maintenance, medicine]
+
+  - id: one_instruction_per_step_recognition_001
+    type: recognition
+    concepts:
+      primary: [one_instruction_per_step]
+    difficulty: 1
+    domains: [laboratory]
+    prompt: >
+      Step 4 of a lab protocol says “Centrifuge the sample, discard the liquid, add
+      buffer and vortex for ten seconds.” Technicians often forget the buffer.
+      Which problem is this?
+    choices: [one_instruction_per_step, condition_before_action, noun_cluster]
+    answer: [one_instruction_per_step]
+    explanation: >
+      One step contains four actions. A reader who loses their place inside the
+      step can skip an action and still think the step is done.
+    transfer_domains: [operations, maintenance]
+
+  - id: observable_result_recognition_001
+    type: recognition
+    concepts:
+      primary: [observable_result]
+    difficulty: 1
+    domains: [software_engineering]
+    prompt: >
+      A migration guide ends with “Confirm that the database is healthy.” New
+      engineers do not know what to check. Which problem is this?
+    choices: [observable_result, explicit_actor, ambiguity]
+    answer: [observable_result]
+    explanation: >
+      “Healthy” is a judgment. The guide does not give a signal that the reader
+      can see or measure, such as a query result or a status value.
+    transfer_domains: [maintenance, laboratory]
+
+  - id: noun_cluster_recognition_001
+    type: recognition
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: >
+      A parts list includes “conveyor belt tension sensor calibration bracket”.
+      Two engineers order different parts. Which problem is this?
+    choices: [noun_cluster, one_term_one_meaning, modal_precision]
+    answer: [noun_cluster]
+    explanation: >
+      Six nouns in a row hide which noun modifies which. Is it a bracket for
+      calibrating the sensor, or a calibration bracket on the belt?
+    transfer_domains: [aviation, software_engineering]
+
+  - id: modal_precision_recognition_001
+    type: recognition
+    concepts:
+      primary: [modal_precision]
+    difficulty: 2
+    domains: [compliance]
+    prompt: >
+      A requirements document says “The system may log failed logins.” Auditors
+      and developers disagree about whether logging is required. Which problem is
+      this?
+    choices: [modal_precision, explicit_actor, observable_result]
+    answer: [modal_precision]
+    explanation: >
+      “May” gives permission, not obligation. If logging is required, the
+      document must say “must”.
+    transfer_domains: [api_design, safety]
+
+  - id: safety_instruction_structure_recognition_001
+    type: recognition
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: >
+      Step 6 of a manual says “Remove the blade guard.” The paragraph after step 6
+      says that the blade continues to turn for 30 seconds after power off. Which
+      problem is this?
+    choices: [safety_instruction_structure, one_instruction_per_step, observable_result]
+    answer: [safety_instruction_structure]
+    explanation: >
+      The hazard information comes after the step that it protects. A safety
+      instruction must come before the step, with the command first.
+    transfer_domains: [maintenance, home_appliances]
+
+  - id: meaning_preservation_recognition_001
+    type: recognition
+    concepts:
+      primary: [meaning_preservation]
+    difficulty: 2
+    domains: [customer_support]
+    prompt: >
+      An editor shortens “Refunds are available within 30 days of delivery for
+      unopened items” to “You can get a refund within 30 days.” Now customers
+      with opened items ask for refunds. Which problem is this?
+    choices: [meaning_preservation, ambiguity, one_term_one_meaning]
+    answer: [meaning_preservation]
+    explanation: >
+      The shorter version is clear, but it lost two conditions: unopened items,
+      and 30 days from delivery. A simplification must keep every condition.
+    transfer_domains: [compliance, software_engineering]

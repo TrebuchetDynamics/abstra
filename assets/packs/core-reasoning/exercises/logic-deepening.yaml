@@ -1,0 +1,380 @@
+exercises:
+  - id: logic_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [logic]
+    difficulty: 3
+    domains: [public_policy]
+    prompt: Which argument is NOT logically valid even though its conclusion could happen to be true?
+    choices:
+      - If a policy lowers emissions, measured emissions fall; measured emissions fell; therefore this policy caused the fall
+      - If every licensed vehicle passed inspection and this vehicle is licensed, then it passed inspection
+      - Either the permit was approved or denied; it was not approved; therefore it was denied
+    answer:
+      - If a policy lowers emissions, measured emissions fall; measured emissions fell; therefore this policy caused the fall
+    explanation: The first argument affirms the consequent; other causes could also make emissions fall.
+    transfer_domains: [medicine, debugging]
+
+  - id: logic_generation_002
+    type: generation
+    concepts:
+      primary: [logic]
+    difficulty: 3
+    domains: [management]
+    prompt: Write a short argument from a workplace decision, then label its premises, conclusion, and one assumption required for the conclusion.
+    explanation: A strong response separates claims by role and identifies an unstated bridge rather than merely repeating the conclusion.
+    transfer_domains: [science, law]
+
+  - id: logic_ordering_002
+    type: ordering
+    concepts:
+      primary: [logic]
+    difficulty: 3
+    domains: [critical_thinking]
+    prompt: Arrange the dependent steps of an argument audit from interpretation to evaluation.
+    choices:
+      - Using the fixed readings, identify premises and conclusion
+      - Evaluate the premises' warrant and whether they entail the conclusion
+      - List terms that permit multiple readings
+      - Fix one relevant reading for each ambiguous term
+    answer:
+      - List terms that permit multiple readings
+      - Fix one relevant reading for each ambiguous term
+      - Using the fixed readings, identify premises and conclusion
+      - Evaluate the premises' warrant and whether they entail the conclusion
+    explanation: Each step supplies an input to the next, making the requested sequence unambiguous.
+    transfer_domains: [journalism, engineering]
+
+  - id: logic_graph_002
+    type: graph_completion
+    concepts:
+      primary: [logic]
+    difficulty: 3
+    domains: [argument_mapping]
+    prompt: Which relationship completes this argument map?
+    choices: [supports, contradicts, is measured by]
+    answer: [supports]
+    explanation: A premise is offered as a reason that supports a conclusion, even when that support later proves weak.
+    payload:
+      graph_template: "Premise ──?──▶ Conclusion"
+      missing_kind: relationship
+    transfer_domains: [law, science]
+
+  - id: logic_application_002
+    type: application
+    concepts:
+      primary: [logic]
+    difficulty: 4
+    domains: [contract_review]
+    prompt: A clause says receipts are required for reimbursement. Receipts were submitted. What must be checked before concluding reimbursement is owed?
+    choices:
+      - Whether receipt submission is also sufficient, or eligibility, approval, or exception clauses add requirements
+      - Whether receipts exist in any unrelated contract
+      - Whether reimbursement usually sounds desirable
+    answer:
+      - Whether receipt submission is also sufficient, or eligibility, approval, or exception clauses add requirements
+    explanation: A required condition is necessary, not automatically sufficient.
+    transfer_domains: [software, policy]
+
+  - id: deduction_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [deduction]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: Which argument is NOT a valid deduction?
+    choices:
+      - If credentials are stolen, an alert fires; an alert fired; therefore credentials were stolen
+      - All revoked tokens are rejected; this token is revoked; therefore it is rejected
+      - No approved build has unsigned artifacts; this build is approved; therefore it has no unsigned artifacts
+    answer:
+      - If credentials are stolen, an alert fires; an alert fired; therefore credentials were stolen
+    explanation: An alert may have other causes, so affirming the consequent does not guarantee stolen credentials.
+    transfer_domains: [medicine, law]
+
+  - id: deduction_generation_002
+    type: generation
+    concepts:
+      primary: [deduction]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: Create a valid deductive argument about access control and name the rule that makes its conclusion necessary.
+    explanation: A strong response gives premises whose truth guarantees the conclusion and identifies a valid form such as modus ponens or elimination.
+    transfer_domains: [mathematics, compliance]
+
+  - id: deduction_ordering_002
+    type: ordering
+    concepts:
+      primary: [deduction]
+    difficulty: 3
+    domains: [formal_reasoning]
+    prompt: Arrange an exhaustive semantic-validity check for a deductive argument.
+    choices:
+      - Check whether the conclusion is false in any retained interpretation and classify validity
+      - Translate each claim without changing its scope
+      - Identify premises and target conclusion
+      - Enumerate every interpretation in which all premises are true
+    answer:
+      - Identify premises and target conclusion
+      - Translate each claim without changing its scope
+      - Enumerate every interpretation in which all premises are true
+      - Check whether the conclusion is false in any retained interpretation and classify validity
+    explanation: An argument is invalid exactly when a premise-true interpretation makes its conclusion false.
+    transfer_domains: [program_verification, law]
+
+  - id: deduction_graph_002
+    type: graph_completion
+    concepts:
+      primary: [deduction]
+    difficulty: 3
+    domains: [mathematics]
+    prompt: If A holds, A entails B, and B entails C, which conclusion completes the chain?
+    choices: [C, Not B, Not A]
+    answer: [C]
+    explanation: The stated premises make B follow from A and then make C follow from B.
+    payload:
+      graph_template: "A → B → ?"
+      missing_kind: conclusion
+    transfer_domains: [software, compliance]
+
+  - id: deduction_application_002
+    type: application
+    concepts:
+      primary: [deduction]
+      secondary: [necessary_sufficient]
+    difficulty: 4
+    domains: [medicine]
+    prompt: Every patient eligible for this trial must be over 18. Lee is eligible. Which conclusion is deductively warranted?
+    choices: [Lee is over 18, Everyone over 18 is eligible, Lee will benefit from treatment]
+    answer: [Lee is over 18]
+    explanation: Eligibility entails the necessary age condition; the converse and treatment outcome do not follow.
+    transfer_domains: [law, hiring]
+
+  - id: induction_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [induction]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [product_research]
+    prompt: Which evidence provides the weakest inductive support for a claim about all customers?
+    choices:
+      - Enthusiastic comments voluntarily posted in a fan forum
+      - An appropriately weighted stratified random sample covering customer types with reported uncertainty
+      - Replicated probability samples drawn from the full customer list across seasons and regions
+    answer:
+      - Enthusiastic comments voluntarily posted in a fan forum
+    explanation: Strong self-selection makes the observed enthusiasts poor evidence about the broader customer population.
+    transfer_domains: [politics, medicine]
+
+  - id: induction_generation_002
+    type: generation
+    concepts:
+      primary: [induction]
+    difficulty: 3
+    domains: [science]
+    prompt: Propose an inductive generalization from repeated observations and state what new observation would weaken it.
+    explanation: A strong response moves beyond the observed cases probabilistically and names disconfirming or boundary evidence.
+    transfer_domains: [business, ecology]
+
+  - id: induction_ordering_002
+    type: ordering
+    concepts:
+      primary: [induction]
+    difficulty: 3
+    domains: [quality_control]
+    prompt: Arrange the dependent steps for a careful inductive generalization from sampled products.
+    choices:
+      - State a qualified population claim with uncertainty
+      - Define the target population
+      - Specify a representative sampling and valid measurement plan
+      - Collect observations according to the plan
+    answer:
+      - Define the target population
+      - Specify a representative sampling and valid measurement plan
+      - Collect observations according to the plan
+      - State a qualified population claim with uncertainty
+    explanation: Population definition determines the sampling plan, which determines the evidence available for a qualified claim.
+    transfer_domains: [medicine, polling]
+
+  - id: induction_graph_002
+    type: graph_completion
+    concepts:
+      primary: [induction]
+    difficulty: 3
+    domains: [ecology]
+    prompt: Which epistemic status completes this inductive graph?
+    choices: [Probabilistic support, Logical guarantee, Definition by stipulation]
+    answer: [Probabilistic support]
+    explanation: Repeated sampled observations can support a population claim without making it logically necessary.
+    payload:
+      graph_template: "Observed sample ──?──▶ Population claim"
+      missing_kind: relationship
+    transfer_domains: [manufacturing, social_science]
+
+  - id: induction_application_002
+    type: application
+    concepts:
+      primary: [induction]
+    difficulty: 4
+    domains: [manufacturing]
+    prompt: Defects fell in three batches after a process change. Which conclusion is best calibrated?
+    choices:
+      - The change is promising, but more representative batches and alternative-cause checks are needed
+      - The process change must reduce defects in every future batch
+      - Three batches provide no evidence whatsoever
+    answer:
+      - The change is promising, but more representative batches and alternative-cause checks are needed
+    explanation: Induction allows graded support while preserving uncertainty about sampling, variation, and causation.
+    transfer_domains: [education, medicine]
+
+  - id: abduction_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [diagnosis]
+    prompt: Which move is NOT abductive reasoning?
+    choices:
+      - Derive a required consequence from premises already assumed true
+      - Compare candidate diseases by how well each explains the full symptom pattern
+      - Infer a failed power supply as the best current explanation of several device symptoms
+    answer:
+      - Derive a required consequence from premises already assumed true
+    explanation: Deriving a necessary consequence is deduction; abduction selects a plausible explanation for observations.
+    transfer_domains: [debugging, history]
+
+  - id: abduction_generation_002
+    type: generation
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [debugging]
+    prompt: Given a service that is slow only during write-heavy periods, propose two competing explanations and one discriminating test.
+    explanation: A strong response offers mechanisms fitting the pattern and a test whose outcomes differ under the alternatives.
+    transfer_domains: [medicine, operations]
+
+  - id: abduction_ordering_002
+    type: ordering
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [incident_response]
+    prompt: Arrange a disciplined inference-to-best-explanation workflow.
+    choices:
+      - Test a prediction that separates leading explanations
+      - Generate multiple plausible explanations
+      - Revise confidence from the result
+      - Characterize the surprising observations
+    answer:
+      - Characterize the surprising observations
+      - Generate multiple plausible explanations
+      - Test a prediction that separates leading explanations
+      - Revise confidence from the result
+    explanation: Abduction remains provisional by comparing alternatives and exposing them to discriminating evidence.
+    transfer_domains: [science, intelligence_analysis]
+
+  - id: abduction_graph_002
+    type: graph_completion
+    concepts:
+      primary: [abduction]
+    difficulty: 3
+    domains: [archaeology]
+    prompt: Which step completes this explanatory inquiry?
+    choices: [Discriminating test, Guaranteed conclusion, Random preference]
+    answer: [Discriminating test]
+    explanation: A useful abductive hypothesis generates evidence that can separate it from competing explanations.
+    payload:
+      graph_template: "Unexpected traces → Candidate explanations → ? → Revised belief"
+      missing_kind: process
+    transfer_domains: [medicine, debugging]
+
+  - id: abduction_application_002
+    type: application
+    concepts:
+      primary: [abduction]
+      secondary: [bayes_theorem]
+    difficulty: 4
+    domains: [maintenance]
+    prompt: A machine overheats, vibrates, and loses power. Which response best applies abduction?
+    choices:
+      - Compare explanations that jointly predict all symptoms, their prior plausibility, and targeted test results
+      - Choose the first cause that can produce overheating and ignore other symptoms
+      - Treat the most vivid explanation as certain before inspection
+    answer:
+      - Compare explanations that jointly predict all symptoms, their prior plausibility, and targeted test results
+    explanation: Best-explanation reasoning rewards breadth, mechanism, plausibility, and successful discriminating predictions.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: necessary_sufficient_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [education]
+    prompt: Passing a final exam is required for certification but coursework is also required. Which claim is NOT warranted?
+    choices:
+      - Passing the final exam is sufficient by itself for certification
+      - Certification implies the final exam was passed
+      - Failing the final exam prevents certification
+    answer:
+      - Passing the final exam is sufficient by itself for certification
+    explanation: A necessary condition may still be only one of several jointly required conditions.
+    transfer_domains: [compliance, medicine]
+
+  - id: necessary_sufficient_generation_002
+    type: generation
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: Give one necessary-but-insufficient and one sufficient-but-unnecessary condition for a software outcome.
+    explanation: A strong response checks both directions explicitly and explains a counterexample to each failed converse.
+    transfer_domains: [law, biology]
+
+  - id: necessary_sufficient_ordering_002
+    type: ordering
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [requirements_engineering]
+    prompt: Arrange the requested audit, testing necessity before sufficiency.
+    choices:
+      - Test necessity by searching for the outcome without the condition
+      - Define the condition and outcome precisely
+      - Test sufficiency by searching for the condition without the outcome
+      - Classify which implication directions survive
+    answer:
+      - Define the condition and outcome precisely
+      - Test necessity by searching for the outcome without the condition
+      - Test sufficiency by searching for the condition without the outcome
+      - Classify which implication directions survive
+    explanation: The requested sequence tests each implication direction explicitly before classifying the relationship.
+    transfer_domains: [medicine, policy]
+
+  - id: necessary_sufficient_graph_002
+    type: graph_completion
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 3
+    domains: [access_control]
+    prompt: Granted access entails a valid badge. Which relationship completes the access-to-badge edge?
+    choices: [requires, is guaranteed by, is unrelated to]
+    answer: [requires]
+    explanation: Access cannot occur without a valid badge, while the badge alone need not grant access.
+    payload:
+      graph_template: "Granted access ──?──▶ Valid badge"
+      missing_kind: relationship
+    transfer_domains: [licensing, diagnosis]
+
+  - id: necessary_sufficient_application_002
+    type: application
+    concepts:
+      primary: [necessary_sufficient]
+    difficulty: 4
+    domains: [ecology]
+    prompt: Seeds germinate only when moisture is present, but some moist seeds remain dormant. What role does moisture play here?
+    choices: [Necessary but not sufficient, Sufficient but not necessary, Both necessary and sufficient]
+    answer: [Necessary but not sufficient]
+    explanation: Germination implies moisture, while moisture alone does not guarantee germination.
+    transfer_domains: [medicine, engineering]

@@ -205,6 +205,86 @@ void main() {
     expect(stats.categoryBreakdown['cat_2']!.accuracy, 0.6);
   });
 
+  test('Filters aggregate and answer log analytics by selected category',
+      () async {
+    final date = DateTime(2025, 1, 15);
+    await insertAttempt(
+      id: 'history_attempt',
+      categoryId: 'cat_1',
+      date: date,
+      score: 1,
+      total: 2,
+      time: 30,
+    );
+    await insertAttempt(
+      id: 'science_attempt',
+      categoryId: 'cat_2',
+      date: date,
+      score: 0,
+      total: 2,
+      time: 200,
+    );
+
+    Future<void> insertAnswer({
+      required String attemptId,
+      required int questionIndex,
+      required bool isCorrect,
+      required int timeMs,
+    }) async {
+      await db.insert('answer_log', {
+        'attempt_id': attemptId,
+        'question_id': '${attemptId}_$questionIndex',
+        'question_index': questionIndex,
+        'selected_index': isCorrect ? 1 : 0,
+        'correct_index': 1,
+        'is_correct': isCorrect ? 1 : 0,
+        'time_ms': timeMs,
+        'created_at': date.millisecondsSinceEpoch,
+      });
+    }
+
+    await insertAnswer(
+      attemptId: 'history_attempt',
+      questionIndex: 0,
+      isCorrect: true,
+      timeMs: 100,
+    );
+    await insertAnswer(
+      attemptId: 'history_attempt',
+      questionIndex: 1,
+      isCorrect: false,
+      timeMs: 300,
+    );
+    await insertAnswer(
+      attemptId: 'science_attempt',
+      questionIndex: 0,
+      isCorrect: false,
+      timeMs: 900,
+    );
+    await insertAnswer(
+      attemptId: 'science_attempt',
+      questionIndex: 1,
+      isCorrect: false,
+      timeMs: 1100,
+    );
+
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+    container.read(selectedCategoryProvider.notifier).state = 'cat_1';
+
+    final stats = await container.read(historyProvider.future);
+
+    expect(stats.totalQuizzesTaken, 1);
+    expect(stats.totalQuestionsAnswered, 2);
+    expect(stats.globalAccuracy, 0.5);
+    expect(stats.averageTimePerQuestion, 15);
+    expect(stats.categoryBreakdown.keys, ['cat_1']);
+    expect(stats.avgTimeCorrectMs, 100);
+    expect(stats.avgTimeIncorrectMs, 300);
+    expect(stats.clutchAccuracy, 0);
+  });
+
   test('Moving average has correct length', () async {
     for (int i = 0; i < 5; i++) {
       await insertAttempt(

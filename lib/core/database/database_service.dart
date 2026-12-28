@@ -2,6 +2,12 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../content/content_pack.dart';
+import '../models/concept.dart';
+import '../models/concept_relationship.dart';
+import '../models/concept_mastery.dart';
+import '../models/exercise.dart';
+import '../models/review_response.dart';
 import 'seed_data.dart';
 
 final databaseServiceProvider = Provider<DatabaseService>((ref) {
@@ -12,25 +18,42 @@ class DatabaseService {
   Database? _db;
 
   static const String _dbName = 'ergo_main.db';
-  static const int _dbVersion = 3;
+  static const int _dbVersion = 8;
 
   Database get db {
     if (_db == null) throw Exception("Database not initialized");
     return _db!;
   }
 
-  Future<void> init() async {
+  Future<void> init({String? path, DatabaseFactory? factory}) async {
     if (_db != null) return;
 
-    final documentsDirectory = await getApplicationDocumentsDirectory();
-    final path = join(documentsDirectory.path, _dbName);
+    final databasePath =
+        path ?? join((await getApplicationDocumentsDirectory()).path, _dbName);
 
-    _db = await openDatabase(
-      path,
-      version: _dbVersion,
-      onCreate: _onCreate,
-      onUpgrade: _onUpgrade,
-    );
+    if (factory == null) {
+      _db = await openDatabase(
+        databasePath,
+        version: _dbVersion,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      );
+    } else {
+      _db = await factory.openDatabase(
+        databasePath,
+        options: OpenDatabaseOptions(
+          version: _dbVersion,
+          onCreate: _onCreate,
+          onUpgrade: _onUpgrade,
+        ),
+      );
+    }
+  }
+
+  Future<void> close() async {
+    final database = _db;
+    _db = null;
+    await database?.close();
   }
 
   /// For testing: allows injecting an in-memory database
@@ -91,6 +114,11 @@ class DatabaseService {
     ''');
 
     await _createAnswerLogTable(db);
+    await _createConceptGraphTables(db);
+    await _createExerciseTable(db);
+    await _createConceptMasteryTable(db);
+    await _createReviewHistoryTable(db);
+    await _createContentPackTable(db);
 
     // Hydrate the database with seed data
     await insertSeedData(db);
@@ -112,6 +140,137 @@ class DatabaseService {
     ''');
   }
 
+  static Future<void> _createConceptGraphTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS concepts (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        domains TEXT NOT NULL,
+        difficulty INTEGER NOT NULL,
+        summary TEXT NOT NULL,
+        intuition TEXT NOT NULL DEFAULT '',
+        canonical_example TEXT NOT NULL DEFAULT '',
+        why_it_happens TEXT NOT NULL DEFAULT '',
+        common_mistake TEXT NOT NULL DEFAULT '',
+        applications TEXT NOT NULL DEFAULT '[]',
+        tags TEXT NOT NULL DEFAULT '[]',
+        pack_id TEXT NOT NULL DEFAULT 'core_reasoning'
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS concept_relationships (
+        source_concept_id TEXT NOT NULL,
+        target_concept_id TEXT NOT NULL,
+        type TEXT NOT NULL,
+        pack_id TEXT NOT NULL DEFAULT 'core_reasoning',
+        PRIMARY KEY (source_concept_id, target_concept_id, type),
+        FOREIGN KEY (source_concept_id) REFERENCES concepts (id) ON DELETE CASCADE,
+        FOREIGN KEY (target_concept_id) REFERENCES concepts (id) ON DELETE CASCADE
+      )
+    ''');
+  }
+
+  static Future<void> _createExerciseTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS exercises (
+        id TEXT PRIMARY KEY,
+        type TEXT NOT NULL,
+        primary_concept_ids TEXT NOT NULL,
+        secondary_concept_ids TEXT NOT NULL DEFAULT '[]',
+        difficulty INTEGER NOT NULL,
+        domains TEXT NOT NULL,
+        prompt TEXT NOT NULL,
+        choices TEXT NOT NULL DEFAULT '[]',
+        answers TEXT NOT NULL DEFAULT '[]',
+        explanation TEXT NOT NULL DEFAULT '',
+        transfer_domains TEXT NOT NULL DEFAULT '[]',
+        payload TEXT NOT NULL DEFAULT '{}',
+        pack_id TEXT NOT NULL DEFAULT 'core_reasoning'
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS exercise_concepts (
+        exercise_id TEXT NOT NULL,
+        concept_id TEXT NOT NULL,
+        role TEXT NOT NULL,
+        PRIMARY KEY (exercise_id, concept_id, role),
+        FOREIGN KEY (exercise_id) REFERENCES exercises (id) ON DELETE CASCADE,
+        FOREIGN KEY (concept_id) REFERENCES concepts (id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS index_exercise_concepts_concept
+      ON exercise_concepts (concept_id, role)
+    ''');
+  }
+
+  static Future<void> _createConceptMasteryTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS concept_mastery (
+        concept_id TEXT PRIMARY KEY,
+        exposure_count INTEGER NOT NULL DEFAULT 0,
+        recognition_score REAL NOT NULL DEFAULT 0.0,
+        discrimination_score REAL NOT NULL DEFAULT 0.0,
+        application_score REAL NOT NULL DEFAULT 0.0,
+        transfer_score REAL NOT NULL DEFAULT 0.0,
+        retrieval_strength REAL NOT NULL DEFAULT 0.0,
+        stability REAL NOT NULL DEFAULT 0.0,
+        difficulty REAL NOT NULL DEFAULT 5.0,
+        last_reviewed_at INTEGER,
+        next_review_at INTEGER,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        confidence_calibration REAL NOT NULL DEFAULT 0.0,
+        confidence_observation_count INTEGER NOT NULL DEFAULT 0,
+        FOREIGN KEY (concept_id) REFERENCES concepts (id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS index_concept_mastery_next_review
+      ON concept_mastery (next_review_at)
+    ''');
+  }
+
+  static Future<void> _createReviewHistoryTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS review_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        exercise_id TEXT NOT NULL,
+        concept_id TEXT NOT NULL,
+        exercise_type TEXT NOT NULL,
+        domain TEXT NOT NULL,
+        exercise_difficulty INTEGER NOT NULL,
+        correct INTEGER NOT NULL,
+        response_latency_ms INTEGER NOT NULL,
+        confidence REAL,
+        reviewed_at INTEGER NOT NULL,
+        FOREIGN KEY (exercise_id) REFERENCES exercises (id) ON DELETE CASCADE,
+        FOREIGN KEY (concept_id) REFERENCES concepts (id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS index_review_history_concept_date
+      ON review_history (concept_id, reviewed_at DESC)
+    ''');
+  }
+
+  static Future<void> _createContentPackTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS content_packs (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        version TEXT NOT NULL,
+        schema_version INTEGER NOT NULL,
+        locale TEXT NOT NULL,
+        installed_at INTEGER NOT NULL
+      )
+    ''');
+  }
+
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
       await db.execute('''
@@ -126,6 +285,33 @@ class DatabaseService {
     }
     if (oldVersion < 3) {
       await _createAnswerLogTable(db);
+    }
+    if (oldVersion < 4) {
+      await _createConceptGraphTables(db);
+    }
+    if (oldVersion < 5) {
+      await _createExerciseTable(db);
+    }
+    if (oldVersion < 6) {
+      await _createConceptMasteryTable(db);
+    }
+    if (oldVersion < 7) {
+      if (oldVersion >= 6) {
+        await db.execute('''
+          ALTER TABLE concept_mastery
+          ADD COLUMN confidence_observation_count INTEGER NOT NULL DEFAULT 0
+        ''');
+      }
+      await _createReviewHistoryTable(db);
+    }
+    if (oldVersion < 8) {
+      if (oldVersion >= 4) {
+        await db.execute('''
+          ALTER TABLE concept_relationships
+          ADD COLUMN pack_id TEXT NOT NULL DEFAULT 'core_reasoning'
+        ''');
+      }
+      await _createContentPackTable(db);
     }
   }
 
@@ -152,6 +338,339 @@ class DatabaseService {
       // Always detach safely
       await db.execute("DETACH DATABASE dlc");
     }
+  }
+
+  Future<void> upsertConcept(Concept concept) async {
+    await db.insert(
+      'concepts',
+      concept.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<Concept?> getConcept(String id) async {
+    final rows = await db.query(
+      'concepts',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : Concept.fromMap(rows.first);
+  }
+
+  Future<List<Concept>> getConcepts() async {
+    final rows = await db.query('concepts', orderBy: 'difficulty, name');
+    return rows.map(Concept.fromMap).toList(growable: false);
+  }
+
+  Future<void> upsertConceptRelationship(
+    ConceptRelationship relationship,
+  ) async {
+    await db.insert(
+      'concept_relationships',
+      relationship.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<ConceptRelationship>> getConceptRelationships() async {
+    final rows = await db.query(
+      'concept_relationships',
+      orderBy: 'type, source_concept_id, target_concept_id',
+    );
+    return rows.map(ConceptRelationship.fromMap).toList(growable: false);
+  }
+
+  Future<List<ConceptRelationship>> getConceptRelationshipsFrom(
+    String conceptId,
+  ) async {
+    final rows = await db.query(
+      'concept_relationships',
+      where: 'source_concept_id = ?',
+      whereArgs: [conceptId],
+      orderBy: 'type, target_concept_id',
+    );
+    return rows.map(ConceptRelationship.fromMap).toList(growable: false);
+  }
+
+  Future<List<ConceptRelationship>> getConceptRelationshipsFor(
+    String conceptId,
+  ) async {
+    final rows = await db.query(
+      'concept_relationships',
+      where: 'source_concept_id = ? OR target_concept_id = ?',
+      whereArgs: [conceptId, conceptId],
+      orderBy: 'type, source_concept_id, target_concept_id',
+    );
+    return rows.map(ConceptRelationship.fromMap).toList(growable: false);
+  }
+
+  Future<void> upsertConceptMastery(ConceptMastery mastery) async {
+    await db.insert(
+      'concept_mastery',
+      mastery.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<ConceptMastery?> getConceptMastery(String conceptId) async {
+    final rows = await db.query(
+      'concept_mastery',
+      where: 'concept_id = ?',
+      whereArgs: [conceptId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : ConceptMastery.fromMap(rows.first);
+  }
+
+  Future<List<ConceptMastery>> getConceptMasteries() async {
+    final rows = await db.query('concept_mastery', orderBy: 'concept_id');
+    return rows.map(ConceptMastery.fromMap).toList(growable: false);
+  }
+
+  Future<List<ConceptMastery>> getDueConceptMasteries({
+    required DateTime asOf,
+    int? limit,
+  }) async {
+    final rows = await db.query(
+      'concept_mastery',
+      where: 'next_review_at IS NOT NULL AND next_review_at <= ?',
+      whereArgs: [asOf.millisecondsSinceEpoch],
+      orderBy: 'next_review_at, concept_id',
+      limit: limit,
+    );
+    return rows.map(ConceptMastery.fromMap).toList(growable: false);
+  }
+
+  Future<void> recordReview(
+    ReviewResponse response,
+    ConceptMastery mastery,
+  ) async {
+    if (response.conceptId != mastery.conceptId) {
+      throw ArgumentError('Review and mastery concepts must match');
+    }
+
+    await db.transaction((transaction) async {
+      await transaction.insert('review_history', response.toMap());
+      await transaction.insert(
+        'concept_mastery',
+        mastery.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    });
+  }
+
+  Future<List<ReviewResponse>> getReviewHistory(String conceptId) async {
+    final rows = await db.query(
+      'review_history',
+      where: 'concept_id = ?',
+      whereArgs: [conceptId],
+      orderBy: 'reviewed_at DESC, id DESC',
+    );
+    return rows.map(ReviewResponse.fromMap).toList(growable: false);
+  }
+
+  Future<List<ReviewResponse>> getReviewHistoryAll() async {
+    final rows = await db.query(
+      'review_history',
+      orderBy: 'reviewed_at DESC, id DESC',
+    );
+    return rows.map(ReviewResponse.fromMap).toList(growable: false);
+  }
+
+  Future<void> upsertExercise(Exercise exercise) async {
+    await db.transaction((transaction) async {
+      await transaction.insert(
+        'exercises',
+        exercise.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await transaction.delete(
+        'exercise_concepts',
+        where: 'exercise_id = ?',
+        whereArgs: [exercise.id],
+      );
+
+      for (final conceptId in exercise.primaryConceptIds) {
+        await transaction.insert('exercise_concepts', {
+          'exercise_id': exercise.id,
+          'concept_id': conceptId,
+          'role': 'primary',
+        });
+      }
+      for (final conceptId in exercise.secondaryConceptIds) {
+        await transaction.insert('exercise_concepts', {
+          'exercise_id': exercise.id,
+          'concept_id': conceptId,
+          'role': 'secondary',
+        });
+      }
+    });
+  }
+
+  Future<Exercise?> getExercise(String id) async {
+    final rows = await db.query(
+      'exercises',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : Exercise.fromMap(rows.first);
+  }
+
+  Future<List<Exercise>> getExercises() async {
+    final rows = await db.query(
+      'exercises',
+      orderBy: 'difficulty, id',
+    );
+    return rows.map(Exercise.fromMap).toList(growable: false);
+  }
+
+  Future<List<Exercise>> getExercisesForConcept(String conceptId) async {
+    final rows = await db.rawQuery('''
+      SELECT exercises.*
+      FROM exercises
+      INNER JOIN exercise_concepts
+        ON exercise_concepts.exercise_id = exercises.id
+      WHERE exercise_concepts.concept_id = ?
+      ORDER BY exercises.difficulty, exercises.id
+    ''', [conceptId]);
+    return rows.map(Exercise.fromMap).toList(growable: false);
+  }
+
+  Future<void> installContentPack(ContentPack pack) async {
+    final packId = pack.manifest.id;
+    final ownsAllContent =
+        pack.concepts.every((concept) => concept.packId == packId) &&
+            pack.relationships
+                .every((relationship) => relationship.packId == packId) &&
+            pack.exercises.every((exercise) => exercise.packId == packId);
+    if (!ownsAllContent) {
+      throw ArgumentError(
+          'Every content item must belong to the manifest pack');
+    }
+
+    await db.transaction((transaction) async {
+      Future<void> upsertById(
+        String table,
+        Map<String, dynamic> values,
+      ) async {
+        final updated = await transaction.update(
+          table,
+          values,
+          where: 'id = ?',
+          whereArgs: [values['id']],
+        );
+        if (updated == 0) {
+          await transaction.insert(table, values);
+        }
+      }
+
+      final existingConceptRows = await transaction.query(
+        'concepts',
+        columns: ['id'],
+        where: 'pack_id = ?',
+        whereArgs: [packId],
+      );
+      final existingConceptIds =
+          existingConceptRows.map((row) => row['id'] as String).toSet();
+      final incomingConceptIds =
+          pack.concepts.map((concept) => concept.id).toSet();
+
+      final existingExerciseRows = await transaction.query(
+        'exercises',
+        columns: ['id'],
+        where: 'pack_id = ?',
+        whereArgs: [packId],
+      );
+      final existingExerciseIds =
+          existingExerciseRows.map((row) => row['id'] as String).toSet();
+      final incomingExerciseIds =
+          pack.exercises.map((exercise) => exercise.id).toSet();
+
+      for (final concept in pack.concepts) {
+        await upsertById('concepts', concept.toMap());
+      }
+
+      for (final exercise in pack.exercises) {
+        await upsertById('exercises', exercise.toMap());
+        await transaction.delete(
+          'exercise_concepts',
+          where: 'exercise_id = ?',
+          whereArgs: [exercise.id],
+        );
+        for (final conceptId in exercise.primaryConceptIds) {
+          await transaction.insert('exercise_concepts', {
+            'exercise_id': exercise.id,
+            'concept_id': conceptId,
+            'role': 'primary',
+          });
+        }
+        for (final conceptId in exercise.secondaryConceptIds) {
+          await transaction.insert('exercise_concepts', {
+            'exercise_id': exercise.id,
+            'concept_id': conceptId,
+            'role': 'secondary',
+          });
+        }
+      }
+
+      for (final staleId
+          in existingExerciseIds.difference(incomingExerciseIds)) {
+        await transaction.delete(
+          'exercise_concepts',
+          where: 'exercise_id = ?',
+          whereArgs: [staleId],
+        );
+        await transaction.delete(
+          'exercises',
+          where: 'id = ? AND pack_id = ?',
+          whereArgs: [staleId, packId],
+        );
+      }
+
+      await transaction.delete(
+        'concept_relationships',
+        where: 'pack_id = ?',
+        whereArgs: [packId],
+      );
+      for (final relationship in pack.relationships) {
+        await transaction.insert(
+          'concept_relationships',
+          relationship.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+
+      for (final staleId in existingConceptIds.difference(incomingConceptIds)) {
+        await transaction.delete(
+          'concepts',
+          where: 'id = ? AND pack_id = ?',
+          whereArgs: [staleId, packId],
+        );
+      }
+
+      final manifestValues = {
+        'id': packId,
+        'name': pack.manifest.name,
+        'version': pack.manifest.version,
+        'schema_version': pack.manifest.schemaVersion,
+        'locale': pack.manifest.locale,
+        'installed_at': DateTime.now().millisecondsSinceEpoch,
+      };
+      await upsertById('content_packs', manifestValues);
+    });
+  }
+
+  Future<String?> getInstalledContentPackVersion(String packId) async {
+    final rows = await db.query(
+      'content_packs',
+      columns: ['version'],
+      where: 'id = ?',
+      whereArgs: [packId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.first['version'] as String;
   }
 
   /// Tracks that a DLC catalog item was installed

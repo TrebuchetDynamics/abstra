@@ -112,6 +112,22 @@ void main() {
     expect(analytics.totalTimeSpentSeconds, 210); // 120+60+30
   });
 
+  test('Zero-question attempts count time and have zero accuracy', () async {
+    await insertAttempt(
+        id: 'zero_questions', score: 0, total: 0, timeTaken: 45);
+
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+
+    final analytics = await container.read(analyticsProvider.future);
+
+    expect(analytics.averageAccuracy, 0.0);
+    expect(analytics.averageAccuracy.isFinite, isTrue);
+    expect(analytics.totalQuizzes, 1);
+    expect(analytics.totalTimeSpentSeconds, 45);
+  });
+
   test('Perfect scores result in 100% accuracy', () async {
     await insertAttempt(id: 'a1', score: 10, total: 10);
     await insertAttempt(id: 'a2', score: 5, total: 5);

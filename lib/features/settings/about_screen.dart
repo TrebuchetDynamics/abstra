@@ -57,7 +57,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Ergo',
+                  'Abstra',
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,
@@ -82,7 +82,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'A scalable, offline-first mobile learning app.\nLearn anything, anywhere — no internet required.',
+                  'Learn the patterns behind everything.\nOffline-first, private, and built for transfer.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -96,15 +96,18 @@ class AboutScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
-          // ── Developer ──
-          const _SectionHeader(title: 'Developer', icon: Icons.code_rounded),
+          // ── Open-source foundation ──
+          const _SectionHeader(
+            title: 'Open-source foundation',
+            icon: Icons.code_rounded,
+          ),
           const SizedBox(height: 8),
           _InfoCard(
             children: [
               const _CardRow(
                 icon: Icons.person_rounded,
-                label: 'Built by',
-                value: 'Aatif',
+                label: 'Forked from',
+                value: 'Ergo by Aatif',
               ),
               const Divider(height: 1),
               _CardRow(
@@ -125,14 +128,14 @@ class AboutScreen extends StatelessWidget {
             children: [
               _LinkTile(
                 icon: Icons.source_rounded,
-                title: 'Source Code',
+                title: 'Ergo upstream source',
                 subtitle: 'github.com/dev-Aatif/ergo',
                 onTap: () => _openUrl('https://github.com/dev-Aatif/ergo'),
               ),
               const Divider(height: 1),
               _LinkTile(
                 icon: Icons.bug_report_rounded,
-                title: 'Report an Issue',
+                title: 'Ergo upstream issues',
                 subtitle: 'Open a GitHub issue',
                 onTap: () =>
                     _openUrl('https://github.com/dev-Aatif/ergo/issues/new'),
@@ -140,8 +143,8 @@ class AboutScreen extends StatelessWidget {
               const Divider(height: 1),
               _LinkTile(
                 icon: Icons.storage_rounded,
-                title: 'Quiz Database',
-                subtitle: 'Contribute questions & DLC packs',
+                title: 'Legacy Ergo pack catalog',
+                subtitle: 'Original quiz-pack contribution repository',
                 onTap: () => _openUrl('https://github.com/dev-Aatif/ergo-db'),
               ),
             ],
@@ -166,7 +169,7 @@ class AboutScreen extends StatelessWidget {
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
-                            'Ergo is fully offline-first.',
+                            'Abstra is fully offline-first.',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 14),
                           ),
@@ -175,10 +178,10 @@ class AboutScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      '• All quiz data is stored locally on your device.\n'
-                      '• No user accounts, no tracking, no analytics.\n'
-                      '• Internet is only used to browse & download quiz packs from the Store.\n'
-                      '• No personal data is ever collected or transmitted.',
+                      '• Learning history stays locally on your device.\n'
+                      '• No account is required for the core curriculum.\n'
+                      '• Internet is optional and only needed for additional packs.\n'
+                      '• No personal data is collected by the offline core.',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.6,
@@ -225,7 +228,7 @@ class AboutScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Ergo is open source and always will be.',
+                      'Abstra is open source and always will be.',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
@@ -234,8 +237,8 @@ class AboutScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Licensed under MIT. Contributions are welcome!\n'
-                      'Star the repo, submit a PR, or create a DLC quiz pack.',
+                      'Abstra preserves the Ergo MIT license and attribution.\n'
+                      'The original Ergo source remains available upstream.',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -249,7 +252,7 @@ class AboutScreen extends StatelessWidget {
                         onPressed: () =>
                             _openUrl('https://github.com/dev-Aatif/ergo'),
                         icon: const Icon(Icons.star_border_rounded, size: 18),
-                        label: const Text('Star on GitHub'),
+                        label: const Text('View Ergo upstream'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: theme.colorScheme.primary,
                           side: BorderSide(
@@ -270,7 +273,7 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 32),
           Center(
             child: Text(
-              'Made with ❤️ by Aatif',
+              'Built on Ergo · MIT licensed',
               style: TextStyle(
                 fontSize: 12,
                 color:

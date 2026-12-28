@@ -1,0 +1,92 @@
+exercises:
+  - id: condition_before_action_ordering_001
+    type: ordering
+    concepts:
+      primary: [condition_before_action]
+    difficulty: 2
+    domains: [operations]
+    prompt: Arrange the parts of this instruction so that each condition comes before the action it limits.
+    choices:
+      - "open valve V3."
+      - "When the pressure is below 2 bar"
+      - "Then start the pump."
+      - "and the green light is on,"
+    answer:
+      - "When the pressure is below 2 bar"
+      - "and the green light is on,"
+      - "open valve V3."
+      - "Then start the pump."
+    explanation: >
+      Both conditions come before the action, so the reader knows the action
+      applies before they do it. The next action comes last.
+    transfer_domains: [maintenance, safety]
+
+  - id: one_instruction_per_step_ordering_001
+    type: ordering
+    concepts:
+      primary: [one_instruction_per_step]
+      secondary: [observable_result]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      The original step says “Restart the worker after you pull the latest code and
+      run the migrations, and check the log.” Arrange it as separate steps in the
+      order that the reader must do them.
+    choices:
+      - "Restart the worker."
+      - "Make sure that the worker log shows Ready."
+      - "Pull the latest code."
+      - "Run the migrations."
+    answer:
+      - "Pull the latest code."
+      - "Run the migrations."
+      - "Restart the worker."
+      - "Make sure that the worker log shows Ready."
+    explanation: >
+      The original sentence gives the actions in a different order from the order
+      the reader must do them. Separate steps in time order remove that trap.
+    transfer_domains: [operations, laboratory]
+
+  - id: safety_instruction_structure_ordering_001
+    type: ordering
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: Arrange the parts of this warning in the recommended order.
+    choices:
+      - "The blade continues to turn for 30 seconds after you stop the machine."
+      - "WARNING"
+      - "Contact with the blade can cause serious cuts."
+      - "Do not open the guard while the blade turns."
+    answer:
+      - "WARNING"
+      - "Do not open the guard while the blade turns."
+      - "The blade continues to turn for 30 seconds after you stop the machine."
+      - "Contact with the blade can cause serious cuts."
+    explanation: >
+      The signal word gets attention, the command tells the reader what to do,
+      then the hazard and the consequence explain why.
+    transfer_domains: [maintenance, home_appliances]
+
+  - id: meaning_preservation_ordering_001
+    type: ordering
+    concepts:
+      primary: [meaning_preservation]
+    difficulty: 3
+    domains: [technical_writing]
+    prompt: Arrange a disciplined process for simplifying a sentence without changing its meaning.
+    choices:
+      - "Write the shorter version"
+      - "Put back anything that was lost or changed"
+      - "List every condition, quantity, actor, and modal in the original"
+      - "Compare each item in the list with the new version"
+    answer:
+      - "List every condition, quantity, actor, and modal in the original"
+      - "Write the shorter version"
+      - "Compare each item in the list with the new version"
+      - "Put back anything that was lost or changed"
+    explanation: >
+      If you list the meaning before you rewrite, you have a checklist to test the
+      rewrite against. Without it, you judge the rewrite only by how clear it reads.
+    transfer_domains: [software_engineering, compliance]

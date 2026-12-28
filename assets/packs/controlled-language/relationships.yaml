@@ -1,0 +1,28 @@
+relationships:
+  - source: one_term_one_meaning
+    target: ambiguity
+    type: RELATED_TO
+  - source: explicit_actor
+    target: ambiguity
+    type: RELATED_TO
+  - source: noun_cluster
+    target: ambiguity
+    type: CAUSES
+  - source: condition_before_action
+    target: one_instruction_per_step
+    type: RELATED_TO
+  - source: observable_result
+    target: one_instruction_per_step
+    type: RELATED_TO
+  - source: safety_instruction_structure
+    target: condition_before_action
+    type: REQUIRES
+  - source: safety_instruction_structure
+    target: modal_precision
+    type: REQUIRES
+  - source: meaning_preservation
+    target: modal_precision
+    type: REQUIRES
+  - source: meaning_preservation
+    target: ambiguity
+    type: RELATED_TO

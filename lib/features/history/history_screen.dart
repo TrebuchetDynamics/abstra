@@ -39,6 +39,12 @@ class HistoryScreen extends ConsumerWidget {
             );
           }
 
+          if (stats.totalQuizzesTaken == 0) {
+            return const Center(
+              child: Text('No quiz attempts in this category yet.'),
+            );
+          }
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Column(

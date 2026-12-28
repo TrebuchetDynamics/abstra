@@ -99,12 +99,12 @@ class _MainLayoutState extends State<MainLayout>
           NavigationDestination(
             icon: Icon(Icons.menu_book_outlined),
             selectedIcon: Icon(Icons.menu_book),
-            label: 'Library',
+            label: 'Concepts',
           ),
           NavigationDestination(
             icon: Icon(Icons.storefront_outlined),
             selectedIcon: Icon(Icons.storefront),
-            label: 'Store',
+            label: 'Packs',
           ),
           NavigationDestination(
             icon: Icon(Icons.query_stats_outlined),

@@ -1,0 +1,368 @@
+exercises:
+  - id: ratio_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [ratio]
+    difficulty: 3
+    domains: [communication]
+    prompt: A team has three designers for every two researchers. Which statement is NOT implied?
+    choices:
+      - Designers make up three halves of the entire team
+      - The designer-to-researcher ratio is three to two
+      - In a five-person team with only those roles, three would be designers
+    answer:
+      - Designers make up three halves of the entire team
+    explanation: Three halves compares designers with researchers; designers are three fifths of the combined team.
+    transfer_domains: [chemistry, staffing]
+
+  - id: ratio_generation_002
+    type: generation
+    concepts:
+      primary: [ratio]
+    difficulty: 3
+    domains: [cooking]
+    prompt: Create a recipe ratio, scale it to a different batch size, and explain which relative quantity stays invariant.
+    explanation: A strong response multiplies every component by the same factor and preserves the part-to-part or part-to-whole relationship.
+    transfer_domains: [engineering, finance]
+
+  - id: ratio_ordering_002
+    type: ordering
+    concepts:
+      primary: [ratio]
+    difficulty: 3
+    domains: [data_analysis]
+    prompt: Arrange the steps for making a meaningful ratio comparison.
+    choices:
+      - Simplify or normalize the ratio consistently
+      - Identify the two quantities and comparison direction
+      - Interpret what one quantity means relative to the other
+      - Check units and ensure the populations are comparable
+    answer:
+      - Identify the two quantities and comparison direction
+      - Check units and ensure the populations are comparable
+      - Simplify or normalize the ratio consistently
+      - Interpret what one quantity means relative to the other
+    explanation: Direction, compatible quantities, and normalization must be explicit before interpreting relative magnitude.
+    transfer_domains: [medicine, economics]
+
+  - id: ratio_graph_002
+    type: graph_completion
+    concepts:
+      primary: [ratio]
+    difficulty: 3
+    domains: [engineering]
+    prompt: Which operation completes this ratio graph?
+    choices: [Divide one quantity by the other, Add both quantities without a reference, Subtract time from distance]
+    answer: [Divide one quantity by the other]
+    explanation: A ratio expresses one quantity relative to another through division in a specified direction.
+    payload:
+      graph_template: "Quantity A + Quantity B → ? → A-to-B ratio"
+      missing_kind: operation
+    transfer_domains: [finance, biology]
+
+  - id: ratio_application_002
+    type: application
+    concepts:
+      primary: [ratio]
+    difficulty: 4
+    domains: [healthcare]
+    prompt: A clinic has 18 nurses and 12 physicians. What is the simplest nurse-to-physician ratio?
+    choices: [3 to 2, 2 to 3, 18 to 30]
+    answer: [3 to 2]
+    explanation: Dividing both parts of 18 to 12 by six preserves the comparison and yields three to two.
+    transfer_domains: [staffing, ecology]
+
+  - id: rate_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [rate]
+    difficulty: 3
+    domains: [transportation]
+    prompt: Which observation is NOT enough by itself to determine a travel rate?
+    choices:
+      - A vehicle traveled 240 kilometers
+      - A vehicle traveled 240 kilometers in 4 hours
+      - A vehicle covered 60 kilometers each hour
+    answer:
+      - A vehicle traveled 240 kilometers
+    explanation: A rate requires a quantity relative to another quantity such as elapsed time; distance alone is only a total.
+    transfer_domains: [production, epidemiology]
+
+  - id: rate_generation_002
+    type: generation
+    concepts:
+      primary: [rate]
+    difficulty: 3
+    domains: [operations]
+    prompt: Invent a useful operational rate, calculate it from example quantities, and state its numerator and denominator units.
+    explanation: A strong response specifies the comparison direction, compatible units, and what a change in the resulting rate means.
+    transfer_domains: [healthcare, software]
+
+  - id: rate_ordering_002
+    type: ordering
+    concepts:
+      primary: [rate]
+    difficulty: 3
+    domains: [physics]
+    prompt: Arrange the steps for calculating and reporting an average rate of change.
+    choices:
+      - Interpret the resulting units and sign
+      - Identify initial and final values and times
+      - Divide the change in value by elapsed time
+      - Compute the value change and elapsed time
+    answer:
+      - Identify initial and final values and times
+      - Compute the value change and elapsed time
+      - Divide the change in value by elapsed time
+      - Interpret the resulting units and sign
+    explanation: A rate of change compares a change in the measured quantity with the corresponding change in its reference variable.
+    transfer_domains: [finance, biology]
+
+  - id: rate_graph_002
+    type: graph_completion
+    concepts:
+      primary: [rate]
+    difficulty: 3
+    domains: [epidemiology]
+    prompt: Which denominator completes this incidence-rate graph?
+    choices: [Person-time at risk, Cases plus population without time, Severity score]
+    answer: [Person-time at risk]
+    explanation: Incidence rates compare new cases with accumulated time at risk, preserving the per-time meaning.
+    payload:
+      graph_template: "New cases ÷ ? → Incidence rate"
+      missing_kind: denominator
+    transfer_domains: [reliability, operations]
+
+  - id: rate_application_002
+    type: application
+    concepts:
+      primary: [rate]
+    difficulty: 4
+    domains: [networking]
+    prompt: A download transfers 900 megabytes in 3 minutes. What is its average transfer rate?
+    choices: [300 megabytes per minute, 903 megabytes per minute, 30 megabytes per minute]
+    answer: [300 megabytes per minute]
+    explanation: Dividing transferred data by elapsed time gives 900 divided by 3, with units of megabytes per minute.
+    transfer_domains: [manufacturing, transportation]
+
+  - id: percentage_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [percentage]
+    difficulty: 3
+    domains: [finance]
+    prompt: Which claim is NOT generally true?
+    choices:
+      - A 20 percent rise followed by a 20 percent fall returns to the starting value
+      - The second percentage change uses the already changed value as its base
+      - Equal opposite percentages can produce a net decrease
+    answer:
+      - A 20 percent rise followed by a 20 percent fall returns to the starting value
+    explanation: Starting from 100 gives 120 then 96 because the decrease is twenty percent of the larger base.
+    transfer_domains: [population, pricing]
+
+  - id: percentage_generation_002
+    type: generation
+    concepts:
+      primary: [percentage]
+    difficulty: 3
+    domains: [business]
+    prompt: Create an example where percentage-point change and percent change give different numbers, then calculate both.
+    explanation: A strong response compares two percentages directly in points and divides their difference by the original percentage for relative change.
+    transfer_domains: [public_health, polling]
+
+  - id: percentage_ordering_002
+    type: ordering
+    concepts:
+      primary: [percentage]
+    difficulty: 3
+    domains: [consumer_finance]
+    prompt: Arrange the steps for evaluating a claimed percentage increase.
+    choices:
+      - State the relative change as a percentage with its base
+      - Identify the original reference value
+      - Divide the absolute change by the original value
+      - Subtract the original value from the new value
+    answer:
+      - Identify the original reference value
+      - Subtract the original value from the new value
+      - Divide the absolute change by the original value
+      - State the relative change as a percentage with its base
+    explanation: Percentage change is meaningful only when the original denominator is explicit.
+    transfer_domains: [medicine, economics]
+
+  - id: percentage_graph_002
+    type: graph_completion
+    concepts:
+      primary: [percentage]
+    difficulty: 3
+    domains: [public_health]
+    prompt: Which operation completes this relative-change graph?
+    choices: [Divide change by original value, Divide original by new value only, Add the two values]
+    answer: [Divide change by original value]
+    explanation: Relative percentage change scales the difference by the original reference value before multiplying by one hundred.
+    payload:
+      graph_template: "New value − Original value → Change → ? → Percentage change"
+      missing_kind: operation
+    transfer_domains: [finance, performance_analysis]
+
+  - id: percentage_application_002
+    type: application
+    concepts:
+      primary: [percentage]
+      secondary: [compounding]
+    difficulty: 4
+    domains: [pricing]
+    prompt: A price is discounted 20 percent and then increased 10 percent. What fraction of the original price is the result?
+    choices: [88 percent, 90 percent, 92 percent]
+    answer: [88 percent]
+    explanation: The multipliers compound; 0.80 times 1.10 equals 0.88 of the original price.
+    transfer_domains: [investing, population]
+
+  - id: stock_flow_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [business]
+    prompt: Which quantity is NOT a stock measured at a point in time?
+    choices: [Revenue earned during a quarter, Cash balance at quarter end, Inventory on hand this morning]
+    answer: [Revenue earned during a quarter]
+    explanation: Revenue accumulated over an interval is a flow; balances and inventories are levels observed at a time.
+    transfer_domains: [ecology, public_health]
+
+  - id: stock_flow_generation_002
+    type: generation
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [environment]
+    prompt: Describe one stock with at least one inflow and one outflow, including the units of each.
+    explanation: A strong response gives the stock in quantity units, flows in quantity per time, and explains how net flow changes the level.
+    transfer_domains: [finance, workforce_planning]
+
+  - id: stock_flow_ordering_002
+    type: ordering
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [inventory]
+    prompt: Arrange the steps for reconciling an inventory stock over one week.
+    choices:
+      - Subtract total outflows
+      - Record the opening stock
+      - Compare the computed closing stock with the measured count
+      - Add total inflows
+    answer:
+      - Record the opening stock
+      - Add total inflows
+      - Subtract total outflows
+      - Compare the computed closing stock with the measured count
+    explanation: The stock identity is opening level plus inflows minus outflows, followed by reconciliation with observation.
+    transfer_domains: [finance, reservoirs]
+
+  - id: stock_flow_graph_002
+    type: graph_completion
+    concepts:
+      primary: [stock_flow]
+    difficulty: 3
+    domains: [ecology]
+    prompt: Which quantity completes this population stock graph?
+    choices: [Deaths and emigration, Average age only, Habitat area without a rate]
+    answer: [Deaths and emigration]
+    explanation: Outflows remove individuals per unit time and therefore reduce the population stock.
+    payload:
+      graph_template: "Births + immigration → Population stock → ?"
+      missing_kind: outflow
+    transfer_domains: [workforce, finance]
+
+  - id: stock_flow_application_002
+    type: application
+    concepts:
+      primary: [stock_flow]
+    difficulty: 4
+    domains: [inventory]
+    prompt: A warehouse starts with 500 units, receives 80, and ships 120. What is its closing inventory?
+    choices: [460 units, 540 units, 700 units]
+    answer: [460 units]
+    explanation: Closing stock equals 500 plus the inflow of 80 minus the outflow of 120.
+    transfer_domains: [cash_management, water_systems]
+
+  - id: correlation_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [correlation]
+      secondary: [causation]
+    difficulty: 3
+    domains: [business]
+    prompt: Which observation is NOT enough to establish that advertising caused sales growth?
+    choices:
+      - Advertising and sales both rose steadily over the same year
+      - A randomized campaign changed advertising while balancing other causes
+      - Comparable markets differed only through assigned advertising exposure
+    answer:
+      - Advertising and sales both rose steadily over the same year
+    explanation: Shared time trends, seasonality, or other factors can create correlation without the claimed causal effect.
+    transfer_domains: [medicine, climate]
+
+  - id: correlation_generation_002
+    type: generation
+    concepts:
+      primary: [correlation]
+    difficulty: 3
+    domains: [social_science]
+    prompt: Create a plausible correlation caused by a third variable and explain the direction of all three associations.
+    explanation: A strong response identifies a common cause that changes both measured variables without requiring either to cause the other.
+    transfer_domains: [medicine, economics]
+
+  - id: correlation_ordering_002
+    type: ordering
+    concepts:
+      primary: [correlation]
+    difficulty: 3
+    domains: [data_analysis]
+    prompt: Arrange a careful workflow for investigating an observed association.
+    choices:
+      - Test robustness across groups, time, and plausible confounders
+      - Plot the paired data and inspect form and outliers
+      - Define how both variables were measured and sampled
+      - Quantify the association with an appropriate statistic
+    answer:
+      - Define how both variables were measured and sampled
+      - Plot the paired data and inspect form and outliers
+      - Quantify the association with an appropriate statistic
+      - Test robustness across groups, time, and plausible confounders
+    explanation: Measurement and shape checks precede summary statistics, while causal interpretation requires further robustness work.
+    transfer_domains: [science, operations]
+
+  - id: correlation_graph_002
+    type: graph_completion
+    concepts:
+      primary: [correlation]
+    difficulty: 3
+    domains: [epidemiology]
+    prompt: Which structure completes this noncausal correlation graph?
+    choices: [Common cause Z, Guaranteed effect of X, Random label unrelated to both]
+    answer: [Common cause Z]
+    explanation: A common cause can change X and Y together, generating association without a direct X-to-Y effect.
+    payload:
+      graph_template: "X ← ? → Y"
+      missing_kind: cause
+    transfer_domains: [economics, education]
+
+  - id: correlation_application_002
+    type: application
+    concepts:
+      primary: [correlation]
+      secondary: [selection_bias]
+    difficulty: 4
+    domains: [recruiting]
+    prompt: Women have higher acceptance rates within each department but a lower rate overall because they apply more often to selective departments. What should the analyst inspect?
+    choices:
+      - The department composition behind the aggregate association
+      - Only the overall rate because subgroups cannot matter
+      - Whether acceptance and application counts have identical units
+    answer:
+      - The department composition behind the aggregate association
+    explanation: Different subgroup weights can reverse an aggregate association, so the departmental structure is essential to interpretation.
+    transfer_domains: [medicine, education]

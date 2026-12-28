@@ -1,0 +1,117 @@
+exercises:
+  - id: ambiguity_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [ambiguity]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      Which sentence is NOT ambiguous?
+      Case A: Notify the user when the job fails or stops after 10 minutes.
+      Case B: The manager approved the request from the contractor with the badge.
+      Case C: Stop the pump. Then close valve V2.
+      Case D: Remove the old filters and covers.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      In A, “after 10 minutes” can apply to both conditions or only one. In B, the
+      badge can belong to the manager's request or the contractor. In D, “old” can
+      apply to the covers or not. C has one reading.
+    transfer_domains: [maintenance, operations]
+
+  - id: one_term_one_meaning_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 2
+    domains: [maintenance]
+    prompt: >
+      Each passage refers to one part only. Which passage does NOT break one term,
+      one meaning?
+      Case A: Loosen the bolt. Then remove the screw.
+      Case B: Set the switch to ON. Then move the toggle to AUTO.
+      Case C: Charge the battery. When the battery is full, install the battery.
+      Case D: Open the cover. Then remove the lid.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      C uses “battery” every time. A, B, and D change the name of the part, so
+      the reader can think that there are two parts.
+    transfer_domains: [software_engineering, translation]
+
+  - id: explicit_actor_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 2
+    domains: [operations]
+    prompt: >
+      Which sentence does NOT hide the actor?
+      Case A: The certificate must be renewed before May 1.
+      Case B: Errors are reported to the dashboard.
+      Case C: The billing service sends an invoice at midnight.
+      Case D: Access will be revoked after the audit.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      C names the billing service as the actor. A, B, and D do not say who
+      renews, reports, or revokes.
+    transfer_domains: [software_engineering, compliance]
+
+  - id: observable_result_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [observable_result]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: >
+      Which result is NOT a judgment?
+      Case A: The weld is acceptable.
+      Case B: The motor runs smoothly.
+      Case C: The pressure gauge shows 4 to 5 bar.
+      Case D: The seal is correctly installed.
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      C gives a value that the reader can read on a gauge. “Acceptable”,
+      “smoothly”, and “correctly” need experience to judge.
+    transfer_domains: [laboratory, home_appliances]
+
+  - id: noun_cluster_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      Which phrase is NOT a noun cluster that hides relationships?
+      Case A: customer account balance notification threshold setting
+      Case B: fuel pump relay test switch
+      Case C: the balance at which the app sends a low-balance alert
+      Case D: server certificate renewal failure alert
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case C]
+    explanation: >
+      C uses “at which” to show the relationship. A, B, and D stack four or more
+      nouns and leave the reader to find the structure.
+    transfer_domains: [aviation, manufacturing]
+
+  - id: modal_precision_counterexample_001
+    type: counterexample
+    concepts:
+      primary: [modal_precision]
+      secondary: [meaning_preservation]
+    difficulty: 3
+    domains: [requirements]
+    prompt: >
+      Which edit does NOT change the level of obligation?
+      Case A: “should validate” becomes “must validate”
+      Case B: “must not store” becomes “should avoid storing”
+      Case C: “may cache” becomes “must cache”
+      Case D: “must log” becomes “is required to log”
+    choices: [Case A, Case B, Case C, Case D]
+    answer: [Case D]
+    explanation: >
+      “Must” and “is required to” are both obligations. A and C make the text
+      stronger, and B makes a prohibition into a recommendation.
+    transfer_domains: [api_design, compliance]

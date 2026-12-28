@@ -1,0 +1,86 @@
+exercises:
+  - id: abstraction_generation_001
+    type: generation
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      Think of a repeated workflow in software or everyday work. Create a useful
+      abstraction that preserves the operation people need while hiding details.
+    explanation: >
+      A strong answer names the recurring structure, the useful operation, and at
+      least one detail the abstraction safely hides.
+    transfer_domains: [communication, operations]
+
+  - id: probability_generation_001
+    type: generation
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [personal_planning]
+    prompt: >
+      Create an example of a decision where expressing several possible outcomes
+      with probabilities is more honest than making one certain prediction.
+    explanation: >
+      A strong answer identifies genuinely uncertain outcomes and assigns or compares
+      plausible probabilities without treating uncertainty as ignorance.
+    transfer_domains: [weather, project_management]
+
+  - id: base_rates_generation_001
+    type: generation
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 2
+    domains: [hiring]
+    prompt: >
+      Create a hiring or screening example where someone could overreact to a strong
+      signal because they ignored how common the underlying trait was beforehand.
+    explanation: >
+      A strong answer distinguishes the new evidence from the background frequency
+      and explains why both are needed for a sensible judgment.
+    transfer_domains: [medicine, security]
+
+  - id: regression_generation_001
+    type: generation
+    concepts:
+      primary: [regression_to_mean]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [sports]
+    prompt: >
+      Create a sports example where selecting athletes after an extreme performance
+      could make a later change look causal even when random variation is enough.
+    explanation: >
+      A strong answer includes selection on an extreme observation, a noisy component,
+      and a later observation expected to be less extreme without any intervention.
+    transfer_domains: [medicine, business]
+
+  - id: selection_bias_generation_001
+    type: generation
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [user_research]
+    prompt: >
+      Create a user-research example where the people who answer a survey differ in
+      a relevant way from the population the team wants to understand.
+    explanation: >
+      A strong answer identifies the target population, the selection mechanism, and
+      how that mechanism changes the observed result.
+    transfer_domains: [medicine, education]
+
+  - id: opportunity_cost_generation_001
+    type: generation
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [time_management]
+    prompt: >
+      Create a personal time-allocation decision and identify the best alternative
+      that must be forgone—not every possible alternative.
+    explanation: >
+      A strong answer states the chosen action and the value of the single best
+      mutually exclusive alternative as its opportunity cost.
+    transfer_domains: [business, public_policy]

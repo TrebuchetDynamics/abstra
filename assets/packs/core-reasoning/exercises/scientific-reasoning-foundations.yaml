@@ -1,0 +1,355 @@
+exercises:
+  - id: bayes_theorem_recognition_001
+    type: recognition
+    concepts:
+      primary: [bayes_theorem]
+      secondary: [base_rates, conditional_probability]
+    difficulty: 3
+    domains: [medicine]
+    prompt: A clinician combines disease prevalence with true-positive and false-positive rates to interpret a positive test. Which rule structures the update?
+    choices: [Bayes' theorem, Mean and median, Randomization]
+    answer: [Bayes' theorem]
+    explanation: Bayesian updating combines prior prevalence with the relative probability of the evidence under disease and no disease.
+    transfer_domains: [cybersecurity, forecasting]
+
+  - id: bayes_theorem_contrast_001
+    type: contrast
+    concepts:
+      primary: [bayes_theorem]
+      secondary: [conditional_probability]
+    difficulty: 3
+    domains: [hiring]
+    prompt: Ninety percent of strong performers passed an assessment. Why does that not mean ninety percent of people who passed will perform strongly?
+    choices:
+      - The reverse probability also depends on performer prevalence and pass rates among other applicants
+      - Conditional probabilities are always equal when they mention the same events
+      - Passing eliminates the need to consider any alternative hypothesis
+    answer:
+      - The reverse probability also depends on performer prevalence and pass rates among other applicants
+    explanation: Reversing the condition changes the denominator, and Bayes' theorem requires priors plus evidence under alternatives.
+    transfer_domains: [medicine, security]
+
+  - id: bayes_theorem_application_001
+    type: application
+    concepts:
+      primary: [bayes_theorem]
+      secondary: [base_rates]
+    difficulty: 4
+    domains: [diagnosis]
+    prompt: Among 1,000 people, about 10 have a condition. A test finds 9 of them and falsely flags about 50 others. Roughly what fraction of positive tests are true positives?
+    choices: [About 15 percent, About 90 percent, About 1 percent]
+    answer: [About 15 percent]
+    explanation: There are about 9 true positives among 59 total positives, so the updated probability is roughly 9 divided by 59.
+    transfer_domains: [fraud_detection, quality_control]
+
+  - id: bayes_theorem_transfer_001
+    type: transfer
+    concepts:
+      primary: [bayes_theorem]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: An alert is common during attacks but also fires frequently during ordinary traffic. Which information is required to estimate attack probability after an alert?
+    choices:
+      - Attack prevalence and alert rates under attacks and ordinary traffic
+      - Alert rate during attacks alone
+      - Total network traffic without alert or attack labels
+    answer:
+      - Attack prevalence and alert rates under attacks and ordinary traffic
+    explanation: The posterior depends on prior attack odds and how strongly the alert distinguishes attacks from alternatives.
+    transfer_domains: [medicine, maintenance]
+
+  - id: bayes_theorem_explanation_001
+    type: explanation
+    concepts:
+      primary: [bayes_theorem]
+    difficulty: 3
+    domains: [communication]
+    prompt: Explain Bayesian updating without using a formula, including the roles of prior plausibility and diagnostic evidence.
+    explanation: A strong answer starts from competing hypotheses, compares how expected the evidence is under each, and updates rather than discards prior odds.
+    transfer_domains: [science, forecasting]
+
+  - id: survivorship_bias_recognition_001
+    type: recognition
+    concepts:
+      primary: [survivorship_bias]
+      secondary: [selection_bias]
+    difficulty: 2
+    domains: [entrepreneurship]
+    prompt: A study interviews only thriving startups to identify supposedly safe founding strategies. Which bias threatens the conclusion?
+    choices: [Survivorship bias, Calibration, Measurement error]
+    answer: [Survivorship bias]
+    explanation: Failed and closed startups are missing, although their strategies are essential evidence about safety.
+    transfer_domains: [investing, history]
+
+  - id: survivorship_bias_contrast_001
+    type: contrast
+    concepts:
+      primary: [survivorship_bias]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [military_history]
+    prompt: Engineers observe bullet holes on aircraft that returned from missions. Where should armor analysis focus first?
+    choices:
+      - Areas with fewer holes on returning aircraft because hits there may prevent return
+      - Areas with most visible holes because only observed damage can matter
+      - Every area equally because survival cannot affect the sample
+    answer:
+      - Areas with fewer holes on returning aircraft because hits there may prevent return
+    explanation: The observed aircraft survived their damage; missing aircraft carry information about vulnerable locations.
+    transfer_domains: [medicine, reliability]
+
+  - id: survivorship_bias_application_001
+    type: application
+    concepts:
+      primary: [survivorship_bias]
+    difficulty: 3
+    domains: [investing]
+    prompt: A fund database removes liquidated funds, making historical returns look unusually strong. Which correction most directly helps?
+    choices:
+      - Restore returns and closure outcomes for funds that disappeared from the database
+      - Analyze only the oldest surviving fund
+      - Remove additional low-performing survivors
+    answer:
+      - Restore returns and closure outcomes for funds that disappeared from the database
+    explanation: Including exits reconstructs the attempt population instead of conditioning on continued survival.
+    transfer_domains: [business, medicine]
+
+  - id: survivorship_bias_transfer_001
+    type: transfer
+    concepts:
+      primary: [survivorship_bias]
+    difficulty: 3
+    domains: [software_engineering]
+    prompt: A team studies only long-lived code modules and concludes their current style caused longevity. What should it examine next?
+    choices:
+      - Deleted and replaced modules, including why they disappeared and which styles they used
+      - More formatting details from the surviving modules only
+      - Whether the survivors have memorable names
+    answer:
+      - Deleted and replaced modules, including why they disappeared and which styles they used
+    explanation: Modules removed by failure or changing requirements are absent survivors and may reverse the apparent pattern.
+    transfer_domains: [ecology, product_strategy]
+
+  - id: survivorship_bias_explanation_001
+    type: explanation
+    concepts:
+      primary: [survivorship_bias]
+    difficulty: 2
+    domains: [education]
+    prompt: Explain why copying habits shared by successful people may fail even when the habits are reported accurately.
+    explanation: A strong answer asks whether unsuccessful people shared the same habits and whether selection into visibility depends on success.
+    transfer_domains: [business, sports]
+
+  - id: randomization_recognition_001
+    type: recognition
+    concepts:
+      primary: [randomization]
+      secondary: [counterfactual]
+    difficulty: 2
+    domains: [medicine]
+    prompt: Eligible patients are assigned by lottery to treatment or control before outcomes are measured. Which design principle is used?
+    choices: [Randomization, Regression to the mean, Calibration]
+    answer: [Randomization]
+    explanation: Chance assignment reduces systematic treatment-group differences in potential outcomes.
+    transfer_domains: [product_experiments, education]
+
+  - id: randomization_contrast_001
+    type: contrast
+    concepts:
+      primary: [randomization]
+    difficulty: 3
+    domains: [survey_research]
+    prompt: Which statement correctly distinguishes random assignment from random sampling?
+    choices:
+      - Assignment supports causal group comparison; sampling supports population representativeness
+      - Assignment guarantees the sample represents every population
+      - Sampling alone removes confounding between a chosen treatment and outcome
+    answer:
+      - Assignment supports causal group comparison; sampling supports population representativeness
+    explanation: The two uses of chance solve different problems and neither automatically supplies the other benefit.
+    transfer_domains: [medicine, public_policy]
+
+  - id: randomization_application_001
+    type: application
+    concepts:
+      primary: [randomization]
+    difficulty: 3
+    domains: [product_experiments]
+    prompt: Users may opt into a new feature, and adopters are already more engaged. Which design best estimates the feature's effect?
+    choices:
+      - Randomly offer access among eligible users and compare assigned groups
+      - Compare volunteers with non-volunteers without addressing preexisting engagement
+      - Keep only highly engaged adopters in both outcome summaries
+    answer:
+      - Randomly offer access among eligible users and compare assigned groups
+    explanation: Random assignment breaks the systematic link between prior engagement and access in expectation.
+    transfer_domains: [education, marketing]
+
+  - id: randomization_transfer_001
+    type: transfer
+    concepts:
+      primary: [randomization]
+    difficulty: 3
+    domains: [agriculture]
+    prompt: A field has a fertility gradient. How should two fertilizers be assigned to plots?
+    choices:
+      - Randomize within blocks of similar location so treatment is not aligned with fertility
+      - Put one fertilizer on the fertile side and the other on the poor side
+      - Let visible early growth determine treatment after planting
+    answer:
+      - Randomize within blocks of similar location so treatment is not aligned with fertility
+    explanation: Blocked randomization protects the comparison from a known spatial source of outcome variation.
+    transfer_domains: [manufacturing, medicine]
+
+  - id: randomization_explanation_001
+    type: explanation
+    concepts:
+      primary: [randomization]
+    difficulty: 2
+    domains: [scientific_communication]
+    prompt: Explain why a small randomized trial can still have imbalanced groups and why randomization remains valuable.
+    explanation: A strong answer says chance balances factors in expectation across repetitions, not perfectly in every sample, while making imbalance probabilistic rather than systematically assigned.
+    transfer_domains: [policy, product_design]
+
+  - id: measurement_error_recognition_001
+    type: recognition
+    concepts:
+      primary: [measurement_error]
+      secondary: [signal_noise]
+    difficulty: 2
+    domains: [manufacturing]
+    prompt: A sensor reading differs from the component's true thickness because of vibration and calibration drift. Which concept covers the discrepancy?
+    choices: [Measurement error, Opportunity cost, Equilibrium]
+    answer: [Measurement error]
+    explanation: Both random vibration and systematic drift make recorded thickness differ from the intended quantity.
+    transfer_domains: [medicine, surveys]
+
+  - id: measurement_error_contrast_001
+    type: contrast
+    concepts:
+      primary: [measurement_error]
+    difficulty: 3
+    domains: [laboratory_science]
+    prompt: A scale fluctuates randomly but also reads two grams high on average. What will repeating and averaging measurements do?
+    choices:
+      - Reduce random fluctuation while leaving the systematic offset
+      - Remove both errors merely because the sample is larger
+      - Increase the true object's mass toward the displayed average
+    answer:
+      - Reduce random fluctuation while leaving the systematic offset
+    explanation: Averaging cancels independent noise but preserves a consistent calibration bias.
+    transfer_domains: [polling, engineering]
+
+  - id: measurement_error_application_001
+    type: application
+    concepts:
+      primary: [measurement_error]
+    difficulty: 3
+    domains: [public_health]
+    prompt: Self-reported exercise is consistently higher than device-recorded activity. Which next step best diagnoses the discrepancy?
+    choices:
+      - Validate both measures against a defensible reference and study error by participant context
+      - Choose self-report because it contains more digits
+      - Average more self-reports and assume systematic reporting bias disappears
+    answer:
+      - Validate both measures against a defensible reference and study error by participant context
+    explanation: Validation separates construct mismatch, systematic reporting, and device limitations instead of presuming one measure is truth.
+    transfer_domains: [education, economics]
+
+  - id: measurement_error_transfer_001
+    type: transfer
+    concepts:
+      primary: [measurement_error]
+      secondary: [map_territory]
+    difficulty: 3
+    domains: [management]
+    prompt: Customer satisfaction is represented only by response time. What measurement problem should leaders consider?
+    choices:
+      - The precise proxy may omit resolution quality and therefore mismeasure the broader construct
+      - Precision of response-time timestamps guarantees construct validity
+      - More response-time records automatically measure every dimension of satisfaction
+    answer:
+      - The precise proxy may omit resolution quality and therefore mismeasure the broader construct
+    explanation: Accurate measurement of a narrow proxy does not guarantee valid measurement of the intended concept.
+    transfer_domains: [education, medicine]
+
+  - id: measurement_error_explanation_001
+    type: explanation
+    concepts:
+      primary: [measurement_error]
+    difficulty: 2
+    domains: [communication]
+    prompt: Explain the difference between random measurement noise and systematic measurement bias.
+    explanation: A strong answer describes unpredictable scatter that may average down versus a directional error that remains without correction.
+    transfer_domains: [science, product_analytics]
+
+  - id: calibration_recognition_001
+    type: recognition
+    concepts:
+      primary: [calibration]
+      secondary: [probability]
+    difficulty: 2
+    domains: [weather]
+    prompt: Rain occurs on about 70 percent of many days forecast at 70 percent. Which forecast property does this demonstrate?
+    choices: [Calibration, Causation, Survivorship bias]
+    answer: [Calibration]
+    explanation: Events grouped at the stated confidence occur at approximately that long-run frequency.
+    transfer_domains: [medicine, project_management]
+
+  - id: calibration_contrast_001
+    type: contrast
+    concepts:
+      primary: [calibration]
+    difficulty: 3
+    domains: [forecasting]
+    prompt: Forecaster A predicts 60 percent for every event and achieves matching frequency. Forecaster B uses varied probabilities that better separate likely from unlikely events and also matches frequency. What follows?
+    choices:
+      - Both may be calibrated, while B is sharper or more discriminating
+      - Calibration alone proves A and B provide identical information
+      - Varied probabilities make calibration impossible
+    answer:
+      - Both may be calibrated, while B is sharper or more discriminating
+    explanation: Calibration measures frequency agreement, not how decisively or usefully forecasts separate outcomes.
+    transfer_domains: [medicine, risk_management]
+
+  - id: calibration_application_001
+    type: application
+    concepts:
+      primary: [calibration]
+    difficulty: 3
+    domains: [project_management]
+    prompt: Of many tasks labeled 90 percent likely to finish on time, only 65 percent do. Which adjustment is supported?
+    choices:
+      - Treat current 90 percent judgments as overconfident and recalibrate using observed bins
+      - Increase all confidence labels because some tasks did finish
+      - Judge calibration from the single most recent task
+    answer:
+      - Treat current 90 percent judgments as overconfident and recalibrate using observed bins
+    explanation: The observed frequency is far below stated confidence across comparable forecasts, indicating overconfidence.
+    transfer_domains: [medicine, finance]
+
+  - id: calibration_transfer_001
+    type: transfer
+    concepts:
+      primary: [calibration]
+    difficulty: 3
+    domains: [machine_learning]
+    prompt: A classifier's 0.8 scores correspond to positive outcomes only half the time. Which statement is accurate?
+    choices:
+      - Its scores are poorly calibrated around 0.8 even if its ranking may still be useful
+      - Its 0.8 scores are calibrated because they exceed 0.5
+      - One threshold accuracy fully determines calibration at every score
+    answer:
+      - Its scores are poorly calibrated around 0.8 even if its ranking may still be useful
+    explanation: Calibration compares score levels with observed frequencies separately from ranking or threshold classification.
+    transfer_domains: [medicine, fraud_detection]
+
+  - id: calibration_explanation_001
+    type: explanation
+    concepts:
+      primary: [calibration]
+    difficulty: 2
+    domains: [metacognition]
+    prompt: Explain why one confident prediction cannot establish whether a person is calibrated.
+    explanation: A strong answer says calibration is a frequency property assessed over many comparable predictions grouped by stated confidence.
+    transfer_domains: [forecasting, diagnosis]

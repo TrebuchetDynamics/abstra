@@ -1,0 +1,600 @@
+concepts:
+  - id: abstraction
+    name: Abstraction
+    domains: [logic, computer_science, reasoning]
+    difficulty: 1
+    summary: A representation that preserves relevant structure while hiding irrelevant detail.
+    intuition: A useful abstraction lets you reason with fewer moving parts without discarding what matters.
+    canonical_example: A subway map preserves stations and connections while ignoring exact geography.
+    why_it_happens: Limited attention makes compressed representations essential for complex reasoning.
+    common_mistake: Treating an abstraction as a complete description rather than a purpose-built model.
+    applications: [software_engineering, communication, biology]
+    tags: [models, compression, representation]
+
+  - id: probability
+    name: Probability
+    domains: [probability, statistics, decision_making]
+    difficulty: 1
+    summary: A numerical language for uncertainty about possible outcomes.
+    intuition: Probability separates what could happen from how strongly current information supports each possibility.
+    canonical_example: A forecast assigns a 30 percent chance of rain rather than claiming rain is certain or impossible.
+    why_it_happens: Incomplete information and variable processes prevent perfect prediction.
+    common_mistake: Interpreting a probability as a promise about one individual event.
+    applications: [weather, project_management, logistics]
+    tags: [uncertainty, prediction, evidence]
+
+  - id: base_rates
+    name: Base Rates
+    domains: [probability, statistics, scientific_reasoning]
+    difficulty: 2
+    summary: The background frequency of an outcome before case-specific evidence is considered.
+    intuition: Rare things usually remain rare unless the new evidence is strong enough to overcome their rarity.
+    canonical_example: A positive test for a rare disease may still be more likely false than true.
+    why_it_happens: Evidence must be interpreted relative to how common competing explanations were beforehand.
+    common_mistake: Focusing on a vivid match or test accuracy while ignoring prevalence.
+    applications: [medicine, hiring, cybersecurity]
+    tags: [priors, prevalence, evidence]
+
+  - id: regression_to_mean
+    name: Regression to the Mean
+    domains: [probability, statistics, scientific_reasoning]
+    difficulty: 2
+    summary: Extreme observations partly caused by noise tend to be followed by less extreme observations.
+    intuition: Exceptional measurements combine persistent signal with luck, and the luck component rarely repeats exactly.
+    canonical_example: The best-performing stores in one quarter often move closer to average in the next.
+    why_it_happens: Selecting extreme observations also selects unusually favorable or unfavorable random variation.
+    common_mistake: Attributing the return toward average to an intervention or causal reversal.
+    applications: [sports, education, medicine]
+    tags: [variance, selection, noise]
+
+  - id: selection_bias
+    name: Selection Bias
+    domains: [statistics, causality, scientific_reasoning]
+    difficulty: 2
+    summary: A distorted conclusion caused by observing a non-representative subset of cases.
+    intuition: How cases enter the sample can create patterns that are absent from the population.
+    canonical_example: Reviews from only extremely happy and extremely angry customers misstate typical experience.
+    why_it_happens: Inclusion depends on variables related to the outcome being studied.
+    common_mistake: Treating more data as automatically representative data.
+    applications: [media, product_analytics, scientific_research]
+    tags: [sampling, causality, evidence]
+
+  - id: opportunity_cost
+    name: Opportunity Cost
+    domains: [economics, decision_making, strategy]
+    difficulty: 1
+    summary: The value of the best alternative forgone when a choice is made.
+    intuition: The real cost of using a scarce resource is what that resource can no longer do elsewhere.
+    canonical_example: Spending an evening on overtime costs not only effort but the best alternative use of that evening.
+    why_it_happens: Time, money, and attention cannot usually be committed to incompatible uses simultaneously.
+    common_mistake: Counting only explicit payments and ignoring displaced alternatives.
+    applications: [personal_finance, business, public_policy]
+    tags: [tradeoffs, scarcity, decisions]
+
+  - id: causation
+    name: Causation
+    domains: [scientific_reasoning, statistics, philosophy]
+    difficulty: 2
+    summary: Changing one factor changes another, so an intervention produces a different outcome than the relevant alternative.
+    intuition: Causal claims answer what would differ under an intervention, not merely what tends to appear together.
+    canonical_example: Randomly changing access to a treatment and comparing outcomes can reveal the treatment's effect.
+    why_it_happens: Mechanisms transmit interventions through systems while alternative causes create competing explanations.
+    common_mistake: Treating correlation, prediction, or temporal order alone as proof of cause.
+    applications: [medicine, economics, engineering]
+    tags: [mechanism, intervention, counterfactual]
+
+  - id: confounder
+    name: Confounder
+    domains: [causality, statistics, scientific_reasoning]
+    difficulty: 3
+    summary: A common cause of an apparent cause and outcome that can create or distort their association.
+    intuition: A third variable sends arrows into both variables you are comparing, offering an alternative explanation.
+    canonical_example: Hot weather increases both ice-cream sales and swimming, confounding their association with drownings.
+    why_it_happens: Unequal exposure to a common cause changes both the proposed cause and the measured outcome.
+    common_mistake: Calling any omitted or correlated variable a confounder without checking that it causally affects both sides.
+    applications: [epidemiology, economics, product_analytics]
+    tags: [common_cause, bias, causal_graphs]
+
+  - id: mediator
+    name: Mediator
+    domains: [causality, scientific_reasoning, systems]
+    difficulty: 3
+    summary: An intermediate variable through which part or all of a causal effect travels.
+    intuition: The cause changes a middle step, and that middle step changes the outcome.
+    canonical_example: Training improves skill, which then improves job performance.
+    why_it_happens: Multi-stage mechanisms transmit effects through intermediate states rather than instant direct links.
+    common_mistake: Automatically controlling for a mediator and thereby removing part of the effect being studied.
+    applications: [medicine, management, public_policy]
+    tags: [mechanism, pathway, causal_graphs]
+
+  - id: collider
+    name: Collider
+    domains: [causality, statistics, scientific_reasoning]
+    difficulty: 4
+    summary: A common effect of two variables that can create a misleading association when conditioned on.
+    intuition: Two arrows collide at one variable; selecting or controlling by that meeting point can make its causes look related.
+    canonical_example: Talent and networking both help admission; among admitted people, lower talent may appear linked to stronger networking.
+    why_it_happens: Fixing a shared effect forces its alternative causes to trade off within the selected group.
+    common_mistake: Treating every third variable as something that should be controlled rather than checking arrow direction.
+    applications: [hiring, medicine, social_science]
+    tags: [selection, conditioning, causal_graphs]
+
+  - id: logic
+    name: Logic
+    domains: [logic, philosophy, computer_science]
+    difficulty: 1
+    summary: A discipline for evaluating whether conclusions follow from stated claims and rules.
+    intuition: Logic checks the shape of reasoning separately from whether its starting claims happen to be true.
+    canonical_example: If every server in a cluster is offline and this machine belongs to the cluster, then this machine is offline.
+    why_it_happens: Explicit rules expose hidden assumptions and let complex chains of inference be checked step by step.
+    common_mistake: Treating a valid argument as automatically sound even when one of its premises is false.
+    applications: [software_engineering, law, scientific_reasoning]
+    tags: [inference, validity, arguments]
+
+  - id: deduction
+    name: Deduction
+    domains: [logic, mathematics, computer_science]
+    difficulty: 1
+    summary: Reasoning in which true premises and a valid form guarantee the conclusion.
+    intuition: Deduction narrows what must be true if you accept the starting constraints.
+    canonical_example: All encrypted records require a key; this record is encrypted; therefore it requires a key.
+    why_it_happens: Valid inference rules preserve truth from premises to conclusion.
+    common_mistake: Assuming a conclusion is certain when a premise is merely probable or the argument form is invalid.
+    applications: [mathematics, debugging, legal_reasoning]
+    tags: [certainty, validity, proof]
+
+  - id: induction
+    name: Induction
+    domains: [logic, science, statistics]
+    difficulty: 2
+    summary: Reasoning from observed cases toward a broader but revisable generalization.
+    intuition: Repeated evidence can make a pattern credible without making exceptions impossible.
+    canonical_example: Repeatedly observing that a treatment helps sampled patients supports, but does not prove, a population-level claim.
+    why_it_happens: Limited observations provide evidence about unobserved cases when sampling and mechanisms are sufficiently stable.
+    common_mistake: Treating a finite set of confirming examples as a deductive guarantee.
+    applications: [scientific_research, forecasting, quality_control]
+    tags: [generalization, evidence, uncertainty]
+
+  - id: abduction
+    name: Abduction
+    domains: [logic, science, diagnosis]
+    difficulty: 2
+    summary: Inference to the explanation that best accounts for the available observations.
+    intuition: Abduction works backward from clues to competing causes, then asks which explanation fits best.
+    canonical_example: A silent motor, tripped breaker, and dark status light together suggest a power failure.
+    why_it_happens: Many tasks reveal effects before causes, requiring hypotheses that compress the evidence into plausible mechanisms.
+    common_mistake: Confusing the best current explanation with proof that no alternative explanation is possible.
+    applications: [medicine, debugging, criminal_investigation]
+    tags: [diagnosis, explanation, hypotheses]
+
+  - id: necessary_sufficient
+    name: Necessary and Sufficient Conditions
+    domains: [logic, mathematics, scientific_reasoning]
+    difficulty: 2
+    summary: A necessary condition must hold for an outcome, while a sufficient condition guarantees it.
+    intuition: Necessary means no outcome without it; sufficient means whenever it appears, the outcome follows.
+    canonical_example: A valid password is necessary to log in but is not sufficient when a second factor is also required.
+    why_it_happens: Complex outcomes often have prerequisites that are not complete causes and triggers that are not unique requirements.
+    common_mistake: Reversing the implication and assuming every prerequisite guarantees the outcome.
+    applications: [engineering, medicine, policy_design]
+    tags: [conditions, implication, causality]
+
+  - id: conditional_probability
+    name: Conditional Probability
+    domains: [probability, statistics, decision_making]
+    difficulty: 2
+    summary: The probability of an outcome after restricting attention to cases where specified information holds.
+    intuition: New information changes the reference group, so the relevant fraction must be recomputed inside that group.
+    canonical_example: Rain may be uncommon overall but much more likely given a particular storm system is present.
+    why_it_happens: Evidence restricts or reweights possibilities and changes their relative support.
+    common_mistake: Confusing the probability of A given B with the probability of B given A.
+    applications: [medicine, forecasting, reliability]
+    tags: [evidence, conditioning, reference_classes]
+
+  - id: expected_value
+    name: Expected Value
+    domains: [probability, economics, decision_making]
+    difficulty: 2
+    summary: The probability-weighted average outcome across possible results.
+    intuition: Expected value balances how large each outcome is with how often it should occur over comparable opportunities.
+    canonical_example: A 10 percent chance to gain 100 units and 90 percent chance to gain nothing has an expected value of 10 units.
+    why_it_happens: Weighting outcomes by probability summarizes a distribution's long-run average contribution.
+    common_mistake: Treating expected value as the outcome one trial will most likely produce or ignoring risk of ruin.
+    applications: [insurance, product_strategy, public_policy]
+    tags: [decisions, weighted_average, uncertainty]
+
+  - id: distribution
+    name: Distribution
+    domains: [statistics, probability, data_analysis]
+    difficulty: 2
+    summary: A description of which values occur and how probability or frequency is spread among them.
+    intuition: A single average hides shape; a distribution shows common, rare, central, and extreme outcomes together.
+    canonical_example: Two classes can share the same mean score while one is tightly clustered and the other is split between extremes.
+    why_it_happens: Variable processes produce ranges of outcomes whose shape carries information beyond any one summary.
+    common_mistake: Assuming the mean alone adequately describes the population or that every distribution is bell-shaped.
+    applications: [quality_control, finance, medicine]
+    tags: [variation, shape, frequency]
+
+  - id: mean_median
+    name: Mean and Median
+    domains: [statistics, mathematics, data_analysis]
+    difficulty: 1
+    summary: The mean averages magnitudes, while the median is the middle value or average of the two middle values in ordered data.
+    intuition: The mean uses every value and moves with extremes; the median uses rank and resists extreme values.
+    canonical_example: A few billionaires can raise mean wealth far above the wealth of the median person.
+    why_it_happens: Arithmetic weighting makes the mean sensitive to magnitude, whereas ordering makes the median depend on position.
+    common_mistake: Reporting whichever center looks favorable without considering skew, outliers, or the decision being made.
+    applications: [economics, performance_analysis, public_health]
+    tags: [central_tendency, summaries, skew]
+
+  - id: variance
+    name: Variance
+    domains: [statistics, probability, mathematics]
+    difficulty: 2
+    summary: A measure of how widely values spread around their mean, based on squared deviations.
+    intuition: Variance distinguishes a steady process from a volatile one even when both have the same average.
+    canonical_example: Two investments can have equal average return while one swings much more widely from year to year.
+    why_it_happens: Squared deviations make positive and negative distances contribute without canceling and emphasize large departures.
+    common_mistake: Comparing variance across incompatible scales or interpreting it as an ordinary unsquared distance.
+    applications: [finance, manufacturing, experimentation]
+    tags: [spread, volatility, uncertainty]
+
+  - id: ratio
+    name: Ratio
+    domains: [mathematics, data_analysis, decision_making]
+    difficulty: 1
+    summary: A comparison of two quantities by division, expressing how much of one exists relative to another.
+    intuition: Ratios replace raw size with relative scale, making differently sized cases comparable.
+    canonical_example: A recipe using two cups of water per cup of rice has a water-to-rice ratio of two to one.
+    why_it_happens: Division normalizes one quantity by another and preserves proportional structure when both scale together.
+    common_mistake: Comparing ratios with different denominators or reversing which quantity is relative to which.
+    applications: [recipes, finance, engineering]
+    tags: [comparison, proportion, normalization]
+
+  - id: rate
+    name: Rate
+    domains: [mathematics, science, operations]
+    difficulty: 1
+    summary: A ratio relating quantities with different units, often describing change per unit time or exposure.
+    intuition: A rate says how much of one thing occurs for each unit of another.
+    canonical_example: Traveling 150 kilometers in three hours gives an average speed of 50 kilometers per hour.
+    why_it_happens: Normalizing by time, distance, population, or exposure allows fair comparisons across unequal scales.
+    common_mistake: Confusing a total amount with its rate or comparing rates that use different denominators.
+    applications: [transportation, epidemiology, computing]
+    tags: [change, normalization, units]
+
+  - id: percentage
+    name: Percentage
+    domains: [mathematics, finance, communication]
+    difficulty: 1
+    summary: A dimensionless ratio expressed per hundred.
+    intuition: Percentages put relative quantities on a common scale where one whole equals 100 percent.
+    canonical_example: Fifteen successes among sixty trials equal 25 percent because fifteen divided by sixty is one quarter.
+    why_it_happens: Scaling a ratio by one hundred makes proportions easier to compare and communicate.
+    common_mistake: Confusing percentage change with percentage-point change or adding sequential percentage changes.
+    applications: [business, public_policy, statistics]
+    tags: [proportion, change, communication]
+
+  - id: stock_flow
+    name: Stock and Flow
+    domains: [systems, economics, operations]
+    difficulty: 2
+    summary: A stock is an amount at a moment; a flow is a rate that increases or decreases that amount over an interval.
+    intuition: Stocks are bathtubs and flows are the taps and drains that change their level.
+    canonical_example: Bank balance is a stock, while income and spending per month are inflows and outflows.
+    why_it_happens: Accumulated quantities integrate incoming and outgoing rates over time.
+    common_mistake: Comparing a stock directly with a flow or assuming a falling inflow means the stock is already shrinking.
+    applications: [inventory, climate, finance]
+    tags: [accumulation, systems, rates]
+
+  - id: correlation
+    name: Correlation
+    domains: [statistics, data_analysis, scientific_reasoning]
+    difficulty: 2
+    summary: A measure or pattern of variables changing together, without by itself identifying why they do so.
+    intuition: Correlation describes co-movement; causation explains what would change under intervention.
+    canonical_example: Ice-cream sales and drownings rise together in summer because temperature influences both.
+    why_it_happens: Direct effects, common causes, selection, trends, or coincidence can all produce statistical association.
+    common_mistake: Treating a strong correlation as sufficient evidence that changing one variable will change the other.
+    applications: [finance, medicine, product_analytics]
+    tags: [association, evidence, causality]
+
+  - id: model
+    name: Model
+    domains: [scientific_reasoning, engineering, decision_making]
+    difficulty: 1
+    summary: A simplified representation used to explain, predict, or reason about part of reality.
+    intuition: A model is a tool shaped for a purpose, not a miniature copy containing every detail.
+    canonical_example: A climate model represents selected physical processes to explore temperature responses under different conditions.
+    why_it_happens: Simplification makes complex systems tractable by preserving variables and relationships relevant to a question.
+    common_mistake: Judging a model only by realism rather than whether its simplifications support the intended use.
+    applications: [science, business, software_engineering]
+    tags: [representation, prediction, explanation]
+
+  - id: map_territory
+    name: Map and Territory
+    domains: [epistemology, decision_making, communication]
+    difficulty: 2
+    summary: A representation is distinct from the reality it describes and inevitably omits or distorts features.
+    intuition: Maps help precisely because they leave things out, but their omissions become dangerous when forgotten.
+    canonical_example: A transit map is excellent for choosing train connections and poor for estimating walking distance between stations.
+    why_it_happens: Every representation selects information according to purpose, scale, assumptions, and available measurements.
+    common_mistake: Treating labels, metrics, forecasts, or institutional categories as the underlying reality itself.
+    applications: [navigation, management, data_analysis]
+    tags: [representation, epistemology, abstraction]
+
+  - id: mechanism
+    name: Mechanism
+    domains: [scientific_reasoning, causality, engineering]
+    difficulty: 2
+    summary: A process or chain of interactions through which a cause produces an effect.
+    intuition: A mechanism opens the black box and identifies the steps carrying change from input to outcome.
+    canonical_example: A drug blocks an enzyme, lowers a signaling molecule, relaxes blood vessels, and reduces blood pressure.
+    why_it_happens: Effects propagate through components, constraints, and intermediate states rather than through labels alone.
+    common_mistake: Treating a plausible story as an established mechanism without testing its intermediate predictions.
+    applications: [medicine, engineering, social_science]
+    tags: [causality, process, explanation]
+
+  - id: counterfactual
+    name: Counterfactual
+    domains: [causality, decision_making, history]
+    difficulty: 2
+    summary: The outcome that would have occurred under a relevant alternative condition; causal effects compare observed and counterfactual outcomes.
+    intuition: To estimate an effect, compare reality with the closest credible world where the proposed cause differed.
+    canonical_example: A treatment effect compares a patient's outcome under treatment with the outcome that same patient would otherwise have had.
+    why_it_happens: Causal and decision claims concern differences between alternatives, while only one path is usually observed directly.
+    common_mistake: Using any historical comparison as the counterfactual even when other relevant conditions changed.
+    applications: [experimentation, policy, personal_decisions]
+    tags: [causality, alternatives, comparison]
+
+  - id: falsifiability
+    name: Falsifiability
+    domains: [scientific_reasoning, philosophy, experimentation]
+    difficulty: 2
+    summary: The property of a claim that some possible observation could count against it.
+    intuition: A useful empirical claim takes a risk by ruling out at least some ways the world might look.
+    canonical_example: A drug claimed to lower blood pressure is vulnerable to a controlled study finding no reduction.
+    why_it_happens: Evidence can discriminate among hypotheses only when they make different observable commitments.
+    common_mistake: Demanding that one failed prediction permanently disprove every version of a theory or confusing falsifiability with falsity.
+    applications: [science, product_experiments, forecasting]
+    tags: [testing, evidence, hypotheses]
+
+  - id: order_of_magnitude
+    name: Order of Magnitude
+    domains: [mathematics, science, estimation]
+    difficulty: 1
+    summary: An approximate scale expressed by powers of ten, used to compare quantities by factors rather than small differences.
+    intuition: First decide whether something is around tens, thousands, or millions before refining the digits.
+    canonical_example: One million is three orders of magnitude larger than one thousand because it is one thousand times as large.
+    why_it_happens: Logarithmic grouping compresses enormous ranges and highlights multiplicative differences that exact-looking digits can obscure.
+    common_mistake: Treating a tenfold difference as a small absolute change or reporting unjustified precision in rough estimates.
+    applications: [engineering, budgeting, risk_assessment]
+    tags: [scale, estimation, powers_of_ten]
+
+  - id: exponential_growth
+    name: Exponential Growth
+    domains: [mathematics, systems, science]
+    difficulty: 2
+    summary: Growth in which the change per interval is proportional to the current amount, producing repeated multiplication.
+    intuition: The larger the quantity becomes, the more it adds next time when the same percentage keeps applying.
+    canonical_example: A population doubling each day follows 1, 2, 4, 8, and 16 rather than adding a fixed amount.
+    why_it_happens: A constant fractional growth rate acts on an expanding base, so absolute increments grow over time.
+    common_mistake: Extrapolating exponential growth as a straight line or assuming it can continue indefinitely despite constraints.
+    applications: [epidemiology, computing, finance]
+    tags: [growth, scaling, nonlinear]
+
+  - id: compounding
+    name: Compounding
+    domains: [finance, systems, decision_making]
+    difficulty: 2
+    summary: The accumulation of repeated proportional effects when each new effect acts on the results of earlier ones.
+    intuition: Returns earn returns, costs create further costs, and small repeated differences can grow large over time.
+    canonical_example: Ten percent annual growth turns 100 into 110, then 121, because the second increase applies to 110.
+    why_it_happens: Each period updates the base on which the next proportional change is calculated.
+    common_mistake: Multiplying a percentage by the number of periods as if the starting base never changed.
+    applications: [investing, learning, technical_debt]
+    tags: [accumulation, growth, path_dependence]
+
+  - id: feedback
+    name: Feedback
+    domains: [systems, engineering, biology]
+    difficulty: 2
+    summary: A loop in which a system's output influences its future input or behavior.
+    intuition: Reinforcing feedback amplifies movement, while balancing feedback pushes against deviation.
+    canonical_example: A thermostat uses measured room temperature to adjust heating and reduce the gap from its target.
+    why_it_happens: Effects return through a causal path to alter their own drivers, creating circular rather than one-way dynamics.
+    common_mistake: Assuming feedback always means criticism or always stabilizes a system rather than checking the loop's sign and delay.
+    applications: [climate, management, control_systems]
+    tags: [loops, dynamics, causality]
+
+  - id: signal_noise
+    name: Signal and Noise
+    domains: [statistics, communication, scientific_reasoning]
+    difficulty: 2
+    summary: Signal is variation relevant to a question; noise is irrelevant or unpredictable variation that obscures it.
+    intuition: The same observation mixes structure worth tracking with fluctuations that should not drive conclusions.
+    canonical_example: A medical monitor extracts a repeating heartbeat waveform from electrical interference and motion artifacts.
+    why_it_happens: Measurements combine the process of interest with limited precision, uncontrolled influences, and random variation.
+    common_mistake: Treating every fluctuation as meaningful or assuming that averaging can remove systematic bias along with random noise.
+    applications: [forecasting, medicine, telecommunications]
+    tags: [measurement, uncertainty, evidence]
+
+  - id: constraint
+    name: Constraint
+    domains: [decision_making, engineering, systems]
+    difficulty: 1
+    summary: A boundary or requirement that limits which actions or outcomes are feasible.
+    intuition: Constraints define the space inside which solutions can exist; changing the tightest boundary can matter more than refining a solution within it.
+    canonical_example: A bridge design must carry a target load while staying within limits on cost, weight, materials, and safety.
+    why_it_happens: Resources, physical laws, rules, dependencies, and time exclude parts of the imaginable solution space.
+    common_mistake: Treating a preference as an immovable constraint or optimizing an option that violates a hard requirement.
+    applications: [project_management, engineering, strategy]
+    tags: [feasibility, limits, resources]
+
+  - id: trade_off
+    name: Trade-off
+    domains: [decision_making, economics, engineering]
+    difficulty: 1
+    summary: A situation where improving one valued outcome requires giving up some of another under current constraints.
+    intuition: When objectives compete for limited resources, choices move along a frontier rather than improving everything at once.
+    canonical_example: Making a device lighter may reduce battery capacity unless technology, cost, or size constraints change.
+    why_it_happens: Scarce resources and incompatible objectives prevent simultaneous maximization of every desirable property.
+    common_mistake: Assuming every compromise is fundamental instead of asking whether innovation can relax the underlying constraint.
+    applications: [product_design, public_policy, personal_decisions]
+    tags: [choice, scarcity, objectives]
+
+  - id: bottleneck
+    name: Bottleneck
+    domains: [systems, operations, engineering]
+    difficulty: 2
+    summary: The limiting stage or resource that constrains the throughput or performance of a larger system.
+    intuition: A chain moves no faster than the stage with insufficient effective capacity.
+    canonical_example: A factory can assemble 100 units hourly but inspect only 60, so inspection limits finished output to roughly 60.
+    why_it_happens: Interdependent stages must hand work onward, causing queues before the lowest-capacity stage and idle capacity after it.
+    common_mistake: Improving a non-bottleneck resource and expecting total throughput to rise proportionally.
+    applications: [manufacturing, software, healthcare]
+    tags: [throughput, constraints, queues]
+
+  - id: equilibrium
+    name: Equilibrium
+    domains: [systems, economics, science]
+    difficulty: 2
+    summary: A state or pattern that persists because opposing changes balance or no participant has a current incentive to move alone.
+    intuition: Equilibrium means the forces that would change the situation cancel at the current state; it does not mean the state is good or motionless.
+    canonical_example: A market price can stabilize where the quantity buyers demand matches the quantity sellers supply.
+    why_it_happens: Deviations activate responses that return the system, or individual changes are unprofitable given what others do.
+    common_mistake: Confusing equilibrium with fairness, optimality, permanence, or complete absence of underlying activity.
+    applications: [markets, ecology, chemistry]
+    tags: [balance, stability, incentives]
+
+  - id: optimization
+    name: Optimization
+    domains: [mathematics, engineering, decision_making]
+    difficulty: 2
+    summary: Selecting the best feasible option according to a stated objective and constraints.
+    intuition: Optimization asks what to maximize or minimize, what choices are allowed, and what limits must hold.
+    canonical_example: A delivery planner minimizes travel time while respecting vehicle capacity, driver hours, and required stops.
+    why_it_happens: Explicit objectives and feasible sets turn comparison among alternatives into a structured search problem.
+    common_mistake: Optimizing a convenient proxy, ignoring omitted constraints, or assuming a mathematical optimum is the best real-world decision.
+    applications: [logistics, machine_learning, resource_allocation]
+    tags: [objectives, feasibility, decisions]
+
+  - id: marginal_thinking
+    name: Marginal Thinking
+    domains: [economics, decision_making, operations]
+    difficulty: 2
+    summary: Evaluating the additional benefit and cost of the next unit or small change rather than relying on totals or averages.
+    intuition: Decisions happen at the edge; ask what changes if you do a little more or a little less from where you are now.
+    canonical_example: A nearly empty flight may profit from one more passenger at a fare below average cost if the added service cost is lower still.
+    why_it_happens: Existing commitments often remain fixed for the immediate decision, while incremental actions change only some costs and benefits.
+    common_mistake: Using average or sunk cost to decide whether one additional unit is worthwhile.
+    applications: [pricing, hiring, time_management]
+    tags: [increments, decisions, economics]
+
+  - id: incentives
+    name: Incentives
+    domains: [economics, psychology, organizational_design]
+    difficulty: 2
+    summary: Rewards, penalties, constraints, and information that change the relative appeal of possible actions.
+    intuition: To anticipate behavior, ask how the rules change each actor's costs, benefits, and available choices.
+    canonical_example: Paying support agents only for ticket closures can increase speed while encouraging premature closure and repeat contacts.
+    why_it_happens: People and organizations adapt behavior to the outcomes attached to measured actions, often at the margin.
+    common_mistake: Assuming incentives guarantee one response or considering the intended target while ignoring gaming and heterogeneous motives.
+    applications: [management, public_policy, markets]
+    tags: [behavior, rules, adaptation]
+
+  - id: second_order_effects
+    name: Second-order Effects
+    domains: [systems, decision_making, strategy]
+    difficulty: 2
+    summary: Consequences produced by the first consequences of an action rather than by the action's immediate direct effect alone.
+    intuition: Ask what happens next after everyone observes, adapts to, or is affected by the first result.
+    canonical_example: Widening a road initially reduces delay, which encourages more driving and can restore congestion.
+    why_it_happens: Interventions alter incentives, stocks, expectations, and feedback loops that generate further changes over time.
+    common_mistake: Counting only visible immediate benefits or inventing unlimited speculative chains without evidence or mechanism.
+    applications: [policy, product_strategy, ecology]
+    tags: [consequences, adaptation, systems]
+
+  - id: reversibility
+    name: Reversibility
+    domains: [decision_making, strategy, engineering]
+    difficulty: 2
+    summary: The degree to which a decision or transformation can be undone at acceptable cost and with limited lasting harm.
+    intuition: Move quickly on two-way doors and demand stronger evidence before walking through costly one-way doors.
+    canonical_example: Testing a new button for a small user group is easier to reverse than permanently deleting historical records.
+    why_it_happens: Actions differ in lock-in, recovery cost, path dependence, affected population, and preservation of future options.
+    common_mistake: Treating every decision as equally permanent or assuming a technical rollback reverses social and reputational effects.
+    applications: [software, medicine, career_decisions]
+    tags: [optionality, risk, decisions]
+
+  - id: uncertainty
+    name: Uncertainty
+    domains: [decision_making, probability, scientific_reasoning]
+    difficulty: 1
+    summary: Limited knowledge about states, outcomes, mechanisms, or probabilities relevant to a decision.
+    intuition: Uncertainty marks what is not known; probability is one tool for representing some forms of it.
+    canonical_example: A new market may have uncertain demand, competitor responses, implementation costs, and even an unclear range of possible outcomes.
+    why_it_happens: Information is incomplete, measurements are imperfect, environments change, and some possibilities have not been identified.
+    common_mistake: Replacing unknowns with a single confident forecast or assuming all uncertainty can be assigned precise probabilities.
+    applications: [forecasting, science, strategy]
+    tags: [knowledge, risk, decisions]
+
+  - id: bayes_theorem
+    name: Bayes' Theorem
+    domains: [probability, statistics, scientific_reasoning]
+    difficulty: 3
+    summary: A rule for updating the probability of a hypothesis by combining prior odds with how expected the evidence is under competing hypotheses.
+    intuition: Start with what was plausible before, then shift belief according to how much better each hypothesis predicted the evidence.
+    canonical_example: A positive medical test can leave a rare disease unlikely when false positives among healthy people greatly outnumber true positives.
+    why_it_happens: The same evidence supports a hypothesis only relative to its alternatives and their prior prevalence.
+    common_mistake: Reversing probability of evidence given a hypothesis into probability of the hypothesis given the evidence.
+    applications: [diagnosis, forecasting, cybersecurity]
+    tags: [updating, evidence, conditional_probability]
+
+  - id: survivorship_bias
+    name: Survivorship Bias
+    domains: [statistics, decision_making, history]
+    difficulty: 2
+    summary: A selection bias caused by observing cases that survived a process while missing cases that failed, exited, or became invisible.
+    intuition: The visible winners may systematically omit the evidence carried by losers.
+    canonical_example: Studying only successful companies can make risky strategies look safer because failed companies using them are absent.
+    why_it_happens: Inclusion depends on reaching or remaining in the observed population, often in ways related to the outcome.
+    common_mistake: Assuming the available sample represents all attempts or treating survivor traits as proven causes of survival.
+    applications: [business, military_history, investing]
+    tags: [selection, missing_data, evidence]
+
+  - id: randomization
+    name: Randomization
+    domains: [experimentation, statistics, causality]
+    difficulty: 2
+    summary: Assigning treatments or conditions by chance to break systematic links between assignment and potential outcomes.
+    intuition: Random assignment makes groups comparable on average before treatment, including on factors researchers did not measure.
+    canonical_example: Eligible patients are assigned by lottery to a treatment or control group before outcomes are measured.
+    why_it_happens: Chance assignment prevents participant or researcher characteristics from predictably determining treatment status.
+    common_mistake: Confusing random assignment with random sampling or assuming one small randomized experiment must be perfectly balanced.
+    applications: [medicine, product_experiments, public_policy]
+    tags: [experiments, causality, assignment]
+
+  - id: measurement_error
+    name: Measurement Error
+    domains: [statistics, scientific_reasoning, engineering]
+    difficulty: 2
+    summary: The difference between a recorded value and the quantity or construct the measurement intends to represent.
+    intuition: Instruments and proxies add error through noise, bias, classification mistakes, and imperfect definitions.
+    canonical_example: A scale that varies randomly around two kilograms above true weight has both random variation and systematic bias.
+    why_it_happens: Calibration limits, observer behavior, sampling, environment, and proxy mismatch alter recorded values.
+    common_mistake: Assuming more observations eliminate systematic error or treating a precisely recorded proxy as the underlying construct.
+    applications: [medicine, surveys, manufacturing]
+    tags: [measurement, bias, noise]
+
+  - id: calibration
+    name: Calibration
+    domains: [forecasting, probability, decision_making]
+    difficulty: 2
+    summary: Agreement between stated probabilities and long-run observed frequencies among events receiving those probabilities.
+    intuition: Of many events labeled 70 percent likely, roughly 70 percent should occur if the forecasts are calibrated.
+    canonical_example: Across 100 comparable forecasts assigned 80 percent probability, about 80 outcomes occur.
+    why_it_happens: Grouping predictions by confidence reveals whether numerical beliefs systematically overstate or understate occurrence rates.
+    common_mistake: Judging calibration from one event or confusing calibration with sharpness, discrimination, or perfect prediction.
+    applications: [weather, medicine, project_forecasting]
+    tags: [confidence, probability, metacognition]

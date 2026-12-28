@@ -1,0 +1,86 @@
+exercises:
+  - id: abstraction_software_001
+    type: recognition
+    concepts:
+      primary: [abstraction]
+    difficulty: 1
+    domains: [software_engineering]
+    prompt: >
+      An API exposes sendMessage(recipient, text) while hiding connection retries,
+      encryption, and packet formatting. Which abstraction is most relevant?
+    choices: [abstraction, probability, opportunity_cost]
+    answer: [abstraction]
+    explanation: The API preserves the operation users need while hiding implementation detail.
+    transfer_domains: [communication, biology]
+
+  - id: probability_weather_001
+    type: recognition
+    concepts:
+      primary: [probability]
+    difficulty: 1
+    domains: [weather]
+    prompt: >
+      A forecast says there is a 30 percent chance of rain tomorrow. Which handle
+      lets you represent this uncertainty without claiming certainty?
+    choices: [probability, base_rates, selection_bias]
+    answer: [probability]
+    explanation: Probability represents graded uncertainty across possible outcomes.
+    transfer_domains: [project_management, logistics]
+
+  - id: base_rates_medicine_001
+    type: recognition
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 2
+    domains: [medicine]
+    prompt: >
+      A screening test is highly accurate, but the condition affects only one
+      person in ten thousand. What should be considered before interpreting a positive result?
+    choices: [base_rates, regression_to_mean, opportunity_cost]
+    answer: [base_rates]
+    explanation: The condition's prevalence determines the starting odds against which test evidence must be weighed.
+    transfer_domains: [hiring, cybersecurity]
+
+  - id: regression_sports_001
+    type: recognition
+    concepts:
+      primary: [regression_to_mean]
+      secondary: [probability]
+    difficulty: 2
+    domains: [sports]
+    prompt: >
+      The five players with the best shooting percentage this month perform much
+      closer to league average next month. Which abstraction is most relevant?
+    choices: [regression_to_mean, selection_bias, opportunity_cost]
+    answer: [regression_to_mean]
+    explanation: Selection on extreme noisy performance makes a less extreme follow-up likely.
+    transfer_domains: [education, medicine]
+
+  - id: selection_media_001
+    type: recognition
+    concepts:
+      primary: [selection_bias]
+    difficulty: 2
+    domains: [media]
+    prompt: >
+      A news program interviews only people motivated enough to attend a protest
+      and reports their views as those of the entire city. What is the central problem?
+    choices: [selection_bias, base_rates, regression_to_mean]
+    answer: [selection_bias]
+    explanation: The observed group entered the sample through a process related to the views being measured.
+    transfer_domains: [product_analytics, scientific_research]
+
+  - id: opportunity_personal_001
+    type: recognition
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 1
+    domains: [personal_finance]
+    prompt: >
+      You use your savings for a vacation, giving up the best investment you could
+      otherwise have made. What abstraction captures the forgone investment?
+    choices: [opportunity_cost, probability, abstraction]
+    answer: [opportunity_cost]
+    explanation: The best displaced alternative is the opportunity cost of the choice.
+    transfer_domains: [business, public_policy]

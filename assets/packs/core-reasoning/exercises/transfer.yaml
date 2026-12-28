@@ -1,0 +1,86 @@
+exercises:
+  - id: abstraction_biology_001
+    type: transfer
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [biology]
+    prompt: >
+      A population-genetics model tracks allele frequencies while ignoring the
+      location and life history of every organism. Which mental operation makes this useful?
+    choices: [abstraction, base_rates, opportunity_cost]
+    answer: [abstraction]
+    explanation: The model retains variables relevant to inheritance while suppressing organism-level detail.
+    transfer_domains: [software_engineering, communication]
+
+  - id: probability_logistics_001
+    type: transfer
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [logistics]
+    prompt: >
+      A dispatcher represents each route with a distribution of possible arrival
+      times rather than one guaranteed time. Which abstraction is being transferred?
+    choices: [probability, regression_to_mean, selection_bias]
+    answer: [probability]
+    explanation: A distribution expresses uncertainty over possible arrival outcomes.
+    transfer_domains: [weather, project_management]
+
+  - id: base_rates_security_001
+    type: transfer
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: >
+      An intrusion detector flags a rare attack pattern. The detector has few false
+      alarms, but genuine attacks are vastly rarer than normal traffic. Which prior fact is essential?
+    choices: [base_rates, selection_bias, opportunity_cost]
+    answer: [base_rates]
+    explanation: The extreme rarity of attacks sets the prior odds and can make false alarms dominate flagged events.
+    transfer_domains: [medicine, hiring]
+
+  - id: regression_medicine_001
+    type: transfer
+    concepts:
+      primary: [regression_to_mean]
+      secondary: [selection_bias]
+    difficulty: 3
+    domains: [medicine]
+    prompt: >
+      Patients enroll in a pain study on an exceptionally bad day. Their pain is
+      often milder at the next measurement even before treatment. Which structure transferred from performance data?
+    choices: [regression_to_mean, base_rates, opportunity_cost]
+    answer: [regression_to_mean]
+    explanation: Enrollment on an extreme noisy measurement makes a less extreme follow-up likely without a treatment effect.
+    transfer_domains: [sports, education]
+
+  - id: selection_research_001
+    type: transfer
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [scientific_research]
+    prompt: >
+      A study of exercise benefits recruits volunteers from a marathon club and
+      generalizes the result to all adults. Which abstraction should be retrieved?
+    choices: [selection_bias, regression_to_mean, abstraction]
+    answer: [selection_bias]
+    explanation: Recruitment selects unusually exercise-oriented adults, so the sample does not represent the target population.
+    transfer_domains: [media, product_analytics]
+
+  - id: opportunity_policy_001
+    type: transfer
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [public_policy]
+    prompt: >
+      A city spends its limited capital budget on a stadium and therefore cannot
+      replace the highest-risk water mains. What is the value of the displaced project?
+    choices: [opportunity_cost, base_rates, probability]
+    answer: [opportunity_cost]
+    explanation: The value of the best forgone infrastructure project is the stadium decision's opportunity cost.
+    transfer_domains: [personal_finance, business]

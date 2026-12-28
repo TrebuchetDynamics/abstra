@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:ergo/core/database/database_service.dart';
 
 void main() {
   late Database db;
@@ -234,5 +237,47 @@ void main() {
         jsonDecode(results[0]['missed_question_ids'] as String) as List;
     expect(missed.length, 2);
     expect(missed, contains('q1'));
+  });
+
+  test('Quiz attempt persists after database close and reopen', () async {
+    final directory = await Directory.systemTemp.createTemp('quiz_progress_');
+    final service = DatabaseService();
+    final databasePath = '${directory.path}/quiz_progress.db';
+    final attemptDate = DateTime.utc(2026, 10, 7).millisecondsSinceEpoch;
+
+    try {
+      await service.init(path: databasePath, factory: databaseFactory);
+      await service.db.insert('quiz_attempts', {
+        'id': 'attempt_persistent',
+        'category_id': 'cat_persistent',
+        'date': attemptDate,
+        'score': 7,
+        'total_questions': 9,
+        'time_taken': 83,
+        'missed_question_ids': jsonEncode(['q2', 'q8']),
+      });
+      await service.close();
+
+      await service.init(path: databasePath, factory: databaseFactory);
+      final attempts = await service.db.query(
+        'quiz_attempts',
+        where: 'id = ?',
+        whereArgs: ['attempt_persistent'],
+      );
+
+      expect(attempts, hasLength(1));
+      expect(attempts.single, {
+        'id': 'attempt_persistent',
+        'category_id': 'cat_persistent',
+        'date': attemptDate,
+        'score': 7,
+        'total_questions': 9,
+        'time_taken': 83,
+        'missed_question_ids': '["q2","q8"]',
+      });
+    } finally {
+      await service.close();
+      await directory.delete(recursive: true);
+    }
   });
 }

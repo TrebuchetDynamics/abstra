@@ -161,4 +161,59 @@ void main() {
     final streak = await container.read(streakProvider.future);
     expect(streak.currentStreak, 7);
   });
+
+  test('Best streak uses the longest run and recent window is newest first',
+      () async {
+    final now = DateTime.now();
+    // Current run is 2 days; the older run is longer and is not current.
+    for (int i = 0; i < 2; i++) {
+      await insertAttempt(now.subtract(Duration(days: i)), id: 'current_$i');
+    }
+    for (int i = 4; i < 9; i++) {
+      await insertAttempt(now.subtract(Duration(days: i)), id: 'older_$i');
+    }
+
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+    final streak = await container.read(streakProvider.future);
+
+    expect(streak.currentStreak, 2);
+    expect(streak.bestStreak, 5);
+    expect(streak.last14Days, [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  test(
+      'Current streak starts yesterday and does not include older activity after a gap',
+      () async {
+    final now = DateTime.now();
+    await insertAttempt(now.subtract(const Duration(days: 1)), id: 'yesterday');
+    await insertAttempt(now.subtract(const Duration(days: 2)), id: 'two_days');
+    await insertAttempt(now.subtract(const Duration(days: 4)), id: 'gap');
+
+    final container = TestUtils.createContainer(
+      overrides: [databaseServiceProvider.overrideWithValue(mockDbService)],
+    );
+    final streak = await container.read(streakProvider.future);
+
+    expect(streak.currentStreak, 2);
+    expect(streak.bestStreak, 2);
+    expect(streak.last14Days.first, isFalse);
+    expect(streak.last14Days.skip(1).take(2), [true, true]);
+  });
 }

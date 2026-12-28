@@ -15,37 +15,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _slides = [
     _SlideData(
-      icon: Icons.school_rounded,
-      title: 'Welcome to Ergo',
-      subtitle: 'Your personal quiz companion.\nLearn anything, anywhere.',
+      icon: Icons.hub_rounded,
+      title: 'Welcome to Abstra',
+      subtitle:
+          'Learn the patterns behind everything.\nBuild a library of reusable mental handles.',
       color: Color(0xFF6200EE),
     ),
     _SlideData(
-      icon: Icons.storefront_rounded,
-      title: 'Browse the Store',
+      icon: Icons.psychology_alt_rounded,
+      title: 'Recognize Deep Structure',
       subtitle:
-          'Download quiz packs on topics you love.\nNew packs added regularly!',
-      color: Color(0xFF03DAC5),
+          'Practice retrieving concepts from real scenarios,\nnot memorizing isolated facts.',
+      color: Color(0xFF00796B),
     ),
     _SlideData(
-      icon: Icons.quiz_rounded,
-      title: 'Take Quizzes',
+      icon: Icons.compare_arrows_rounded,
+      title: 'Discriminate and Transfer',
       subtitle:
-          'Pick your difficulty, speed, and question count.\nChallenge yourself!',
-      color: Color(0xFFFF5722),
+          'Contrast nearby ideas and apply them across\nsports, medicine, business, and more.',
+      color: Color(0xFFE65100),
     ),
     _SlideData(
-      icon: Icons.query_stats_rounded,
-      title: 'Track Your Progress',
+      icon: Icons.offline_bolt_rounded,
+      title: 'Learn Offline',
       subtitle:
-          'Deep analytics show your strengths,\nweaknesses, and trends over time.',
-      color: Color(0xFF4CAF50),
-    ),
-    _SlideData(
-      icon: Icons.local_fire_department_rounded,
-      title: 'Build Streaks',
-      subtitle: 'Play daily to keep your streak alive.\nConsistency is key!',
-      color: Color(0xFFFF9800),
+          'Your core curriculum and learning history stay\non your device with no account required.',
+      color: Color(0xFF2E7D32),
     ),
   ];
 

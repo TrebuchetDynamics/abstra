@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:ergo/features/quiz/providers/quiz_provider.dart';
@@ -277,6 +279,93 @@ void main() {
     expect(state.score, 0);
     expect(state.currentIndex, 1);
     expect(state.missedQuestionIds.length, 1);
+
+    subscription.close();
+  });
+
+  test('Overlapping answers are persisted and applied only once', () async {
+    stubQuestions(threeQuestions());
+    final insertStarted = Completer<void>();
+    final allowInsert = Completer<int>();
+    var answerLogInserts = 0;
+    when(() => mockDb.insert('answer_log', any(),
+        conflictAlgorithm: any(named: 'conflictAlgorithm'))).thenAnswer((_) {
+      answerLogInserts++;
+      if (!insertStarted.isCompleted) insertStarted.complete();
+      return allowInsert.future;
+    });
+
+    final container = TestUtils.createContainer(
+      overrides: [
+        databaseServiceProvider.overrideWithValue(mockDbService),
+        audioServiceProvider.overrideWithValue(mockAudioService),
+      ],
+    );
+    final subscription = container.listen(quizProvider('subj_1'), (_, __) {});
+    final initialState = await container.read(quizProvider('subj_1').future);
+    final correctIndex = initialState.questions.first.correctIndex;
+    final notifier = container.read(quizProvider('subj_1').notifier);
+
+    notifier.answerQuestion(correctIndex);
+    await insertStarted.future;
+    notifier.answerQuestion(
+        (correctIndex + 1) % initialState.questions.first.options.length);
+
+    expect(answerLogInserts, 1);
+    expect(container.read(quizProvider('subj_1')).value!.currentIndex, 0);
+    allowInsert.complete(1);
+    await Future<void>.delayed(Duration.zero);
+
+    final updatedState = container.read(quizProvider('subj_1')).value!;
+    expect(answerLogInserts, 1);
+    expect(updatedState.currentIndex, 1);
+    expect(updatedState.score, 1);
+    expect(updatedState.missedQuestionIds, isEmpty);
+
+    subscription.close();
+  });
+
+  test('Overlapping early quits save and finish the quiz only once', () async {
+    stubQuestions(threeQuestions());
+    final insertStarted = Completer<void>();
+    final allowInsert = Completer<int>();
+    var attemptInserts = 0;
+    when(() => mockDb.insert('quiz_attempts', any(),
+        conflictAlgorithm: any(named: 'conflictAlgorithm'))).thenAnswer((_) {
+      attemptInserts++;
+      if (!insertStarted.isCompleted) insertStarted.complete();
+      return allowInsert.future;
+    });
+
+    final container = TestUtils.createContainer(
+      overrides: [
+        databaseServiceProvider.overrideWithValue(mockDbService),
+        audioServiceProvider.overrideWithValue(mockAudioService),
+      ],
+    );
+    final subscription = container.listen(quizProvider('subj_1'), (_, __) {});
+    final initialState = await container.read(quizProvider('subj_1').future);
+    final notifier = container.read(quizProvider('subj_1').notifier);
+
+    final firstQuit = notifier.endQuizEarly();
+    await insertStarted.future;
+    await notifier.endQuizEarly();
+    await notifier.endQuizEarly();
+
+    expect(attemptInserts, 1);
+    final stateWhileSaving = container.read(quizProvider('subj_1')).value!;
+    expect(stateWhileSaving.isFinished, isFalse);
+    expect(stateWhileSaving.score, initialState.score);
+    expect(stateWhileSaving.missedQuestionIds, initialState.missedQuestionIds);
+
+    allowInsert.complete(1);
+    await firstQuit;
+
+    final finishedState = container.read(quizProvider('subj_1')).value!;
+    expect(attemptInserts, 1);
+    expect(finishedState.isFinished, isTrue);
+    expect(finishedState.score, initialState.score);
+    expect(finishedState.missedQuestionIds, initialState.missedQuestionIds);
 
     subscription.close();
   });

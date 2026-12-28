@@ -9,6 +9,16 @@ import '../../home/providers/home_provider.dart';
 import '../../category/providers/category_provider.dart';
 import '../models/catalog_item.dart';
 
+final storefrontHttpGetProvider =
+    Provider<Future<http.Response> Function(Uri)>((ref) {
+  return http.get;
+});
+
+final storefrontDocumentsDirectoryProvider =
+    Provider<Future<Directory> Function()>((ref) {
+  return getApplicationDocumentsDirectory;
+});
+
 final storefrontProvider =
     StateNotifierProvider<StorefrontNotifier, StorefrontState>((ref) {
   return StorefrontNotifier(ref);
@@ -68,7 +78,8 @@ class StorefrontNotifier extends StateNotifier<StorefrontState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      final response = await http.get(Uri.parse(catalogUrl));
+      final response =
+          await ref.read(storefrontHttpGetProvider)(Uri.parse(catalogUrl));
       if (response.statusCode == 200) {
         final List<dynamic> data = jsonDecode(response.body);
         final items = data.map((json) => CatalogItem.fromJson(json)).toList();
@@ -108,7 +119,8 @@ class StorefrontNotifier extends StateNotifier<StorefrontState> {
       state = state.copyWith(downloadProgress: prog1);
 
       // 1. Download file
-      final response = await http.get(Uri.parse(item.downloadUrl));
+      final response = await ref
+          .read(storefrontHttpGetProvider)(Uri.parse(item.downloadUrl));
       if (response.statusCode != 200) {
         throw Exception('Failed to download: ${response.statusCode}');
       }
@@ -118,7 +130,7 @@ class StorefrontNotifier extends StateNotifier<StorefrontState> {
       state = state.copyWith(downloadProgress: prog2);
 
       // 2. Save it to temp file
-      final dir = await getApplicationDocumentsDirectory();
+      final dir = await ref.read(storefrontDocumentsDirectoryProvider)();
       final tempFile = File('${dir.path}/temp_${item.id}.db');
       await tempFile.writeAsBytes(response.bodyBytes);
 
@@ -164,6 +176,16 @@ class StorefrontNotifier extends StateNotifier<StorefrontState> {
         downloadProgress: prog,
       );
     } catch (e) {
+      try {
+        final dir = await ref.read(storefrontDocumentsDirectoryProvider)();
+        final tempFile = File('${dir.path}/temp_${item.id}.db');
+        if (await tempFile.exists()) {
+          await tempFile.delete();
+        }
+      } on FileSystemException {
+        // Keep the original download or merge error visible.
+      }
+
       final prog = Map<String, double>.from(state.downloadProgress);
       prog.remove(item.id);
       state =

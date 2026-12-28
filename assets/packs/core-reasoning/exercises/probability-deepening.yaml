@@ -1,0 +1,379 @@
+exercises:
+  - id: conditional_probability_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [recruiting]
+    prompt: Which inference does NOT follow from 60 percent of hired applicants having referrals?
+    choices:
+      - Sixty percent of referred applicants were hired
+      - The hired group is the denominator in the stated percentage
+      - Forty percent of hired applicants did not have referrals
+    answer:
+      - Sixty percent of referred applicants were hired
+    explanation: The stated probability conditions on being hired and does not supply the reverse probability of hire given referral.
+    transfer_domains: [medicine, education]
+
+  - id: conditional_probability_generation_002
+    type: generation
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [communication]
+    prompt: Create two questions using the same events but opposite conditioning directions, and explain why their denominators differ.
+    explanation: A strong response names the restricted reference group for each direction and shows that exchanging target and condition changes the question.
+    transfer_domains: [security, diagnosis]
+
+  - id: conditional_probability_ordering_002
+    type: ordering
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [quality_control]
+    prompt: Arrange the steps to calculate the defect probability among items from the night shift.
+    choices:
+      - Divide night-shift defects by all night-shift items
+      - Restrict attention to night-shift items and count them
+      - Interpret the result using the night shift as reference group
+      - Count defects inside the restricted group
+    answer:
+      - Restrict attention to night-shift items and count them
+      - Count defects inside the restricted group
+      - Divide night-shift defects by all night-shift items
+      - Interpret the result using the night shift as reference group
+    explanation: Conditioning first defines the denominator, then measures the target event within that subset.
+    transfer_domains: [medicine, reliability]
+
+  - id: conditional_probability_graph_002
+    type: graph_completion
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 3
+    domains: [probability]
+    prompt: Which operation completes this conditional-probability graph?
+    choices:
+      - Count A cases within B and divide by all B cases
+      - Divide all B cases by A cases
+      - Divide A cases by all cases
+    answer:
+      - Count A cases within B and divide by all B cases
+    explanation: After conditioning restricts the reference set to B, the target probability is the share of those B cases that also satisfy A.
+    payload:
+      graph_template: "All cases → Restrict to observed B → ? → Probability of A among B"
+      missing_kind: operation
+    transfer_domains: [diagnosis, forecasting]
+
+  - id: conditional_probability_application_002
+    type: application
+    concepts:
+      primary: [conditional_probability]
+    difficulty: 4
+    domains: [reliability]
+    prompt: Twenty warning events were logged and five coincided with component failure. What is the observed failure probability conditional on a warning in this sample?
+    choices: [25 percent, 5 percent, 75 percent]
+    answer: [25 percent]
+    explanation: Within the twenty warning events that define the denominator, five failures give five divided by twenty.
+    transfer_domains: [medicine, cybersecurity]
+
+  - id: expected_value_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [games]
+    prompt: Which statement is NOT implied by a game having expected payoff of 20 units?
+    choices:
+      - A single play will pay exactly 20 units
+      - Probability-weighted payoffs average to 20 across the modeled outcomes
+      - Repeated comparable plays may average toward 20 under stable conditions
+    answer:
+      - A single play will pay exactly 20 units
+    explanation: Expected value is a probability-weighted average, not a guaranteed individual outcome.
+    transfer_domains: [insurance, forecasting]
+
+  - id: expected_value_generation_002
+    type: generation
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [product_strategy]
+    prompt: Create a two-outcome product decision and calculate its expected value, stating one important consideration the average omits.
+    explanation: A strong response multiplies each consequence by its probability, sums them, and names risk, timing, reversibility, or model uncertainty.
+    transfer_domains: [finance, public_health]
+
+  - id: expected_value_ordering_002
+    type: ordering
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [decision_analysis]
+    prompt: Arrange the steps for comparing options by expected value.
+    choices:
+      - Sum probability-weighted consequences for each option
+      - Compare results while checking omitted consequences and assumptions
+      - Enumerate relevant outcomes for each option
+      - Assign defensible probabilities and values
+    answer:
+      - Enumerate relevant outcomes for each option
+      - Assign defensible probabilities and values
+      - Sum probability-weighted consequences for each option
+      - Compare results while checking omitted consequences and assumptions
+    explanation: The arithmetic is meaningful only after outcomes, probabilities, and values are specified and remains conditional on them.
+    transfer_domains: [medicine, engineering]
+
+  - id: expected_value_graph_002
+    type: graph_completion
+    concepts:
+      primary: [expected_value]
+    difficulty: 3
+    domains: [finance]
+    prompt: Which operation completes this decision graph?
+    choices: [Multiply each payoff by its probability and sum, Select the largest payoff only, Average probabilities without outcomes]
+    answer: [Multiply each payoff by its probability and sum]
+    explanation: Expected value combines consequence magnitude and likelihood across all represented outcomes.
+    payload:
+      graph_template: "Outcomes + probabilities → ? → Expected value"
+      missing_kind: operation
+    transfer_domains: [insurance, policy]
+
+  - id: expected_value_application_002
+    type: application
+    concepts:
+      primary: [expected_value]
+      secondary: [uncertainty]
+    difficulty: 4
+    domains: [investment]
+    prompt: Option A returns 40 units for certain. Option B returns 100 units half the time and zero otherwise. Which has higher expected monetary value?
+    choices: [Option B at 50 units, Option A at 40 units, They are equal at 40 units]
+    answer: [Option B at 50 units]
+    explanation: Option B has expected value one-half times 100 plus one-half times zero, though risk preferences may still affect choice.
+    transfer_domains: [public_policy, insurance]
+
+  - id: distribution_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [distribution]
+      secondary: [mean_median]
+    difficulty: 3
+    domains: [compensation]
+    prompt: Which claim is NOT justified when two companies have the same mean salary?
+    choices:
+      - Their salary distributions have the same spread and shape
+      - Their centers match under the mean summary
+      - One could still have greater inequality or skew
+    answer:
+      - Their salary distributions have the same spread and shape
+    explanation: Equal means can hide very different dispersion, tails, clusters, and skew.
+    transfer_domains: [education, ecology]
+
+  - id: distribution_generation_002
+    type: generation
+    concepts:
+      primary: [distribution]
+    difficulty: 3
+    domains: [data_analysis]
+    prompt: Construct two small datasets with the same mean but visibly different shapes, then explain which decisions would distinguish them.
+    explanation: A strong response preserves the average while changing spread, skew, clusters, or tails and connects that difference to consequences.
+    transfer_domains: [finance, manufacturing]
+
+  - id: distribution_ordering_002
+    type: ordering
+    concepts:
+      primary: [distribution]
+    difficulty: 3
+    domains: [scientific_analysis]
+    prompt: Arrange the dependent steps for comparing a numerical variable across groups.
+    choices:
+      - Compare the group summaries together with their shapes and tails
+      - Validate units, measurement process, and missingness
+      - Compute center and spread for each constructed distribution
+      - Construct validated group-specific distributions
+    answer:
+      - Validate units, measurement process, and missingness
+      - Construct validated group-specific distributions
+      - Compute center and spread for each constructed distribution
+      - Compare the group summaries together with their shapes and tails
+    explanation: Each stage uses the validated output of the preceding stage, making the comparison sequence explicit.
+    transfer_domains: [business, medicine]
+
+  - id: distribution_graph_002
+    type: graph_completion
+    concepts:
+      primary: [distribution]
+    difficulty: 3
+    domains: [site_reliability]
+    prompt: Which object completes this latency-analysis graph?
+    choices: [Full latency distribution, Mean latency only, Request count without timing]
+    answer: [Full latency distribution]
+    explanation: A distribution preserves common values, variation, and tail behavior needed to assess user experience.
+    payload:
+      graph_template: "Recorded request latencies → ? → Typical and tail behavior"
+      missing_kind: representation
+    transfer_domains: [healthcare, finance]
+
+  - id: distribution_application_002
+    type: application
+    concepts:
+      primary: [distribution]
+    difficulty: 4
+    domains: [education]
+    prompt: Scores cluster near 40 and 90 with few near 65. Why is reporting only a mean near 65 misleading?
+    choices:
+      - The bimodal distribution places few learners near the reported center
+      - A mean always identifies the most common score
+      - Two clusters guarantee zero variance
+    answer:
+      - The bimodal distribution places few learners near the reported center
+    explanation: The mean lies between distinct groups and does not describe either common performance level.
+    transfer_domains: [medicine, customer_analytics]
+
+  - id: mean_median_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [mean_median]
+    difficulty: 3
+    domains: [housing]
+    prompt: Which statement is NOT reliable for a neighborhood with a few extremely expensive homes?
+    choices:
+      - The mean sale price necessarily represents what a typical buyer pays
+      - The median is less sensitive to the extreme prices
+      - Comparing both summaries can reveal skew
+    answer:
+      - The mean sale price necessarily represents what a typical buyer pays
+    explanation: Large outliers can pull the mean far above most transactions while leaving the median relatively stable.
+    transfer_domains: [income, network_latency]
+
+  - id: mean_median_generation_002
+    type: generation
+    concepts:
+      primary: [mean_median]
+    difficulty: 3
+    domains: [mathematics]
+    prompt: Create a five-value dataset where one outlier makes the mean much larger than the median, and calculate both.
+    explanation: A strong response orders the data, identifies the middle value, sums all values for the mean, and explains the outlier's leverage.
+    transfer_domains: [finance, public_health]
+
+  - id: mean_median_ordering_002
+    type: ordering
+    concepts:
+      primary: [mean_median]
+    difficulty: 3
+    domains: [data_analysis]
+    prompt: Arrange the requested procedure; calculate the mean first, then the median, then interpret the difference.
+    choices:
+      - Divide the sum by the number of values
+      - Inspect how skew and outliers affect interpretation
+      - Sort values and locate the middle position or pair
+      - Sum all values
+    answer:
+      - Sum all values
+      - Divide the sum by the number of values
+      - Sort values and locate the middle position or pair
+      - Inspect how skew and outliers affect interpretation
+    explanation: Mean uses arithmetic magnitude, median uses ordered position, and interpretation depends on distribution shape.
+    transfer_domains: [economics, medicine]
+
+  - id: mean_median_graph_002
+    type: graph_completion
+    concepts:
+      primary: [mean_median]
+    difficulty: 3
+    domains: [compensation]
+    prompt: Which summary completes this outlier-resistant reporting graph?
+    choices: [Median, Mean, Variance]
+    answer: [Median]
+    explanation: The median depends on ordered position and is therefore less changed by one extreme salary.
+    payload:
+      graph_template: "Skewed salaries + extreme executive pay → ? → Typical positional center"
+      missing_kind: statistic
+    transfer_domains: [housing, performance_analysis]
+
+  - id: mean_median_application_002
+    type: application
+    concepts:
+      primary: [mean_median]
+    difficulty: 4
+    domains: [operations]
+    prompt: Four teams of equal size have mean resolution times of 2, 3, 5, and 10 hours. What is the combined mean across all cases?
+    choices: [5 hours, 4 hours, 10 hours]
+    answer: [5 hours]
+    explanation: Equal group sizes allow averaging the four means, giving 20 divided by 4; unequal groups would require weighting.
+    transfer_domains: [education, manufacturing]
+
+  - id: variance_counterexample_002
+    type: counterexample
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [quality_control]
+    prompt: Which process does NOT have positive variance in the measured output?
+    choices:
+      - Every recorded item measures exactly 10 units
+      - Measurements alternate between 8 and 12 units
+      - Most items measure 10 but one measures 15 units
+    answer:
+      - Every recorded item measures exactly 10 units
+    explanation: When every value equals the mean, all deviations are zero and so is variance.
+    transfer_domains: [finance, reliability]
+
+  - id: variance_generation_002
+    type: generation
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [statistics]
+    prompt: Create two three-value datasets with mean 10 but different variance, and explain which deviations make one larger.
+    explanation: A strong response holds the center fixed and compares squared distances from 10 rather than only the range or signs.
+    transfer_domains: [manufacturing, investing]
+
+  - id: variance_ordering_002
+    type: ordering
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [mathematics]
+    prompt: Arrange the conceptual steps for calculating population variance.
+    choices:
+      - Average the squared deviations
+      - Calculate each value's deviation from the mean
+      - Square each deviation
+      - Calculate the mean
+    answer:
+      - Calculate the mean
+      - Calculate each value's deviation from the mean
+      - Square each deviation
+      - Average the squared deviations
+    explanation: Centering, squaring, and averaging prevent positive and negative departures from canceling.
+    transfer_domains: [finance, engineering]
+
+  - id: variance_graph_002
+    type: graph_completion
+    concepts:
+      primary: [variance]
+    difficulty: 3
+    domains: [risk_analysis]
+    prompt: Which operation completes this spread-measure graph?
+    choices: [Average squared deviations, Sum signed deviations, Select the median only]
+    answer: [Average squared deviations]
+    explanation: Signed deviations around the mean sum to zero, while squared deviations preserve spread magnitude.
+    payload:
+      graph_template: "Values − mean → Squared deviations → ? → Variance"
+      missing_kind: operation
+    transfer_domains: [manufacturing, science]
+
+  - id: variance_application_002
+    type: application
+    concepts:
+      primary: [variance]
+    difficulty: 4
+    domains: [logistics]
+    prompt: Across equally many trips, A records 28, 30, and 32 minutes equally often; B records 10, 30, and 50 minutes equally often. Which statement is best?
+    choices:
+      - Route B has greater variance and less predictable travel time
+      - Equal means imply equal variance
+      - Route A has greater variance because its values are closer together
+    answer:
+      - Route B has greater variance and less predictable travel time
+    explanation: Route B's observations lie much farther from the shared mean, creating larger squared deviations.
+    transfer_domains: [finance, manufacturing]

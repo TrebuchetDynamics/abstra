@@ -1,0 +1,201 @@
+exercises:
+  - id: ambiguity_application_001
+    type: application
+    concepts:
+      primary: [ambiguity]
+    difficulty: 2
+    domains: [logistics]
+    prompt: >
+      A dispatcher writes “Ship the parts to the customer with the damaged order.”
+      The writer means that the customer's earlier order arrived damaged. Which
+      rewrite has only that meaning?
+    choices:
+      - "Ship the replacement parts to the customer whose order arrived damaged."
+      - "Ship the parts with the damaged order to the customer."
+      - "Ship the parts and the damaged order to the customer."
+    answer:
+      - "Ship the replacement parts to the customer whose order arrived damaged."
+    explanation: >
+      “Whose order arrived damaged” attaches the damage to the customer's order.
+      The other versions still attach “damaged order” to the shipment.
+    transfer_domains: [customer_support, maintenance]
+
+  - id: one_term_one_meaning_application_001
+    type: application
+    concepts:
+      primary: [one_term_one_meaning]
+    difficulty: 2
+    domains: [translation]
+    prompt: >
+      A manual will be translated into six languages. The source text uses
+      “fastener”, “bolt”, and “screw” for the same part. What is the best action?
+    choices:
+      - "Select one term, use it everywhere, and add it to a glossary for the translators"
+      - "Keep all three words so that the text does not sound repetitive"
+      - "Let each translator select the most natural word in their language"
+    answer:
+      - "Select one term, use it everywhere, and add it to a glossary for the translators"
+    explanation: >
+      Each synonym can become a different word in each language, so one part can
+      get many names. One term and a glossary keep the part identifiable.
+    transfer_domains: [maintenance, software_engineering]
+
+  - id: explicit_actor_application_001
+    type: application
+    concepts:
+      primary: [explicit_actor]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      A README says “The API key is rotated every 90 days.” The reader must rotate
+      the key. Which rewrite makes that clear?
+    choices:
+      - "Your API key expires every 90 days. Create a new key before it expires."
+      - "API keys are rotated on a 90-day schedule."
+      - "Rotation of the API key occurs every 90 days."
+    answer:
+      - "Your API key expires every 90 days. Create a new key before it expires."
+    explanation: >
+      The other versions do not say who rotates the key, so readers can think that
+      the service does it for them.
+    transfer_domains: [operations, compliance]
+
+  - id: condition_before_action_application_001
+    type: application
+    concepts:
+      primary: [condition_before_action]
+    difficulty: 2
+    domains: [medicine]
+    prompt: >
+      A medicine leaflet says “Take one tablet every six hours unless you have
+      kidney disease.” Which rewrite puts the condition where it is safest?
+    choices:
+      - "If you have kidney disease, do not take this medicine. If you do not have kidney disease, take one tablet every six hours."
+      - "Take one tablet every six hours. Do not take this medicine if you have kidney disease."
+      - "Take one tablet every six hours, but people with kidney disease must not."
+    answer:
+      - "If you have kidney disease, do not take this medicine. If you do not have kidney disease, take one tablet every six hours."
+    explanation: >
+      The reader with kidney disease sees the condition before the dose. In the
+      other versions, the dose comes first.
+    transfer_domains: [maintenance, home_appliances]
+
+  - id: one_instruction_per_step_application_001
+    type: application
+    concepts:
+      primary: [one_instruction_per_step]
+    difficulty: 2
+    domains: [customer_support]
+    prompt: >
+      A support message says “Clear your cache, sign out, sign back in and try the
+      upload again.” Many users skip the sign-out. What is the best change?
+    choices:
+      - "Write each action as a numbered step"
+      - "Show the full sentence in bold"
+      - "Add the word 'carefully' at the start"
+    answer:
+      - "Write each action as a numbered step"
+    explanation: >
+      Numbered steps make each action visible and countable. Emphasis does not
+      show the reader that there are four actions.
+    transfer_domains: [software_engineering, laboratory]
+
+  - id: observable_result_application_001
+    type: application
+    concepts:
+      primary: [observable_result]
+    difficulty: 2
+    domains: [laboratory]
+    prompt: >
+      A protocol says “Incubate until the culture is ready.” The lab defines ready
+      as an optical density of 0.6 at 600 nm. Which rewrite is best?
+    choices:
+      - "Incubate until the optical density at 600 nm is 0.6."
+      - "Incubate until the culture looks ready."
+      - "Incubate for as long as necessary."
+    answer:
+      - "Incubate until the optical density at 600 nm is 0.6."
+    explanation: >
+      A measured value lets every technician stop at the same point. The other
+      versions depend on judgment.
+    transfer_domains: [manufacturing, software_engineering]
+
+  - id: noun_cluster_application_001
+    type: application
+    concepts:
+      primary: [noun_cluster]
+    difficulty: 3
+    domains: [aviation]
+    prompt: >
+      A task card says “Inspect the landing gear door actuator rod end bearing.”
+      Which rewrite is clearest?
+    choices:
+      - "Inspect the bearing at the rod end of the actuator that moves the landing gear door."
+      - "Carefully inspect the landing gear door actuator rod end bearing."
+      - "Inspect the bearing."
+    answer:
+      - "Inspect the bearing at the rod end of the actuator that moves the landing gear door."
+    explanation: >
+      The rewrite keeps every part of the name and shows how each part relates.
+      “Inspect the bearing” is short but loses which bearing.
+    transfer_domains: [manufacturing, translation]
+
+  - id: modal_precision_application_001
+    type: application
+    concepts:
+      primary: [modal_precision]
+    difficulty: 2
+    domains: [api_design]
+    prompt: >
+      The rule “Callers must not send more than 100 requests per minute” is being
+      rewritten in a friendlier tone. Which rewrite keeps the rule?
+    choices:
+      - "Send no more than 100 requests per minute."
+      - "Try to keep your requests below 100 per minute."
+      - "We recommend approximately 100 requests per minute."
+    answer:
+      - "Send no more than 100 requests per minute."
+    explanation: >
+      A direct command keeps the prohibition. “Try to” and “we recommend” change a
+      limit into a suggestion.
+    transfer_domains: [compliance, safety]
+
+  - id: safety_instruction_structure_application_001
+    type: application
+    concepts:
+      primary: [safety_instruction_structure]
+    difficulty: 3
+    domains: [home_appliances]
+    prompt: >
+      A procedure says “3. Open the panel. Note: isolate the power first, because
+      live parts inside can cause fatal electric shock.” What is the best fix?
+    choices:
+      - "Put a warning before step 3: 'Isolate the power before you open the panel. Live parts inside can cause fatal electric shock.'"
+      - "Keep the note after step 3 and show it in bold"
+      - "Move the note to the safety section at the start of the manual"
+    answer:
+      - "Put a warning before step 3: 'Isolate the power before you open the panel. Live parts inside can cause fatal electric shock.'"
+    explanation: >
+      The warning must come before the step it protects and start with the
+      command. Bold text after the step is still too late.
+    transfer_domains: [maintenance, manufacturing]
+
+  - id: meaning_preservation_application_001
+    type: application
+    concepts:
+      primary: [meaning_preservation]
+    difficulty: 3
+    domains: [compliance]
+    prompt: >
+      Original: “Access logs are retained for at least 12 months.” Which rewrite
+      keeps the full meaning?
+    choices:
+      - "We keep access logs for 12 months or longer."
+      - "We keep access logs for 12 months."
+      - "We keep access logs for approximately one year."
+    answer:
+      - "We keep access logs for 12 months or longer."
+    explanation: >
+      “At least” sets a minimum. “For 12 months” can be read as an exact period,
+      and “approximately” allows less than 12 months.
+    transfer_domains: [software_engineering, customer_support]

@@ -1,0 +1,85 @@
+exercises:
+  - id: abstraction_explanation_001
+    type: explanation
+    concepts:
+      primary: [abstraction]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: >
+      Explain why a stable payment interface can remain useful when the bank, currency,
+      and network implementation change. Do not use the word “abstraction.”
+    explanation: >
+      A strong explanation separates the operation callers need from implementation
+      details and explains why hiding those details permits change and reuse.
+    transfer_domains: [operations, mathematics]
+
+  - id: probability_explanation_001
+    type: explanation
+    concepts:
+      primary: [probability]
+    difficulty: 2
+    domains: [weather]
+    prompt: >
+      Explain what “a 30% chance of rain tomorrow” communicates without describing
+      the forecast as either right or wrong merely because it rains once.
+    explanation: >
+      A strong explanation treats the number as calibrated uncertainty across comparable
+      forecasts, not as a guarantee or a claim that 30% of one day will be rainy.
+    transfer_domains: [medicine, project_management]
+
+  - id: base_rates_explanation_001
+    type: explanation
+    concepts:
+      primary: [base_rates]
+      secondary: [probability]
+    difficulty: 3
+    domains: [medicine]
+    prompt: >
+      Explain why an accurate positive screening result can still leave a rare disease
+      unlikely. Avoid using the phrase “base rate.”
+    explanation: >
+      A strong explanation compares the many healthy people who can produce false
+      positives with the very small number of people who had the disease beforehand.
+    transfer_domains: [security, hiring]
+
+  - id: regression_explanation_001
+    type: explanation
+    concepts:
+      primary: [regression_to_mean]
+    difficulty: 3
+    domains: [sports]
+    prompt: >
+      Explain why an athlete chosen immediately after a career-best performance may
+      perform less spectacularly next time without having lost ability. Do not name the concept.
+    explanation: >
+      A strong explanation separates stable ability from favorable temporary variation
+      and notes that equally favorable noise is unlikely to repeat.
+    transfer_domains: [medicine, education]
+
+  - id: selection_bias_explanation_001
+    type: explanation
+    concepts:
+      primary: [selection_bias]
+    difficulty: 3
+    domains: [user_research]
+    prompt: >
+      Explain how a voluntary satisfaction survey can report very different results
+      from the experience of all customers, even if every submitted response is honest.
+    explanation: >
+      A strong explanation identifies how willingness or ability to respond is related
+      to satisfaction and therefore changes who appears in the observed sample.
+    transfer_domains: [medicine, public_policy]
+
+  - id: opportunity_cost_explanation_001
+    type: explanation
+    concepts:
+      primary: [opportunity_cost]
+    difficulty: 2
+    domains: [personal_finance]
+    prompt: >
+      Explain why the economic cost of spending Saturday on a freelance project is not
+      captured by money spent, and is not the sum of everything else you could have done.
+    explanation: >
+      A strong explanation identifies the value of the single best mutually exclusive
+      alternative that was forgone, such as the most valuable leisure or study option.
+    transfer_domains: [business, public_policy]

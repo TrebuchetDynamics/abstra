@@ -1,0 +1,356 @@
+exercises:
+  - id: marginal_thinking_recognition_001
+    type: recognition
+    concepts:
+      primary: [marginal_thinking]
+      secondary: [opportunity_cost]
+    difficulty: 2
+    domains: [aviation]
+    prompt: A flight is leaving with empty seats. The airline compares the extra fare from one passenger with only the added service cost. Which concept is central?
+    choices: [Marginal thinking, Compounding, Median]
+    answer: [Marginal thinking]
+    explanation: The immediate decision depends on incremental benefit and cost because most flight costs are already committed.
+    transfer_domains: [manufacturing, staffing]
+
+  - id: marginal_thinking_contrast_001
+    type: contrast
+    concepts:
+      primary: [marginal_thinking]
+    difficulty: 2
+    domains: [business]
+    prompt: A factory's average unit cost is 20, but one additional unit costs 8 and can sell for 12 without displacing another sale. Which figure addresses the next-unit decision?
+    choices:
+      - Compare the additional revenue of 12 with the marginal cost of 8
+      - Reject the unit because 12 is below historical average cost
+      - Compare the sale only with total lifetime factory spending
+    answer:
+      - Compare the additional revenue of 12 with the marginal cost of 8
+    explanation: The next-unit decision concerns costs and benefits changed by that unit, not fixed costs embedded in the average.
+    transfer_domains: [transportation, software]
+
+  - id: marginal_thinking_application_001
+    type: application
+    concepts:
+      primary: [marginal_thinking]
+    difficulty: 3
+    domains: [retail]
+    prompt: A store considers adding one cashier during the busiest hour. Which evidence is most decision-relevant?
+    choices:
+      - The added labor cost compared with reduced abandonment and waiting during that hour
+      - Average staffing cost across every hour since opening
+      - The original cost of installing registers
+    answer:
+      - The added labor cost compared with reduced abandonment and waiting during that hour
+    explanation: Marginal analysis isolates what one additional cashier changes under the current conditions.
+    transfer_domains: [healthcare, cloud_computing]
+
+  - id: marginal_thinking_transfer_001
+    type: transfer
+    concepts:
+      primary: [marginal_thinking]
+    difficulty: 3
+    domains: [agriculture]
+    prompt: Each additional kilogram of fertilizer produces a smaller yield increase while its cost stays constant. When should a profit-focused grower stop adding more?
+    choices:
+      - When the expected value of the next yield increase no longer exceeds the next kilogram's full cost
+      - When total harvest first exceeds last year's harvest
+      - When average historical fertilizer cost reaches zero
+    answer:
+      - When the expected value of the next yield increase no longer exceeds the next kilogram's full cost
+    explanation: The stopping point compares the incremental gain and cost of the next unit as marginal returns diminish.
+    transfer_domains: [advertising, exercise]
+
+  - id: marginal_thinking_explanation_001
+    type: explanation
+    concepts:
+      primary: [marginal_thinking]
+    difficulty: 2
+    domains: [decision_making]
+    prompt: Explain why a project can be worthwhile overall yet not deserve one more hour of work.
+    explanation: A strong answer separates past total value from whether the next hour's expected benefit exceeds its opportunity cost now.
+    transfer_domains: [engineering, education]
+
+  - id: incentives_recognition_001
+    type: recognition
+    concepts:
+      primary: [incentives]
+    difficulty: 2
+    domains: [management]
+    prompt: Agents paid only for closed tickets resolve more tickets but prematurely close difficult cases. Which abstraction helps explain the adaptation?
+    choices: [Incentives, Base rates, Reversibility]
+    answer: [Incentives]
+    explanation: The reward changes the appeal of closure behavior, including ways to score well without improving the intended outcome.
+    transfer_domains: [education, healthcare]
+
+  - id: incentives_contrast_001
+    type: contrast
+    concepts:
+      primary: [incentives]
+      secondary: [causation]
+    difficulty: 2
+    domains: [public_policy]
+    prompt: Which claim about incentives is most defensible?
+    choices:
+      - They shift relative motivations but responses depend on constraints, information, and heterogeneous values
+      - They mechanically guarantee the same behavior from every person
+      - Their intended purpose is sufficient evidence of their actual effect
+    answer:
+      - They shift relative motivations but responses depend on constraints, information, and heterogeneous values
+    explanation: Incentives alter decision conditions but do not erase other causes or individual differences.
+    transfer_domains: [organizations, markets]
+
+  - id: incentives_application_001
+    type: application
+    concepts:
+      primary: [incentives]
+    difficulty: 3
+    domains: [environmental_policy]
+    prompt: A waste fee is charged per kilogram sent to landfill. Which evaluation best tests its incentive effects?
+    choices:
+      - Measure disposal, recycling, illegal dumping, and differences in feasible alternatives
+      - Measure fee revenue only and assume behavior changed as intended
+      - Infer identical responses across households without observing choices
+    answer:
+      - Measure disposal, recycling, illegal dumping, and differences in feasible alternatives
+    explanation: People may substitute toward intended and unintended actions, so evaluation must follow the changed choice structure.
+    transfer_domains: [taxation, product_pricing]
+
+  - id: incentives_transfer_001
+    type: transfer
+    concepts:
+      primary: [incentives]
+    difficulty: 3
+    domains: [cybersecurity]
+    prompt: A bug bounty pays only for novel severe reports. Which response should designers anticipate?
+    choices:
+      - Researchers may prioritize severe novelty and neglect duplicate or low-severity maintenance findings
+      - Researchers' priorities cannot change because security quality is objective
+      - The payment reveals every vulnerability even when reporting rules exclude it
+    answer:
+      - Researchers may prioritize severe novelty and neglect duplicate or low-severity maintenance findings
+    explanation: Reward criteria redirect effort toward measured categories and away from unrewarded work.
+    transfer_domains: [science, sales]
+
+  - id: incentives_explanation_001
+    type: explanation
+    concepts:
+      primary: [incentives]
+    difficulty: 2
+    domains: [organizational_design]
+    prompt: Explain why a well-intended metric-linked reward can degrade the outcome it was meant to improve.
+    explanation: A strong answer identifies proxy gaming, omitted dimensions, adaptation, and the difference between measured action and underlying goal.
+    transfer_domains: [education, healthcare]
+
+  - id: second_order_effects_recognition_001
+    type: recognition
+    concepts:
+      primary: [second_order_effects]
+      secondary: [feedback]
+    difficulty: 2
+    domains: [transportation]
+    prompt: A wider road initially reduces congestion, encouraging more trips until congestion returns. What concept highlights the induced response after the first benefit?
+    choices: [Second-order effects, Deduction, Variance]
+    answer: [Second-order effects]
+    explanation: The initial reduction changes behavior, and that behavioral consequence produces a later system effect.
+    transfer_domains: [energy, product_design]
+
+  - id: second_order_effects_contrast_001
+    type: contrast
+    concepts:
+      primary: [second_order_effects]
+    difficulty: 2
+    domains: [business]
+    prompt: A discount immediately lowers price and later trains customers to delay full-price purchases. Which is the second-order effect?
+    choices:
+      - Customers adapt by waiting for future discounts
+      - The listed price is lower during the sale
+      - The discount appears in the checkout calculation
+    answer:
+      - Customers adapt by waiting for future discounts
+    explanation: The later behavior is caused by the first-order price change and then changes future sales.
+    transfer_domains: [policy, education]
+
+  - id: second_order_effects_application_001
+    type: application
+    concepts:
+      primary: [second_order_effects]
+    difficulty: 3
+    domains: [information_security]
+    prompt: A company forces password changes every week to reduce credential exposure. Which analysis best considers downstream effects?
+    choices:
+      - Check whether users adopt predictable patterns, write passwords down, or bypass systems
+      - Count only the immediate number of password resets
+      - Assume stricter frequency monotonically improves security
+    answer:
+      - Check whether users adopt predictable patterns, write passwords down, or bypass systems
+    explanation: User adaptations caused by the policy can offset or reverse its immediate security benefit.
+    transfer_domains: [compliance, healthcare]
+
+  - id: second_order_effects_transfer_001
+    type: transfer
+    concepts:
+      primary: [second_order_effects]
+    difficulty: 3
+    domains: [ecology]
+    prompt: Removing a predator increases prey at first, then overgrazing reduces vegetation and prey collapse later. Which reasoning prevents an incomplete conclusion?
+    choices:
+      - Trace consequences through food, habitat, and population feedback beyond the first prey increase
+      - Evaluate success immediately after predator removal and stop observing
+      - Treat the first response as permanent because it occurred first
+    answer:
+      - Trace consequences through food, habitat, and population feedback beyond the first prey increase
+    explanation: The initial population change alters resources that generate later consequences for the same population.
+    transfer_domains: [markets, public_health]
+
+  - id: second_order_effects_explanation_001
+    type: explanation
+    concepts:
+      primary: [second_order_effects]
+    difficulty: 2
+    domains: [strategy]
+    prompt: Explain how to consider second-order effects without inventing an unlimited chain of unsupported speculation.
+    explanation: A strong answer prioritizes plausible mechanisms, evidence, material consequences, time horizons, and explicit uncertainty.
+    transfer_domains: [policy, engineering]
+
+  - id: reversibility_recognition_001
+    type: recognition
+    concepts:
+      primary: [reversibility]
+    difficulty: 2
+    domains: [software_engineering]
+    prompt: A feature is deployed to one percent of users behind a switch that restores the previous behavior instantly. Which decision property is being increased?
+    choices: [Reversibility, Correlation, Compounding]
+    answer: [Reversibility]
+    explanation: Limited exposure and a tested rollback reduce the cost and lasting impact of undoing the decision.
+    transfer_domains: [medicine, product_design]
+
+  - id: reversibility_contrast_001
+    type: contrast
+    concepts:
+      primary: [reversibility]
+    difficulty: 3
+    domains: [communication]
+    prompt: A company restores deleted content from backup after a mistaken public announcement. Which conclusion is sound?
+    choices:
+      - Technical data recovery does not necessarily reverse trust and reputational effects
+      - Restoring bits guarantees every consequence has been undone
+      - Public effects are reversible whenever a database has backups
+    answer:
+      - Technical data recovery does not necessarily reverse trust and reputational effects
+    explanation: Reversibility must include all material consequences, not only the easiest technical state to restore.
+    transfer_domains: [medicine, public_policy]
+
+  - id: reversibility_application_001
+    type: application
+    concepts:
+      primary: [reversibility]
+      secondary: [uncertainty]
+    difficulty: 3
+    domains: [product_strategy]
+    prompt: Evidence for a redesign is uncertain. Which launch plan best uses reversibility?
+    choices:
+      - Stage exposure, preserve compatible data, define rollback triggers, and monitor outcomes
+      - Migrate every user irreversibly before measuring behavior
+      - Delete the old data model to prevent reconsideration
+    answer:
+      - Stage exposure, preserve compatible data, define rollback triggers, and monitor outcomes
+    explanation: A reversible experiment limits downside while producing information for the later decision.
+    transfer_domains: [operations, public_services]
+
+  - id: reversibility_transfer_001
+    type: transfer
+    concepts:
+      primary: [reversibility]
+    difficulty: 3
+    domains: [career_decisions]
+    prompt: Someone is uncertain about changing fields. Which action creates useful information while preserving options?
+    choices:
+      - Run a bounded side project or short placement before making irreversible commitments
+      - Make the costliest permanent commitment before testing daily work
+      - Avoid every experiment because incomplete information cannot improve
+    answer:
+      - Run a bounded side project or short placement before making irreversible commitments
+    explanation: A low-cost reversible probe teaches about fit without closing as many future paths.
+    transfer_domains: [entrepreneurship, education]
+
+  - id: reversibility_explanation_001
+    type: explanation
+    concepts:
+      primary: [reversibility]
+    difficulty: 2
+    domains: [decision_making]
+    prompt: Explain why reversible actions can justify acting with less initial certainty than irreversible ones.
+    explanation: A strong answer balances learning value and limited downside against rollback cost, while noting that not every consequence is actually reversible.
+    transfer_domains: [engineering, medicine]
+
+  - id: uncertainty_recognition_001
+    type: recognition
+    concepts:
+      primary: [uncertainty]
+    difficulty: 1
+    domains: [entrepreneurship]
+    prompt: A new market has unclear demand, unknown competitor reactions, and no reliable probability estimates. Which concept best describes the decision condition?
+    choices: [Uncertainty, Equilibrium, Median]
+    answer: [Uncertainty]
+    explanation: Relevant states, responses, and probabilities are incompletely known rather than merely variable with known odds.
+    transfer_domains: [science, strategy]
+
+  - id: uncertainty_contrast_001
+    type: contrast
+    concepts:
+      primary: [uncertainty]
+      secondary: [probability]
+    difficulty: 2
+    domains: [risk_management]
+    prompt: Which statement correctly relates uncertainty and probability?
+    choices:
+      - Probability represents some uncertainty, but unknown mechanisms and unidentified outcomes may resist precise odds
+      - Every uncertainty already has a known and objective numerical probability
+      - A probability estimate removes uncertainty from a single outcome
+    answer:
+      - Probability represents some uncertainty, but unknown mechanisms and unidentified outcomes may resist precise odds
+    explanation: Quantified uncertainty is important but does not exhaust model, measurement, and possibility uncertainty.
+    transfer_domains: [science, finance]
+
+  - id: uncertainty_application_001
+    type: application
+    concepts:
+      primary: [uncertainty]
+    difficulty: 3
+    domains: [project_management]
+    prompt: A launch date depends on unstable supplier times and a new integration. Which plan represents uncertainty honestly?
+    choices:
+      - Use ranges and scenarios, name assumptions, add decision points, and update as evidence arrives
+      - Publish one precise date without assumptions and treat it as guaranteed
+      - Replace every unknown with its most optimistic value
+    answer:
+      - Use ranges and scenarios, name assumptions, add decision points, and update as evidence arrives
+    explanation: Structured ranges and updates expose rather than conceal the uncertain drivers of the forecast.
+    transfer_domains: [public_policy, engineering]
+
+  - id: uncertainty_transfer_001
+    type: transfer
+    concepts:
+      primary: [uncertainty]
+      secondary: [model]
+    difficulty: 3
+    domains: [medicine]
+    prompt: A treatment model gives a 70 percent benefit estimate, but evidence comes from a different population. Which response is best?
+    choices:
+      - Separate outcome variability from uncertainty about whether the model transfers to this patient
+      - Treat 70 percent as a personal guarantee
+      - Ignore population differences because the estimate has two digits
+    answer:
+      - Separate outcome variability from uncertainty about whether the model transfers to this patient
+    explanation: The numerical estimate does not include every uncertainty about model fit, evidence quality, or individual context.
+    transfer_domains: [machine_learning, economics]
+
+  - id: uncertainty_explanation_001
+    type: explanation
+    concepts:
+      primary: [uncertainty]
+    difficulty: 2
+    domains: [scientific_communication]
+    prompt: Explain why adding decimal places to a forecast can increase apparent precision without increasing knowledge.
+    explanation: A strong answer distinguishes numerical display from evidence quality and identifies uncertainty in data, model assumptions, and future conditions.
+    transfer_domains: [finance, journalism]
