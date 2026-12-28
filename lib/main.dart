@@ -5,6 +5,8 @@ import 'core/content/bundled_content_pack_loader.dart';
 import 'core/content/bundled_curriculum_bootstrapper.dart';
 import 'core/router/app_router.dart';
 import 'core/database/database_service.dart';
+import 'l10n/l10n.dart';
+import 'l10n/language.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,10 +25,12 @@ void main() async {
     loader: BundledContentPackLoader(bundle: rootBundle),
   ).ensureInstalled();
 
+  final language = await LanguageController.readPreference();
   runApp(
     ProviderScope(
       overrides: [
         databaseServiceProvider.overrideWithValue(dbService),
+        initialLanguageProvider.overrideWithValue(language),
       ],
       child: const AbstraApp(),
     ),
@@ -39,9 +43,15 @@ class AbstraApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final languages = ref.watch(languagePolicyProvider);
 
     return MaterialApp.router(
-      title: 'Abstra',
+      debugShowCheckedModeBanner: false,
+      onGenerateTitle: (context) => context.l10n.appName,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: languages.supportedLocales,
+      localeListResolutionCallback: languages.resolve,
+      locale: ref.watch(languageProvider).locale,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF6200EE),

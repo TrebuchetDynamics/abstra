@@ -4,6 +4,7 @@ import 'package:ergo/core/models/concept_relationship.dart';
 import 'package:ergo/features/skills/skill_tree_model.dart';
 import 'package:ergo/features/skills/skill_tree_providers.dart';
 import 'package:ergo/features/skills/skill_tree_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,7 +93,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [skillTreeProvider.overrideWith((ref) async => tree)],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();

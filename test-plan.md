@@ -10,7 +10,7 @@ flutter analyze
 flutter test --concurrency=2
 ```
 
-Compare findings by file and diagnostic against this baseline. Allow no new formatting or analysis findings. All three gates must pass for the finished release.
+From phase 2a onward, all three commands must exit 0 on every PR. The phase 1 diagnostics below are historical.
 
 ## Phase 1 baseline
 
@@ -33,6 +33,15 @@ During analysis Flutter added exclusions to `analysis_options.yaml` and resolved
 
 The [technical audit](spec.md#verified-baseline) also examined both packs and exercised the planner, scheduler and calibration logic with fixed inputs. Those probes are separate from the 144 tests.
 
+## Phase 2a interface checks
+
+The [first cleanup commit](https://github.com/TrebuchetDynamics/abstra/commit/b864b1cd57e884904a4442dd012c31b14d9052c4) cleared the three findings. Formatting reported 117 files with 0 changes, analysis found no issues and all 144 baseline tests passed.
+
+- Run the [catalog tests](test/l10n/catalog_test.dart) against both ARBs and both pack manifests. Missing keys, mismatched ICU arguments or unmapped terms fail the suite. The [widget guard](test/l10n/hardcoded_text_test.dart) checks literals including interpolation, accessibility text and indirect messages. It skips generated localization code and five legacy feature directories.
+- Check [System and explicit language choices](test/l10n/language_test.dart), saved preferences, live changes on the same route, accent-insensitive search and a [text-free launch](test/features/splash/splash_screen_test.dart). Repeat with the [preview flag](runbook.md#preview-the-spanish-interface).
+- Check [13 Spanish routes](test/l10n/spanish_layout_test.dart) with disposable fixtures, dark mode, reduced motion, a 360 dp width and 200% text size. This tests layout and controls. Full workout semantics and human review remain later gates.
+- Build a release APK with the preview define deliberately set. Confirm Android advertises only English. On a Spanish device verify English onboarding, library and Settings, with only System and English in the picker. In phase 6 update the release expectations and Android configuration together.
+
 ## Risk-based scenarios
 
 | Existing coverage | Evidence in the suite |
@@ -49,13 +58,13 @@ These are acceptance checks to add or perform. The baseline run does not establi
 
 | Phase | Checks and expected results |
 | --- | --- |
-| 2–5 · Upgrades | Open a disposable schema-8 database with realistic concepts, exercises, mastery, rated and unrated reviews, quiz attempts and answer logs. Upgrade, refresh a pack, close and reopen. Compare original IDs, values and counts. Exercise each subsequent migration and a fresh install. Test failed installs without erasing progress. |
-| 2 · Interface | Match ARB keys, placeholders and plurals. Reject hardcoded user-facing widget literals. Test localized slugs, System locale variants, immediate changes, Android per-app selection, Spanish regions, ambiguous numeric input, accent-insensitive search and image text. |
-| 2 and 6 · Overlays | Verify IDs, English source hashes, label counts, distinct labels and source order. Test localized concept choices, ordering, diagram lookups, pack version changes and identical grading. In phase 6 require full coverage, list all pending reviews and check adapted language exercises. |
+| 2b–5 · Upgrades | Open a disposable schema-8 database with realistic concepts, exercises, mastery, rated and unrated reviews, quiz attempts and answer logs. Upgrade, refresh a pack, close and reopen. Compare original IDs, values and counts. Exercise each subsequent migration and a fresh install. Test failed installs without erasing progress. |
+| 2b · Data safety | Confirm foreign keys are off and remain off. Drop a reviewed exercise and concept in a pack update. Retired records must disappear from practice, search and the library, with mastery and reviews still readable. Switch languages during practice without losing position or progress. |
+| 2b and 6 · Overlays | Start with three concepts and at least one exercise per type. Verify IDs, English source hashes, label counts, distinct labels and source order. Test localized concept choices, ordering, diagram lookups, pack version changes and identical grading. In phase 6 require full coverage, list all pending reviews and check adapted language exercises. |
 | 3 · Selection | With a fixed clock and seed, confirm rising and falling difficulty, 14-day exclusion with fallback, least recent use and domain tie-breaking. Check the weakest exposed concept, a fresh profile, limited choices, deterministic plans and seven Standard rounds. |
 | 3 · Scores | Compare correct answers at 5 seconds and 5 minutes, including typed explanations. Vary confidence on both passes and misses. Mastery must be identical. Compare Brier backfill with new ratings, skipping nulls. A correct 75% rating contributes 0.0625 and a miss contributes 0.5625. Check 19 versus 20 rated answers and multi-concept submissions. |
 | 4 · Workout | Verify 5/7/10 migration, round order and fallback, same-day restart, exactly one save per completed round, no premature reveal, completion and streak behavior. Confirm legacy navigation is gone and old data remains readable. |
-| 5 · Stations | Check thousands of seeds per level, repeatability, level bounds and pass/miss transitions. Verify [estimate tolerances](spec.md#stations), exact positive Hold totals, unseen balanced triples, [claim fixtures](#claim-fixtures) and free retries outside the domain. Validate Audit counts, domains, first errors and sound answers. |
+| 5 · Stations | Test Mexican and Spanish number formats and the retry on ambiguous input. Check thousands of seeds per level, repeatability, level bounds and pass/miss transitions. Verify [estimate tolerances](spec.md#stations), exact positive Hold totals, unseen balanced triples, [claim fixtures](#claim-fixtures) and free retries outside the domain. Validate Audit counts, domains, first errors and sound answers. |
 | 7 · Content | Enforce the [length audit](spec.md#pack-audit) at ≤40% separately per language. Check difficulty additions and concept coverage. Exercise recall text and “I don't know”, every checklist combination, and delayed feedback. Review distractors for meaning and agreement clues. |
 | 8 · Full experience | Exercise onboarding and a complete seven-round workout in each language with networking blocked. Include a mid-workout switch and verify position, saved progress and language consistency. Check ability averages, calibration, station levels and three weakest-concept actions. |
 

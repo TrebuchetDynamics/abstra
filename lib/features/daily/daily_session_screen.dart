@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
+
 import 'daily_session_planner.dart';
 import 'daily_session_providers.dart';
 
@@ -13,10 +15,10 @@ class DailySessionScreen extends ConsumerWidget {
     final plan = ref.watch(dailySessionPlanProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Daily session'),
+        title: Text(context.l10n.dailySession),
         actions: [
           IconButton(
-            tooltip: 'Configure daily session',
+            tooltip: context.l10n.configureSession,
             onPressed: () => context.pushNamed('daily-settings'),
             icon: const Icon(Icons.tune),
           ),
@@ -24,7 +26,7 @@ class DailySessionScreen extends ConsumerWidget {
       ),
       body: plan.when(
         data: (value) => _DailyPlan(plan: value),
-        loading: () => const Center(child: Text('Building today’s session…')),
+        loading: () => Center(child: Text(context.l10n.buildingSession)),
         error: (error, _) => _DailyError(
           onRetry: () => ref.invalidate(dailySessionPlanProvider),
         ),
@@ -51,12 +53,12 @@ class _DailyPlan extends StatelessWidget {
               Icon(Icons.task_alt, size: 48, color: scheme.primary),
               const SizedBox(height: 16),
               Text(
-                'You’re caught up',
+                context.l10n.caughtUp,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Explore a concept to keep building your mental operations library.',
+              Text(
+                context.l10n.caughtUpBody,
                 textAlign: TextAlign.center,
               ),
             ],
@@ -84,7 +86,7 @@ class _DailyPlan extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ABSTRA DAILY',
+                        context.l10n.dailyEyebrow,
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                               color: scheme.primary,
                               fontWeight: FontWeight.w800,
@@ -93,7 +95,7 @@ class _DailyPlan extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Train for transfer',
+                        context.l10n.trainTransfer,
                         style: Theme.of(context)
                             .textTheme
                             .headlineMedium
@@ -108,11 +110,12 @@ class _DailyPlan extends StatelessWidget {
                         runSpacing: 6,
                         children: [
                           Text(
-                            '${plan.items.length} activities',
+                            context.l10n.activities(plan.items.length),
                             style: TextStyle(color: scheme.onPrimaryContainer),
                           ),
                           Text(
-                            'About ${plan.estimatedMinutes} minutes',
+                            context.l10n
+                                .estimatedMinutes(plan.estimatedMinutes),
                             style: TextStyle(color: scheme.onPrimaryContainer),
                           ),
                         ],
@@ -134,7 +137,7 @@ class _DailyPlan extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Today’s route',
+                  context.l10n.dailyRoute,
                   style: Theme.of(context)
                       .textTheme
                       .titleLarge
@@ -150,7 +153,7 @@ class _DailyPlan extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: () => context.pushNamed('daily-practice'),
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('Begin daily session'),
+                  label: Text(context.l10n.beginSession),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                   ),
@@ -180,7 +183,13 @@ class _SummaryChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        _countLabel(kind, count),
+        switch (kind) {
+          DailyActivityKind.newConcept => context.l10n.newConceptCount(count),
+          DailyActivityKind.review => context.l10n.scheduledReviewCount(count),
+          DailyActivityKind.transfer => context.l10n.transferCount(count),
+          DailyActivityKind.contrast => context.l10n.contrastCount(count),
+          DailyActivityKind.synthesis => context.l10n.synthesisCount(count),
+        },
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
     );
@@ -197,8 +206,8 @@ class _ActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final domain = item.exercise.domains.isEmpty
-        ? 'General'
-        : _label(item.exercise.domains.first);
+        ? context.l10n.general
+        : context.l10n.domainLabel(item.exercise.domains.first);
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: Padding(
@@ -208,7 +217,7 @@ class _ActivityCard extends StatelessWidget {
             CircleAvatar(
               backgroundColor: scheme.secondaryContainer,
               foregroundColor: scheme.onSecondaryContainer,
-              child: Text('${index + 1}'),
+              child: Text((index + 1).toString()),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -216,7 +225,13 @@ class _ActivityCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _kindLabel(item.kind),
+                    switch (item.kind) {
+                      DailyActivityKind.newConcept => context.l10n.newConcept,
+                      DailyActivityKind.review => context.l10n.scheduledReview,
+                      DailyActivityKind.transfer => context.l10n.transfer,
+                      DailyActivityKind.contrast => context.l10n.contrast,
+                      DailyActivityKind.synthesis => context.l10n.synthesis,
+                    },
                     style: TextStyle(
                       color: scheme.primary,
                       fontWeight: FontWeight.w700,
@@ -224,7 +239,7 @@ class _ActivityCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '$domain · ${item.concept.name}',
+                    context.l10n.domainWithConcept(domain, item.concept.name),
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ],
@@ -250,39 +265,12 @@ class _DailyError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Today’s session could not be built.'),
+            Text(context.l10n.sessionError),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+            OutlinedButton(onPressed: onRetry, child: Text(context.l10n.retry)),
           ],
         ),
       ),
     );
   }
-}
-
-String _countLabel(DailyActivityKind kind, int count) {
-  final noun = switch (kind) {
-    DailyActivityKind.newConcept => 'new concept',
-    DailyActivityKind.review => 'scheduled review',
-    DailyActivityKind.transfer => 'transfer problem',
-    DailyActivityKind.contrast => 'contrast problem',
-    DailyActivityKind.synthesis => 'synthesis challenge',
-  };
-  return '$count $noun${count == 1 ? '' : 's'}';
-}
-
-String _kindLabel(DailyActivityKind kind) => switch (kind) {
-      DailyActivityKind.newConcept => 'New concept',
-      DailyActivityKind.review => 'Scheduled review',
-      DailyActivityKind.transfer => 'Transfer',
-      DailyActivityKind.contrast => 'Contrast',
-      DailyActivityKind.synthesis => 'Synthesis',
-    };
-
-String _label(String value) {
-  return value
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-      .join(' ');
 }

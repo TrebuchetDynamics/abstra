@@ -1,6 +1,7 @@
 import 'package:ergo/core/models/concept.dart';
 import 'package:ergo/core/repositories/learning_providers.dart';
 import 'package:ergo/features/concepts/concept_library_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +35,11 @@ void main() {
         overrides: [
           conceptsProvider.overrideWith((ref) async => concepts),
         ],
-        child: const MaterialApp(home: ConceptLibraryScreen()),
+        child: const MaterialApp(
+            locale: Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ConceptLibraryScreen()),
       ),
     );
     await tester.pumpAndSettle();

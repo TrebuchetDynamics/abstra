@@ -28,3 +28,11 @@ final practiceSessionControllerProvider = StateNotifierProvider.autoDispose
     },
   );
 });
+
+// Labels come from the concept repository. Selection, ordering and diagrams
+// continue to use the immutable source values in the session controller.
+final practiceChoiceNamesProvider = Provider((ref) {
+  return ref.watch(conceptsProvider).whenData((concepts) => {
+        for (final concept in concepts) concept.id: concept.name,
+      });
+});

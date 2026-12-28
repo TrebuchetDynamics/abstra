@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/models/concept.dart';
-import '../../core/models/concept_relationship.dart';
 import '../../core/models/concept_mastery.dart';
 import '../../core/repositories/learning_providers.dart';
 
@@ -23,7 +23,7 @@ class ConceptPage extends ConsumerWidget {
     final mastery = ref.watch(conceptMasteryProvider(conceptId));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Concept'),
+        title: Text(context.l10n.concept),
       ),
       body: concept.when(
         data: (value) {
@@ -87,14 +87,14 @@ class _ConceptContent extends StatelessWidget {
                         runSpacing: 8,
                         children: [
                           _Pill(
-                            label: 'Level ${concept.difficulty}',
+                            label: context.l10n.level(concept.difficulty),
                             foreground: scheme.onPrimaryContainer,
                             background: scheme.primary.withValues(alpha: 0.12),
                           ),
                           _MasteryPill(mastery: mastery),
                           ...concept.domains.map(
                             (domain) => _Pill(
-                              label: _label(domain),
+                              label: context.l10n.domainLabel(domain),
                               foreground: scheme.onPrimaryContainer,
                               background:
                                   scheme.primary.withValues(alpha: 0.12),
@@ -116,7 +116,7 @@ class _ConceptContent extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        'ONE-LINE HANDLE',
+                        context.l10n.conceptSummary,
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.1,
@@ -139,31 +139,31 @@ class _ConceptContent extends StatelessWidget {
                 _MasteryOverview(mastery: mastery),
                 if (concept.intuition.isNotEmpty)
                   _Section(
-                    label: 'INTUITION',
+                    label: context.l10n.conceptIntuition,
                     icon: Icons.lightbulb_outline_rounded,
                     child: Text(concept.intuition),
                   ),
                 if (concept.canonicalExample.isNotEmpty)
                   _Section(
-                    label: 'CANONICAL EXAMPLE',
+                    label: context.l10n.conceptExample,
                     icon: Icons.place_outlined,
                     child: Text(concept.canonicalExample),
                   ),
                 if (concept.whyItHappens.isNotEmpty)
                   _Section(
-                    label: 'WHY IT HAPPENS',
+                    label: context.l10n.conceptWhy,
                     icon: Icons.settings_suggest_outlined,
                     child: Text(concept.whyItHappens),
                   ),
                 if (concept.commonMistake.isNotEmpty)
                   _Section(
-                    label: 'COMMON MISTAKE',
+                    label: context.l10n.conceptMistake,
                     icon: Icons.warning_amber_rounded,
                     accent: scheme.error,
                     child: Text(concept.commonMistake),
                   ),
                 _Section(
-                  label: 'CONNECTED CONCEPTS',
+                  label: context.l10n.conceptRelated,
                   icon: Icons.account_tree_outlined,
                   child: _ConnectedConcepts(
                     connections: connections,
@@ -172,7 +172,7 @@ class _ConceptContent extends StatelessWidget {
                 ),
                 if (concept.applications.isNotEmpty)
                   _Section(
-                    label: 'APPLICATIONS',
+                    label: context.l10n.conceptApplications,
                     icon: Icons.explore_outlined,
                     child: Wrap(
                       spacing: 8,
@@ -180,7 +180,8 @@ class _ConceptContent extends StatelessWidget {
                       children: concept.applications
                           .map(
                             (application) => Chip(
-                              label: Text(_label(application)),
+                              label:
+                                  Text(context.l10n.domainLabel(application)),
                               avatar: const Icon(
                                 Icons.north_east_rounded,
                                 size: 16,
@@ -199,7 +200,9 @@ class _ConceptContent extends StatelessWidget {
                             pathParameters: {'conceptId': concept.id},
                           ),
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: Text(_practiceLabel(exerciseCount)),
+                  label: Text(exerciseCount == null
+                      ? context.l10n.loadingPractice
+                      : context.l10n.practiceCount(exerciseCount!)),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                   ),
@@ -223,10 +226,10 @@ class _MasteryPill extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final label = mastery.when(
       data: (value) => value == null || value.exposureCount == 0
-          ? 'New concept'
-          : 'Mastery ${value.overallPercentage}%',
-      loading: () => 'Loading mastery',
-      error: (error, _) => 'Mastery unavailable',
+          ? context.l10n.newConcept
+          : context.l10n.masteryScore(value.overallPercentage),
+      loading: () => context.l10n.loadingMastery,
+      error: (error, _) => context.l10n.masteryUnavailable,
     );
     return _Pill(
       label: label,
@@ -249,29 +252,29 @@ class _MasteryOverview extends StatelessWidget {
           return const SizedBox.shrink();
         }
         return _Section(
-          label: 'MASTERY',
+          label: context.l10n.mastery,
           icon: Icons.insights_outlined,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _MasteryDimension(
-                label: 'Recognition',
+                label: context.l10n.recognition,
                 value: value.recognitionScore,
               ),
               _MasteryDimension(
-                label: 'Discrimination',
+                label: context.l10n.discrimination,
                 value: value.discriminationScore,
               ),
               _MasteryDimension(
-                label: 'Application',
+                label: context.l10n.application,
                 value: value.applicationScore,
               ),
               _MasteryDimension(
-                label: 'Transfer',
+                label: context.l10n.transfer,
                 value: value.transferScore,
               ),
               Text(
-                '${value.exposureCount} reviews completed',
+                context.l10n.reviewsCompleted(value.exposureCount),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -296,12 +299,12 @@ class _MasteryDimension extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Semantics(
-        label: '$label mastery, $percentage percent',
+        label: context.l10n.skillMasterySemantics(label, percentage),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '$label $percentage%',
+              context.l10n.masteryBySkill(label, percentage),
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
@@ -331,7 +334,7 @@ class _ConnectedConcepts extends StatelessWidget {
     return connections.when(
       data: (items) {
         if (items.isEmpty) {
-          return const Text('No connected concepts are installed yet.');
+          return Text(context.l10n.noConnections);
         }
         return Column(
           children: [
@@ -342,13 +345,13 @@ class _ConnectedConcepts extends StatelessWidget {
           ],
         );
       },
-      loading: () => const Text('Loading connections…'),
+      loading: () => Text(context.l10n.loadingConnections),
       error: (error, _) => Align(
         alignment: Alignment.centerLeft,
         child: TextButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh_rounded),
-          label: const Text('Try loading connections again'),
+          label: Text(context.l10n.retryConnections),
         ),
       ),
     );
@@ -362,9 +365,13 @@ class _ConnectionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final relation = context.l10n.relationship(
+      connection.relationship.type,
+      outgoing: connection.isOutgoing,
+    );
     return Semantics(
       button: true,
-      label: '${connection.concept.name}, ${_relationshipLabel(connection)}',
+      label: context.l10n.nameAndDetail(connection.concept.name, relation),
       child: Material(
         color: Colors.transparent,
         child: ListTile(
@@ -377,7 +384,7 @@ class _ConnectionTile extends StatelessWidget {
             connection.concept.name,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Text(_relationshipLabel(connection)),
+          subtitle: Text(relation),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => context.pushNamed(
             'concept',
@@ -484,7 +491,7 @@ class _ConceptNotFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('This concept is not installed.'));
+    return Center(child: Text(context.l10n.conceptMissing));
   }
 }
 
@@ -499,40 +506,8 @@ class _ConceptLoadError extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh_rounded),
-        label: const Text('Try loading this concept again'),
+        label: Text(context.l10n.retryConcept),
       ),
     );
   }
-}
-
-String _relationshipLabel(ConnectedConcept connection) {
-  final outgoing = connection.isOutgoing;
-  return switch (connection.relationship.type) {
-    ConceptRelationshipType.requires => outgoing ? 'Requires' : 'Required by',
-    ConceptRelationshipType.relatedTo => 'Related to',
-    ConceptRelationshipType.contrastsWith => 'Contrasts with',
-    ConceptRelationshipType.specialCaseOf =>
-      outgoing ? 'Special case of' : 'Has special case',
-    ConceptRelationshipType.generalizes =>
-      outgoing ? 'Generalizes' : 'Generalized by',
-    ConceptRelationshipType.causes =>
-      outgoing ? 'Can cause' : 'Can be caused by',
-    ConceptRelationshipType.measuredBy => outgoing ? 'Measured by' : 'Measures',
-    ConceptRelationshipType.applicationOf =>
-      outgoing ? 'Application of' : 'Has application',
-    ConceptRelationshipType.oftenConfusedWith => 'Often confused with',
-  };
-}
-
-String _practiceLabel(int? count) {
-  if (count == null) return 'Loading practice';
-  return 'Practice · $count exercise${count == 1 ? '' : 's'}';
-}
-
-String _label(String value) {
-  return value
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-      .join(' ');
 }

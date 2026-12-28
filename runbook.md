@@ -20,6 +20,17 @@ flutter run
 
 Expected signal: Flutter launches the app on the selected target. Startup initializes SQLite and installs bundled curriculum packs before the app UI starts (`lib/main.dart`). A startup failure can prevent the app from opening; the repository does not document an automatic recovery procedure.
 
+## Preview the Spanish interface
+
+`flutter pub get` generates the Dart bindings from both catalogs. Run `flutter gen-l10n` after editing an ARB file.
+
+```sh
+flutter run --debug --dart-define=ABSTRA_SPANISH_PREVIEW=true
+flutter test --concurrency=2 --dart-define=ABSTRA_SPANISH_PREVIEW=true test/l10n test/features/search
+```
+
+Open Settings → Language and select Español. To follow the device again, choose Ajustes → Idioma → Sistema. The preview changes the interface and search labels. Course content and the five legacy features remain in English. Without the flag or outside debug mode, only System and English appear, and both use English until phase 6.
+
 ## Run tests
 
 ```sh

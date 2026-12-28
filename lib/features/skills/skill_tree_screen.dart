@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
+
 import 'skill_tree_model.dart';
 import 'skill_tree_providers.dart';
 
@@ -20,8 +22,8 @@ class _SkillTreeScreenState extends ConsumerState<SkillTreeScreen> {
     final tree = ref.watch(skillTreeProvider);
     return Scaffold(
       appBar: AppBar(
-        title:
-            const Text('Skills', style: TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(context.l10n.skills,
+            style: const TextStyle(fontWeight: FontWeight.w700)),
       ),
       body: tree.when(
         data: (value) => _SkillTreeContent(
@@ -32,14 +34,14 @@ class _SkillTreeScreenState extends ConsumerState<SkillTreeScreen> {
         loading: () => Center(
           child: Semantics(
             liveRegion: true,
-            child: const Text('Building your skill tree…'),
+            child: Text(context.l10n.skillsLoading),
           ),
         ),
         error: (error, _) => Center(
           child: OutlinedButton.icon(
             onPressed: () => ref.invalidate(skillTreeProvider),
             icon: const Icon(Icons.refresh),
-            label: const Text('Try loading skills again'),
+            label: Text(context.l10n.retrySkills),
           ),
         ),
       ),
@@ -75,7 +77,7 @@ class _SkillTreeContent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'SKILL TREE',
+                    context.l10n.skillTree,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: Theme.of(context).colorScheme.primary,
                           fontWeight: FontWeight.w800,
@@ -84,7 +86,7 @@ class _SkillTreeContent extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    'A recommended path through the concept graph',
+                    context.l10n.skillPath,
                     style: Theme.of(context)
                         .textTheme
                         .headlineSmall
@@ -92,7 +94,7 @@ class _SkillTreeContent extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Prerequisite links shape progression; related concepts remain free to explore in the knowledge graph.',
+                    context.l10n.skillPathBody,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -111,17 +113,18 @@ class _SkillTreeContent extends StatelessWidget {
                       Expanded(
                         child: DropdownButton<String?>(
                           value: selectedDomain,
+                          itemHeight: null,
                           isExpanded: true,
-                          hint: const Text('All domains'),
+                          hint: Text(context.l10n.allDomains),
                           items: [
-                            const DropdownMenuItem<String?>(
+                            DropdownMenuItem<String?>(
                               value: null,
-                              child: Text('All domains'),
+                              child: Text(context.l10n.allDomains),
                             ),
                             ...source.domains.map(
                               (domain) => DropdownMenuItem<String?>(
                                 value: domain,
-                                child: Text(_humanize(domain)),
+                                child: Text(context.l10n.domainLabel(domain)),
                               ),
                             ),
                           ],
@@ -165,7 +168,8 @@ class _ProgressCard extends StatelessWidget {
     final progress =
         tree.nodes.isEmpty ? 0.0 : tree.masteredCount / tree.nodes.length;
     return Semantics(
-      label: '${tree.masteredCount} of ${tree.nodes.length} skills mastered',
+      label: context.l10n
+          .skillProgressSemantics(tree.masteredCount, tree.nodes.length),
       child: Card(
         margin: EdgeInsets.zero,
         color: Theme.of(context).colorScheme.primaryContainer,
@@ -178,7 +182,8 @@ class _ProgressCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      '${tree.masteredCount} of ${tree.nodes.length} mastered',
+                      context.l10n
+                          .skillProgress(tree.masteredCount, tree.nodes.length),
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
@@ -204,8 +209,9 @@ class _RecommendationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final action =
-        node.status == SkillProgressStatus.due ? 'Review now' : 'Open skill';
+    final action = node.status == SkillProgressStatus.due
+        ? context.l10n.reviewNow
+        : context.l10n.openSkill;
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -221,7 +227,7 @@ class _RecommendationCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Recommended next',
+                    context.l10n.recommendedNext,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: Theme.of(context).colorScheme.primary,
                           fontWeight: FontWeight.w800,
@@ -236,7 +242,7 @@ class _RecommendationCard extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w900),
                   ),
                   const SizedBox(height: 4),
-                  Text(_recommendationReason(node.status)),
+                  Text(_recommendationReason(context, node.status)),
                 ],
               ),
             ),
@@ -268,7 +274,7 @@ class _SkillLevel extends StatelessWidget {
     return Column(
       children: [
         Text(
-          'STAGE ${level.index + 1}',
+          context.l10n.stage(level.index + 1),
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w900,
                 letterSpacing: 1,
@@ -315,10 +321,10 @@ class _SkillCard extends StatelessWidget {
       SkillProgressStatus.available => scheme.surfaceContainer,
       SkillProgressStatus.locked => scheme.surfaceContainerHighest,
     };
-    final status = _nodeStatus(node, tree);
+    final status = _nodeStatus(context, node, tree);
     return Semantics(
       button: true,
-      label: '${node.concept.name}, $status',
+      label: context.l10n.nameAndDetail(node.concept.name, status),
       child: Card(
         margin: EdgeInsets.zero,
         color: background,
@@ -365,8 +371,9 @@ class _SkillCard extends StatelessWidget {
                         LinearProgressIndicator(
                           value: node.mastery!.overallScore,
                           minHeight: 6,
-                          semanticsLabel: 'Overall mastery',
-                          semanticsValue: '${node.mastery!.overallPercentage}%',
+                          semanticsLabel: context.l10n.overallMastery,
+                          semanticsValue: context.l10n
+                              .percent(node.mastery!.overallPercentage),
                         ),
                       ],
                     ],
@@ -399,10 +406,10 @@ class _LevelConnector extends StatelessWidget {
 class _EmptySkills extends StatelessWidget {
   const _EmptySkills();
   @override
-  Widget build(BuildContext context) => const Center(
+  Widget build(BuildContext context) => Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text('Install a concept pack to build your skill tree.'),
+          padding: const EdgeInsets.all(24),
+          child: Text(context.l10n.skillsEmpty),
         ),
       );
 }
@@ -410,33 +417,34 @@ class _EmptySkills extends StatelessWidget {
 class _NoDomainSkills extends StatelessWidget {
   const _NoDomainSkills();
   @override
-  Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.all(24),
-        child:
-            Text('No skills match this domain.', textAlign: TextAlign.center),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(context.l10n.noDomainSkills, textAlign: TextAlign.center),
       );
 }
 
-String _nodeStatus(SkillTreeNode node, SkillTreeData tree) {
+String _nodeStatus(
+    BuildContext context, SkillTreeNode node, SkillTreeData tree) {
   return switch (node.status) {
-    SkillProgressStatus.mastered => 'Mastered',
-    SkillProgressStatus.due => 'Review due',
-    SkillProgressStatus.learning => 'Learning',
-    SkillProgressStatus.available => 'Ready to learn',
-    SkillProgressStatus.locked =>
-      'Needs ${node.prerequisiteIds.map((id) => tree.node(id).concept.name).join(', ')}',
+    SkillProgressStatus.mastered => context.l10n.mastered,
+    SkillProgressStatus.due => context.l10n.reviewDue,
+    SkillProgressStatus.learning => context.l10n.learning,
+    SkillProgressStatus.available => context.l10n.readyToLearn,
+    SkillProgressStatus.locked => context.l10n.needsPrerequisites(node
+        .prerequisiteIds
+        .map((id) => tree.node(id).concept.name)
+        .join(', ')),
   };
 }
 
-String _recommendationReason(SkillProgressStatus status) => switch (status) {
-      SkillProgressStatus.due =>
-        'Review due — retrieve it now before the memory weakens.',
-      SkillProgressStatus.learning =>
-        'Keep building this skill while the structure is active.',
-      SkillProgressStatus.available =>
-        'Its prerequisites are ready, so this is a strong next step.',
-      SkillProgressStatus.mastered => 'This skill is mastered.',
-      SkillProgressStatus.locked => 'Complete its prerequisites first.',
+String _recommendationReason(
+        BuildContext context, SkillProgressStatus status) =>
+    switch (status) {
+      SkillProgressStatus.due => context.l10n.recommendDue,
+      SkillProgressStatus.learning => context.l10n.recommendLearning,
+      SkillProgressStatus.available => context.l10n.recommendReady,
+      SkillProgressStatus.mastered => context.l10n.recommendMastered,
+      SkillProgressStatus.locked => context.l10n.recommendLocked,
     };
 
 IconData _statusIcon(SkillProgressStatus status) => switch (status) {
@@ -446,9 +454,3 @@ IconData _statusIcon(SkillProgressStatus status) => switch (status) {
       SkillProgressStatus.available => Icons.play_circle_outline,
       SkillProgressStatus.locked => Icons.lock_outline,
     };
-
-String _humanize(String value) => value
-    .split('_')
-    .where((part) => part.isNotEmpty)
-    .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-    .join(' ');

@@ -28,10 +28,20 @@ class UniversalSearchEngine {
     required List<Concept> concepts,
     required List<ConceptRelationship> relationships,
     required List<Exercise> exercises,
+    String? Function(String slug)? termLabel,
+    String Function(ExerciseType type)? exerciseLabel,
     int limit = 30,
   }) {
     final normalizedQuery = _normalize(query);
     if (normalizedQuery.isEmpty || limit <= 0) return const [];
+
+    Iterable<String> keywords(Iterable<String> slugs) sync* {
+      for (final slug in slugs) {
+        yield slug;
+        final translated = termLabel?.call(slug);
+        if (translated != null) yield translated;
+      }
+    }
 
     final conceptById = {for (final concept in concepts) concept.id: concept};
     final directConceptIds = <String>{};
@@ -48,9 +58,9 @@ class UniversalSearchEngine {
           concept.canonicalExample,
           concept.whyItHappens,
           concept.commonMistake,
-          ...concept.domains,
-          ...concept.applications,
-          ...concept.tags,
+          ...keywords(concept.domains),
+          ...keywords(concept.applications),
+          ...keywords(concept.tags),
         ].join(' '),
       );
       if (score == 0) continue;
@@ -107,9 +117,10 @@ class UniversalSearchEngine {
         body: [
           exercise.id,
           exercise.type.storageValue,
+          if (exerciseLabel != null) exerciseLabel(exercise.type),
           linkedNames,
-          ...exercise.domains,
-          ...exercise.transferDomains,
+          ...keywords(exercise.domains),
+          ...keywords(exercise.transferDomains),
         ].join(' '),
       );
       if (score == 0 && linkedConceptIds.any(directConceptIds.contains)) {
@@ -150,9 +161,16 @@ int _matchScore(String query, {required String title, required String body}) {
 }
 
 String _normalize(String value) {
+  // Fold both composed and decomposed accents without splitting a word.
   return value
       .toLowerCase()
-      .replaceAll(RegExp(r'[_\-]+'), ' ')
+      .replaceAll(RegExp(r'[\u0300-\u036f]'), '')
+      .replaceAll('á', 'a')
+      .replaceAll('é', 'e')
+      .replaceAll('í', 'i')
+      .replaceAll('ó', 'o')
+      .replaceAll(RegExp('[úü]'), 'u')
+      .replaceAll('ñ', 'n')
       .replaceAll(RegExp(r'[^a-z0-9% ]'), ' ')
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();

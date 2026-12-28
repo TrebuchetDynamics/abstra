@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/models/concept_relationship.dart';
 import 'knowledge_graph_model.dart';
 import 'knowledge_graph_providers.dart';
@@ -41,20 +42,20 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
     final graph = ref.watch(knowledgeGraphProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Knowledge graph',
-            style: TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(context.l10n.knowledgeGraph,
+            style: const TextStyle(fontWeight: FontWeight.w700)),
       ),
       body: graph.when(
         data: (value) => _content(context, value),
         loading: () => Center(
           child: Semantics(
-              liveRegion: true, child: const Text('Loading knowledge graph…')),
+              liveRegion: true, child: Text(context.l10n.graphLoading)),
         ),
         error: (error, _) => Center(
           child: OutlinedButton.icon(
             onPressed: () => ref.invalidate(knowledgeGraphProvider),
             icon: const Icon(Icons.refresh),
-            label: const Text('Try loading graph again'),
+            label: Text(context.l10n.retryGraph),
           ),
         ),
       ),
@@ -66,106 +67,72 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'KNOWLEDGE GRAPH',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
-                    ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                _countLabel(graph),
-                key: const Key('graph-count'),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 12),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    ChoiceChip(
-                      label: const Text('All'),
-                      selected: _status == null,
-                      onSelected: (_) => setState(() => _status = null),
-                    ),
-                    const SizedBox(width: 8),
-                    ...KnowledgeNodeStatus.values.map(
-                      (status) => Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(_filterLabel(status)),
-                          selected: _status == status,
-                          onSelected: (_) => setState(() => _status = status),
-                        ),
+        ConstrainedBox(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.5),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _displayOptions(context, source),
+                const SizedBox(height: 10),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      ChoiceChip(
+                        label: Text(context.l10n.all),
+                        selected: _status == null,
+                        onSelected: (_) => setState(() => _status = null),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButton<String?>(
-                      value: _domain,
-                      isExpanded: true,
-                      hint: const Text('All domains'),
-                      items: [
-                        const DropdownMenuItem<String?>(
-                            value: null, child: Text('All domains')),
-                        ...source.domains.map(
-                          (domain) => DropdownMenuItem<String?>(
-                            value: domain,
-                            child: Text(_label(domain)),
+                      const SizedBox(width: 8),
+                      ...KnowledgeNodeStatus.values.map(
+                        (status) => Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(_filterLabel(context, status)),
+                            selected: _status == status,
+                            onSelected: (_) => setState(() => _status = status),
                           ),
                         ),
-                      ],
-                      onChanged: (value) => setState(() => _domain = value),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  SegmentedButton<_GraphMode>(
-                    segments: const [
-                      ButtonSegment(
-                        value: _GraphMode.graph,
-                        icon: Icon(Icons.hub_outlined),
-                        label: Text('Graph'),
-                      ),
-                      ButtonSegment(
-                        value: _GraphMode.list,
-                        icon: Icon(Icons.view_list_outlined),
-                        label: Text('List'),
                       ),
                     ],
-                    selected: {_mode},
-                    onSelectionChanged: (selection) =>
-                        setState(() => _mode = selection.first),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  context.l10n.graphEyebrow,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
+                      ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.graphCount(
+                      graph.nodes.length, graph.relationships.length),
+                  key: const Key('graph-count'),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                if (source.relationships.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 6,
+                    children: source.relationships
+                        .map((relationship) => relationship.type)
+                        .toSet()
+                        .map((type) => _EdgeLegend(type: type))
+                        .toList(growable: false),
                   ),
                 ],
-              ),
-              if (source.relationships.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 6,
-                  children: source.relationships
-                      .map((relationship) => relationship.type)
-                      .toSet()
-                      .map((type) => _EdgeLegend(type: type))
-                      .toList(growable: false),
-                ),
               ],
-            ],
+            ),
           ),
         ),
         Expanded(
@@ -183,6 +150,57 @@ class _KnowledgeGraphScreenState extends ConsumerState<KnowledgeGraphScreen> {
         ),
       ],
     );
+  }
+
+  Widget _displayOptions(BuildContext context, KnowledgeGraphData source) {
+    final compact = MediaQuery.sizeOf(context).width < 540 ||
+        MediaQuery.textScalerOf(context).scale(16) > 20;
+    final domain = DropdownButton<String?>(
+      value: _domain,
+      itemHeight: null,
+      isExpanded: true,
+      hint: Text(context.l10n.allDomains),
+      items: [
+        DropdownMenuItem<String?>(
+            value: null, child: Text(context.l10n.allDomains)),
+        ...source.domains.map(
+          (domain) => DropdownMenuItem<String?>(
+            value: domain,
+            child: Text(context.l10n.domainLabel(domain)),
+          ),
+        ),
+      ],
+      onChanged: (value) => setState(() => _domain = value),
+    );
+    final mode = SegmentedButton<_GraphMode>(
+      showSelectedIcon: false,
+      segments: [
+        ButtonSegment(
+          value: _GraphMode.graph,
+          icon: compact ? null : const Icon(Icons.hub_outlined),
+          label: Text(context.l10n.graph),
+        ),
+        ButtonSegment(
+          value: _GraphMode.list,
+          icon: compact ? null : const Icon(Icons.view_list_outlined),
+          label: Text(context.l10n.list),
+        ),
+      ],
+      selected: {_mode},
+      onSelectionChanged: (selection) =>
+          setState(() => _mode = selection.first),
+    );
+    return compact
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            mode,
+            const SizedBox(height: 8),
+            domain,
+          ])
+        : Row(children: [
+            Expanded(child: domain),
+            const SizedBox(width: 12),
+            mode,
+          ]);
   }
 }
 
@@ -203,7 +221,8 @@ class _InteractiveKnowledgeGraph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final layout = _GraphLayout.create(graph.nodes);
+    final layout =
+        _GraphLayout.create(graph.nodes, MediaQuery.textScalerOf(context));
     return Stack(
       children: [
         Positioned.fill(
@@ -221,7 +240,7 @@ class _InteractiveKnowledgeGraph extends StatelessWidget {
                   Positioned.fill(
                     child: CustomPaint(
                       painter: _EdgePainter(
-                        positions: layout.positions,
+                        layout: layout,
                         relationships: graph.relationships,
                         fallback: Theme.of(context).colorScheme.outline,
                       ),
@@ -231,8 +250,8 @@ class _InteractiveKnowledgeGraph extends StatelessWidget {
                     (node) => Positioned(
                       left: layout.positions[node.concept.id]!.dx,
                       top: layout.positions[node.concept.id]!.dy,
-                      width: _GraphLayout.nodeWidth,
-                      height: _GraphLayout.nodeHeight,
+                      width: layout.nodeSize.width,
+                      height: layout.nodeSize.height,
                       child: _GraphNodeCard(node: node),
                     ),
                   ),
@@ -251,16 +270,16 @@ class _InteractiveKnowledgeGraph extends StatelessWidget {
             child: Column(
               children: [
                 IconButton(
-                    tooltip: 'Zoom in',
+                    tooltip: context.l10n.zoomIn,
                     onPressed: onZoomIn,
                     icon: const Icon(Icons.add)),
                 IconButton(
-                  tooltip: 'Reset view',
+                  tooltip: context.l10n.resetView,
                   onPressed: onReset,
                   icon: const Icon(Icons.center_focus_strong),
                 ),
                 IconButton(
-                    tooltip: 'Zoom out',
+                    tooltip: context.l10n.zoomOut,
                     onPressed: onZoomOut,
                     icon: const Icon(Icons.remove)),
               ],
@@ -286,10 +305,12 @@ class _GraphNodeCard extends StatelessWidget {
       KnowledgeNodeStatus.due => scheme.errorContainer,
     };
     final mastery = node.mastery?.overallPercentage;
-    final status = _statusLabel(node.status);
+    final status = _statusLabel(context, node.status);
     return Semantics(
       button: true,
-      label: '${node.concept.name}, $status${node.isLocked ? ', locked' : ''}',
+      label: node.isLocked
+          ? context.l10n.lockedNode(node.concept.name, status)
+          : context.l10n.nameAndDetail(node.concept.name, status),
       child: Material(
         color: background,
         borderRadius: BorderRadius.circular(20),
@@ -308,16 +329,18 @@ class _GraphNodeCard extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        mastery == null ? status : '$status · $mastery%',
+                        mastery == null
+                            ? status
+                            : context.l10n.statusAndMastery(status, mastery),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                     if (node.isLocked)
-                      const Tooltip(
-                        message: 'Prerequisite not yet learned',
-                        child: Icon(Icons.lock_outline, size: 18),
+                      Tooltip(
+                        message: context.l10n.prerequisiteNotLearned,
+                        child: const Icon(Icons.lock_outline, size: 18),
                       ),
                   ],
                 ),
@@ -354,11 +377,7 @@ class _KnowledgeGraphList extends StatelessWidget {
       itemBuilder: (context, index) {
         final node = graph.nodes[index];
         final mastery = node.mastery?.overallPercentage;
-        final metadata = [
-          _statusLabel(node.status),
-          if (mastery != null) '$mastery% mastery',
-          if (node.isLocked) 'Prerequisite needed',
-        ].join(' · ');
+        final status = _statusLabel(context, node.status);
         return Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
@@ -367,7 +386,16 @@ class _KnowledgeGraphList extends StatelessWidget {
             leading: Icon(_statusIcon(node.status)),
             title: Text(node.concept.name,
                 style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text('$metadata\n${node.concept.summary}'),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(mastery == null
+                    ? status
+                    : context.l10n.statusAndMastery(status, mastery)),
+                if (node.isLocked) Text(context.l10n.prerequisiteNeeded),
+                Text(node.concept.summary),
+              ],
+            ),
             isThreeLine: true,
             trailing: node.isLocked
                 ? const Icon(Icons.lock_outline)
@@ -395,7 +423,9 @@ class _EdgeLegend extends StatelessWidget {
             height: 3,
             color: _edgeColor(type, Theme.of(context).colorScheme)),
         const SizedBox(width: 5),
-        Text(type.storageValue, style: Theme.of(context).textTheme.labelSmall),
+        Flexible(
+            child: Text(context.l10n.relationship(type),
+                style: Theme.of(context).textTheme.labelSmall)),
       ],
     );
   }
@@ -405,27 +435,30 @@ class _EmptyGraph extends StatelessWidget {
   const _EmptyGraph();
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Text('No concepts match these filters.',
-            textAlign: TextAlign.center),
+        padding: const EdgeInsets.all(24),
+        child: Text(context.l10n.graphEmpty, textAlign: TextAlign.center),
       ),
     );
   }
 }
 
 class _GraphLayout {
-  static const nodeWidth = 200.0;
-  static const nodeHeight = 124.0;
+  final Size nodeSize;
   static const horizontalGap = 100.0;
   static const verticalGap = 80.0;
   static const inset = 60.0;
   final Size size;
   final Map<String, Offset> positions;
-  const _GraphLayout({required this.size, required this.positions});
+  const _GraphLayout(
+      {required this.size, required this.positions, required this.nodeSize});
 
-  factory _GraphLayout.create(List<KnowledgeGraphNode> nodes) {
+  factory _GraphLayout.create(
+      List<KnowledgeGraphNode> nodes, TextScaler scaler) {
+    final scale = math.max(1.0, scaler.scale(16) / 16);
+    final nodeWidth = 200.0 * math.min(1.5, scale);
+    final nodeHeight = 124.0 * scale;
     final columns = math.min(3, math.max(1, math.sqrt(nodes.length).ceil()));
     final rows = (nodes.length / columns).ceil();
     final positions = <String, Offset>{};
@@ -438,6 +471,7 @@ class _GraphLayout {
       );
     }
     return _GraphLayout(
+      nodeSize: Size(nodeWidth, nodeHeight),
       size: Size(
         inset * 2 + columns * nodeWidth + (columns - 1) * horizontalGap,
         inset * 2 + rows * nodeHeight + math.max(0, rows - 1) * verticalGap,
@@ -448,24 +482,22 @@ class _GraphLayout {
 }
 
 class _EdgePainter extends CustomPainter {
-  final Map<String, Offset> positions;
+  final _GraphLayout layout;
   final List<ConceptRelationship> relationships;
   final Color fallback;
   const _EdgePainter(
-      {required this.positions,
+      {required this.layout,
       required this.relationships,
       required this.fallback});
 
   @override
   void paint(Canvas canvas, Size size) {
     for (final relationship in relationships) {
-      final from = positions[relationship.sourceConceptId];
-      final to = positions[relationship.targetConceptId];
+      final from = layout.positions[relationship.sourceConceptId];
+      final to = layout.positions[relationship.targetConceptId];
       if (from == null || to == null) continue;
-      final source = from +
-          const Offset(_GraphLayout.nodeWidth / 2, _GraphLayout.nodeHeight / 2);
-      final target = to +
-          const Offset(_GraphLayout.nodeWidth / 2, _GraphLayout.nodeHeight / 2);
+      final source = layout.nodeSize.center(from);
+      final target = layout.nodeSize.center(to);
       canvas.drawLine(
         source,
         target,
@@ -479,7 +511,7 @@ class _EdgePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EdgePainter oldDelegate) {
-    return oldDelegate.positions != positions ||
+    return oldDelegate.layout != layout ||
         oldDelegate.relationships != relationships ||
         oldDelegate.fallback != fallback;
   }
@@ -505,23 +537,19 @@ Color _edgeColorRaw(ConceptRelationshipType type, Color fallback) =>
       _ => fallback,
     };
 
-String _countLabel(KnowledgeGraphData graph) {
-  final concepts = graph.nodes.length == 1 ? 'concept' : 'concepts';
-  final edges = graph.relationships.length == 1 ? 'connection' : 'connections';
-  return '${graph.nodes.length} $concepts · ${graph.relationships.length} $edges';
-}
-
-String _filterLabel(KnowledgeNodeStatus status) => switch (status) {
-      KnowledgeNodeStatus.unseen => 'Unseen',
-      KnowledgeNodeStatus.learning => 'Learning',
-      KnowledgeNodeStatus.mastered => 'Mastered',
-      KnowledgeNodeStatus.due => 'Due',
+String _filterLabel(BuildContext context, KnowledgeNodeStatus status) =>
+    switch (status) {
+      KnowledgeNodeStatus.unseen => context.l10n.unseen,
+      KnowledgeNodeStatus.learning => context.l10n.learning,
+      KnowledgeNodeStatus.mastered => context.l10n.mastered,
+      KnowledgeNodeStatus.due => context.l10n.due,
     };
-String _statusLabel(KnowledgeNodeStatus status) => switch (status) {
-      KnowledgeNodeStatus.unseen => 'Not seen',
-      KnowledgeNodeStatus.learning => 'Learning',
-      KnowledgeNodeStatus.mastered => 'Mastered',
-      KnowledgeNodeStatus.due => 'Review due',
+String _statusLabel(BuildContext context, KnowledgeNodeStatus status) =>
+    switch (status) {
+      KnowledgeNodeStatus.unseen => context.l10n.notSeen,
+      KnowledgeNodeStatus.learning => context.l10n.learning,
+      KnowledgeNodeStatus.mastered => context.l10n.mastered,
+      KnowledgeNodeStatus.due => context.l10n.reviewDue,
     };
 IconData _statusIcon(KnowledgeNodeStatus status) => switch (status) {
       KnowledgeNodeStatus.unseen => Icons.radio_button_unchecked,
@@ -529,8 +557,3 @@ IconData _statusIcon(KnowledgeNodeStatus status) => switch (status) {
       KnowledgeNodeStatus.mastered => Icons.check_circle_outline,
       KnowledgeNodeStatus.due => Icons.schedule,
     };
-String _label(String value) => value
-    .split('_')
-    .where((part) => part.isNotEmpty)
-    .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-    .join(' ');

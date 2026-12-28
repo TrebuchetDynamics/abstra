@@ -11,6 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
   
   # UI & Routing
   go_router: ^12.1.1
@@ -39,6 +42,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  analyzer: ^7.6.0
   flutter_lints: ^3.0.1
   build_runner: ^2.5.4
   riverpod_generator: ^2.3.9
@@ -46,6 +50,7 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.3
   
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/audio/
@@ -53,8 +58,6 @@ flutter:
     - assets/packs/core-reasoning/exercises/
     - assets/packs/controlled-language/
     - assets/packs/controlled-language/exercises/
-    - assets/images/app-logo.png
-    - assets/images/home-screen.png
 
   fonts:
     - family: Inter

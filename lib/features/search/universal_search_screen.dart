@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
+
 import 'universal_search_engine.dart';
 import 'universal_search_providers.dart';
 
@@ -27,9 +29,9 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Search',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        title: Text(
+          context.l10n.search,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: SafeArea(
@@ -47,12 +49,12 @@ class _UniversalSearchScreenState extends ConsumerState<UniversalSearchScreen> {
                     textInputAction: TextInputAction.search,
                     onChanged: (value) => setState(() => _query = value.trim()),
                     decoration: InputDecoration(
-                      hintText: 'Search concepts, patterns, or scenarios',
+                      hintText: context.l10n.searchHint,
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: _query.isEmpty
                           ? null
                           : IconButton(
-                              tooltip: 'Clear search',
+                              tooltip: context.l10n.clearSearch,
                               onPressed: () {
                                 _controller.clear();
                                 setState(() => _query = '');
@@ -83,21 +85,21 @@ class _SearchBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (query.isEmpty) {
-      return const _SearchMessage(
+      return _SearchMessage(
         icon: Icons.manage_search_outlined,
-        title: 'Search your offline library',
-        detail:
-            'Find concepts, connected ideas, and practice scenarios without an internet connection.',
+        title: context.l10n.searchTitle,
+        detail: context.l10n.searchBody,
       );
     }
 
-    final results = ref.watch(universalSearchProvider(query));
+    final request = (query: query, labels: context.l10n);
+    final results = ref.watch(universalSearchProvider(request));
     return results.when(
       data: (items) => items.isEmpty
           ? _SearchMessage(
               icon: Icons.search_off_outlined,
-              title: 'No matches for “$query”',
-              detail: 'Try a concept name, domain, or phrase from a scenario.',
+              title: context.l10n.noMatches(query),
+              detail: context.l10n.searchAdvice,
             )
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -108,7 +110,7 @@ class _SearchBody extends ConsumerWidget {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      '${items.length} result${items.length == 1 ? '' : 's'}',
+                      context.l10n.searchResults(items.length),
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                   );
@@ -119,14 +121,14 @@ class _SearchBody extends ConsumerWidget {
       loading: () => Center(
         child: Semantics(
           liveRegion: true,
-          child: const Text('Searching offline library…'),
+          child: Text(context.l10n.searching),
         ),
       ),
       error: (error, _) => Center(
         child: OutlinedButton.icon(
-          onPressed: () => ref.invalidate(universalSearchProvider(query)),
+          onPressed: () => ref.invalidate(universalSearchProvider(request)),
           icon: const Icon(Icons.refresh),
-          label: const Text('Try search again'),
+          label: Text(context.l10n.retrySearch),
         ),
       ),
     );
@@ -143,14 +145,15 @@ class _SearchResultCard extends StatelessWidget {
     final exercise = result.exercise;
     final title = exercise?.prompt ?? result.concept.name;
     final typeLabel = switch (result.kind) {
-      UniversalSearchResultKind.concept => 'Concept',
-      UniversalSearchResultKind.relatedConcept => 'Related concept',
+      UniversalSearchResultKind.concept => context.l10n.concept,
+      UniversalSearchResultKind.relatedConcept => context.l10n.relatedConcept,
       UniversalSearchResultKind.exercise =>
-        'Exercise · ${_label(exercise!.type.storageValue)}',
+        context.l10n.exerciseResult(context.l10n.exerciseLabel(exercise!.type)),
     };
     final detail = exercise == null
         ? result.concept.summary
-        : '${result.concept.name} · ${exercise.domains.map(_label).join(', ')}';
+        : context.l10n.nameWithDomain(result.concept.name,
+            exercise.domains.map(context.l10n.domainLabel).join(', '));
     final icon = switch (result.kind) {
       UniversalSearchResultKind.concept => Icons.lightbulb_outline,
       UniversalSearchResultKind.relatedConcept => Icons.account_tree_outlined,
@@ -159,7 +162,7 @@ class _SearchResultCard extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '$typeLabel, $title',
+      label: context.l10n.nameAndDetail(typeLabel, title),
       child: Card(
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
@@ -239,7 +242,7 @@ class _SearchMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -261,12 +264,4 @@ class _SearchMessage extends StatelessWidget {
       ),
     );
   }
-}
-
-String _label(String value) {
-  return value
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-      .join(' ');
 }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'daily_session_planner.dart';
 import 'daily_session_providers.dart';
 
+import '../../l10n/l10n.dart';
+
 class DailySessionSettingsScreen extends ConsumerStatefulWidget {
   const DailySessionSettingsScreen({super.key});
 
@@ -28,9 +30,14 @@ class _DailySessionSettingsScreenState
       ref.invalidate(dailySessionPlanProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Daily session updated')),
+        SnackBar(content: Text(context.l10n.sessionUpdated)),
       );
       if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.sessionSaveError)),
+      );
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -41,11 +48,11 @@ class _DailySessionSettingsScreenState
     final savedConfig = ref.watch(dailySessionConfigProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Daily session settings'),
+        title: Text(context.l10n.sessionSettings),
         actions: [
           TextButton(
             onPressed: _saving ? null : _save,
-            child: Text(_saving ? 'Saving…' : 'Save'),
+            child: Text(_saving ? context.l10n.saving : context.l10n.save),
           ),
           const SizedBox(width: 8),
         ],
@@ -63,14 +70,14 @@ class _DailySessionSettingsScreenState
         loading: () => Center(
           child: Semantics(
             liveRegion: true,
-            child: const Text('Loading daily session settings…'),
+            child: Text(context.l10n.loadingSettings),
           ),
         ),
         error: (error, _) => Center(
           child: OutlinedButton.icon(
             onPressed: () => ref.invalidate(dailySessionConfigProvider),
             icon: const Icon(Icons.refresh),
-            label: const Text('Try again'),
+            label: Text(context.l10n.retry),
           ),
         ),
       ),
@@ -100,7 +107,7 @@ class _SettingsEditor extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Build a session you can finish',
+                context.l10n.sessionEditorTitle,
                 style: Theme.of(context)
                     .textTheme
                     .headlineSmall
@@ -108,7 +115,7 @@ class _SettingsEditor extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Choose the mix. Abstra will adapt when a requested activity is unavailable.',
+                context.l10n.sessionEditorBody,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -116,8 +123,8 @@ class _SettingsEditor extends StatelessWidget {
               const SizedBox(height: 16),
               Semantics(
                 liveRegion: true,
-                label:
-                    '${config.activityCount} activities, about ${config.estimatedMinutes} minutes',
+                label: context.l10n.sessionSummary(
+                    config.activityCount, config.estimatedMinutes),
                 child: Card(
                   color: Theme.of(context).colorScheme.primaryContainer,
                   margin: EdgeInsets.zero,
@@ -133,13 +140,14 @@ class _SettingsEditor extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${config.activityCount} activities',
+                                context.l10n.activities(config.activityCount),
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleLarge
                                     ?.copyWith(fontWeight: FontWeight.w900),
                               ),
-                              Text('About ${config.estimatedMinutes} minutes'),
+                              Text(context.l10n
+                                  .estimatedMinutes(config.estimatedMinutes)),
                             ],
                           ),
                         ),
@@ -151,8 +159,8 @@ class _SettingsEditor extends StatelessWidget {
               const SizedBox(height: 16),
               _CountSetting(
                 id: 'newConcepts',
-                title: 'New concepts',
-                description: 'Introduce unfamiliar mental models.',
+                title: context.l10n.newConcepts,
+                description: context.l10n.newConceptsBody,
                 value: config.newConcepts,
                 maximum: 10,
                 onChanged: (value) =>
@@ -160,8 +168,8 @@ class _SettingsEditor extends StatelessWidget {
               ),
               _CountSetting(
                 id: 'reviews',
-                title: 'Scheduled reviews',
-                description: 'Strengthen concepts that are due.',
+                title: context.l10n.scheduledReviews,
+                description: context.l10n.scheduledReviewsBody,
                 value: config.reviews,
                 maximum: 20,
                 onChanged: (value) =>
@@ -169,8 +177,8 @@ class _SettingsEditor extends StatelessWidget {
               ),
               _CountSetting(
                 id: 'transfer',
-                title: 'Transfer problems',
-                description: 'Recognize a structure in a different domain.',
+                title: context.l10n.transferProblems,
+                description: context.l10n.transferBody,
                 value: config.transfer,
                 maximum: 10,
                 onChanged: (value) =>
@@ -178,8 +186,8 @@ class _SettingsEditor extends StatelessWidget {
               ),
               _CountSetting(
                 id: 'contrast',
-                title: 'Contrast problems',
-                description: 'Distinguish concepts that are easy to confuse.',
+                title: context.l10n.contrastProblems,
+                description: context.l10n.contrastBody,
                 value: config.contrast,
                 maximum: 10,
                 onChanged: (value) =>
@@ -187,8 +195,8 @@ class _SettingsEditor extends StatelessWidget {
               ),
               _CountSetting(
                 id: 'synthesis',
-                title: 'Synthesis challenges',
-                description: 'Combine several abstractions in one scenario.',
+                title: context.l10n.synthesisChallenges,
+                description: context.l10n.synthesisBody,
                 value: config.synthesis,
                 maximum: 5,
                 onChanged: (value) =>
@@ -198,7 +206,7 @@ class _SettingsEditor extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onRestoreDefaults,
                 icon: const Icon(Icons.restart_alt),
-                label: const Text('Restore default mix'),
+                label: Text(context.l10n.restoreSession),
               ),
             ],
           ),
@@ -227,53 +235,63 @@ class _CountSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 3),
+        Text(
+          description,
+          style:
+              TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+      ],
+    );
+    final controls = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: context.l10n.decreaseCount(title),
+          onPressed: value == 0 ? null : () => onChanged(value - 1),
+          icon: const Icon(Icons.remove),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 32),
+          child: Text(
+            value.toString(),
+            key: Key('daily-setting-$id-value'),
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(fontWeight: FontWeight.w900),
+          ),
+        ),
+        IconButton(
+          tooltip: context.l10n.increaseCount(title),
+          onPressed: value == maximum ? null : () => onChanged(value + 1),
+          icon: const Icon(Icons.add),
+        ),
+      ],
+    );
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 3),
-                  Text(
-                    description,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        child: LayoutBuilder(builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          if (width < 24 * MediaQuery.textScalerOf(context).scale(16)) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [details, const SizedBox(height: 8), controls],
+            );
+          }
+          return Row(children: [
+            Expanded(child: details),
             const SizedBox(width: 8),
-            IconButton(
-              tooltip: 'Decrease $title',
-              onPressed: value == 0 ? null : () => onChanged(value - 1),
-              icon: const Icon(Icons.remove),
-            ),
-            SizedBox(
-              width: 32,
-              child: Text(
-                value.toString(),
-                key: Key('daily-setting-$id-value'),
-                textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w900),
-              ),
-            ),
-            IconButton(
-              tooltip: 'Increase $title',
-              onPressed: value == maximum ? null : () => onChanged(value + 1),
-              icon: const Icon(Icons.add),
-            ),
-          ],
-        ),
+            controls,
+          ]);
+        }),
       ),
     );
   }

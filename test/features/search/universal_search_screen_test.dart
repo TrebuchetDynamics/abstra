@@ -4,6 +4,7 @@ import 'package:ergo/core/models/exercise.dart';
 import 'package:ergo/features/search/universal_search_engine.dart';
 import 'package:ergo/features/search/universal_search_providers.dart';
 import 'package:ergo/features/search/universal_search_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,10 +86,15 @@ void main() {
       ProviderScope(
         overrides: [
           universalSearchProvider.overrideWith(
-            (ref, query) async => query == 'regression' ? results : const [],
+            (ref, request) async =>
+                request.query == 'regression' ? results : const [],
           ),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();

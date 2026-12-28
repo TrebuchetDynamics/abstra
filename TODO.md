@@ -1,27 +1,33 @@
 # Abstra roadmap
 
-The [bilingual mental gym](PRD.md) is the active objective. Use one branch and one PR per phase, run the [three gates](test-plan.md#every-pull-request) and stop for review. Never push to `main` or merge your own PR. Report UI states in text only.
+The [bilingual mental gym](PRD.md) is the active objective. Use separate branches and PRs for 2a and 2b, one per phase otherwise. Run the [three gates](test-plan.md#every-pull-request) and stop for review. Never push to `main` or merge your own PR. Report UI states in text only.
 
 ## Phase 1 — Baseline
 
 - [x] **ABSTRA-001** Record the owner's acceptance of the concept-learning and content-pack baseline at `8939b72`. Resolve [BLK-20261005-002](BLOCKERS.md#blk-20261005-002--confirm-the-active-product-objective-and-dirty-feature-baseline). Leave BLK-20261005-001 open and `AGENTS.md` untouched.
 - [x] Verify the [eight findings and content counts](spec.md#verified-baseline). Record [test, format and analysis results](test-plan.md#phase-1-baseline), including existing failures.
-- [ ] Review the baseline PR before beginning phase 2.
+- [x] Review and merge [PR #1](https://github.com/TrebuchetDynamics/abstra/pull/1) before beginning phase 2.
 
-## Next after review
+## Phase 2a — Clean baseline and interface
 
-### Phase 2 — Language foundation
+- [x] Clear the formatting difference and both analyzer findings. Require exit 0 on all three gates.
+- [x] Add paired ARBs, `gen-l10n`, localized labels and the [widget text check](test/l10n/hardcoded_text_test.dart). Supply every new interface message in both languages.
+- [x] Persist language changes, fold accents and case in search, and keep Spanish [debug-only](runbook.md#preview-the-spanish-interface). Release builds and Android list only English as a supported language.
+- [x] Replace the old splash with a text-free mark and credit dev-Aatif and the MIT license in About.
+- [ ] Review and merge the interface PR before opening 2b.
 
-- [ ] Add `gen-l10n`, paired English and Spanish ARBs, localized labels and a check for hardcoded user-facing text. Include errors, semantics, date and chart labels, native resources and image text. All new interface text needs both languages from this phase onward.
-- [ ] Support immediate System, English and Español changes, Android per-app languages, regional numeric input and accent-insensitive search. Keep Spanish debug-only through phase 5.
-- [ ] Migrate a populated schema-8 fixture without losing progress. Load versioned, hashed translation overlays using the same source IDs and choice identities. Test pack upgrades, language changes, localized display and stable grading.
+## Phase 2b — Translation overlays and data safety
+
+- [ ] Verify with a test that SQLite foreign keys are disabled. Leave them disabled. Retire removed pack items, hide them from practice, search and the library, and keep mastery and history readable.
+- [ ] Migrate a populated schema-8 fixture. Add versioned, hashed overlays and localized repositories using the same source IDs and choice identities. Prove the format with three concepts and at least one exercise of each type. Defer bulk translation to phase 6.
+- [ ] Test a pack refresh that drops a reviewed exercise and a language switch during practice. Reopen the database and check that grading and progress are intact.
 
 ## Later phases in order
 
 - [ ] **3. Real training.** Rank by mastery and history, enforce the 14-day preference and first-day rules, and test deterministic seven-round planning. Remove speed and confidence effects on mastery. Migrate existing rated reviews to Brier scores and test the 20-answer threshold.
-- [ ] **4. The gym.** Open on Today. Add four-tab navigation, 5/7/10 sizes, preference migration, immediate round saves, same-day resume, a finite finish and completion-based streaks. Hide legacy quiz and store entry points while preserving their code and data.
-- [ ] **5. Stations.** Add Estimate, Hold, Find the rule, Break the claim and Audit in that order. Include individual practice, level changes, dedicated drill records, seeded tests and an authored Audit pack with at least 40 items.
-- [ ] **6. Spanish content.** Write `docs/glossary-es.md` first, then translate concepts and exercises in batches of about 50. Adapt Controlled Language, include Audit, validate every overlay and list pending reviews in the PR. Enable Spanish at 100% coverage. From here on, ship content changes in both languages.
+- [ ] **4. The gym.** Open on Today. Add four-tab navigation, 5/7/10 sizes, preference migration, immediate round saves, same-day resume, a finite finish and completion-based streaks. Remove all routes and entry points to quiz, storefront, history, home and category. Preserve their code and data.
+- [ ] **5. Stations.** Add Estimate, Hold, Find the rule, Break the claim and Audit in that order. Parse and format numbers by region, asking again on ambiguous input. Include individual practice, level changes, dedicated drill records, seeded tests and an authored Audit pack with at least 40 items.
+- [ ] **6. Spanish content.** Write `docs/glossary-es.md` first, then translate concepts and exercises in batches of about 50. Adapt Controlled Language, include Audit, validate every overlay and list pending reviews in the PR. Enable Spanish at 100% coverage and add `es` to Android’s `locales_config.xml`. From here on, ship content changes in both languages.
 - [ ] **7. Heavier weight.** Improve distractors and explanations, enforce the 40% length limit per language, add 60+ level-4 and 30+ level-5 exercises across 30+ concepts, and test specific checklists and `recall_first`.
 - [ ] **8. Progress and polish.** Lead with abilities, calibration, levels and three trainable weak concepts. Finish onboarding, offline and bilingual workout tests, TalkBack and layout checks. Verify human review of all Spanish items. Update the README, PRD, spec, test plan and release notes.
 

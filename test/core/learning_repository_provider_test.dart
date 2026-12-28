@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:ergo/core/content/bundled_content_pack_loader.dart';
 import 'package:ergo/core/content/bundled_curriculum_bootstrapper.dart';
 import 'package:ergo/core/database/database_service.dart';
@@ -7,6 +9,7 @@ import 'package:ergo/features/daily/daily_session_planner.dart';
 import 'package:ergo/features/daily/daily_session_providers.dart';
 import 'package:ergo/features/search/universal_search_engine.dart';
 import 'package:ergo/features/search/universal_search_providers.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -58,7 +61,10 @@ void main() {
     );
     final dailyPlan = await container.read(dailySessionPlanProvider.future);
     final searchResults = await container.read(
-      universalSearchProvider('probability').future,
+      universalSearchProvider((
+        query: 'probability',
+        labels: lookupAppLocalizations(const Locale('en')),
+      )).future,
     );
 
     expect(
@@ -71,6 +77,18 @@ void main() {
       searchResults.any(
         (result) => result.kind == UniversalSearchResultKind.exercise,
       ),
+      isTrue,
+    );
+    final spanishResults = await container.read(
+      universalSearchProvider((
+        query: 'LOGICA',
+        labels: lookupAppLocalizations(const Locale('es')),
+      )).future,
+    );
+    expect(
+      spanishResults.any((result) =>
+          result.kind == UniversalSearchResultKind.concept &&
+          result.concept.id == 'logic'),
       isTrue,
     );
     expect(dailyPlan.count(DailyActivityKind.newConcept), 3);

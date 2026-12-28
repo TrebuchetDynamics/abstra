@@ -7,9 +7,20 @@ import 'package:ergo/core/repositories/learning_providers.dart';
 import 'package:ergo/features/practice/practice_providers.dart';
 import 'package:ergo/features/practice/practice_screen.dart';
 import 'package:ergo/features/practice/practice_session_controller.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+const _conceptNames = {
+  'base_rates': 'Base Rates',
+  'selection_bias': 'Selection Bias',
+  'regression_to_mean': 'Regression to the Mean',
+  'opportunity_cost': 'Opportunity Cost',
+  'confounder': 'Confounder',
+  'collider': 'Collider',
+  'mediator': 'Mediator',
+};
 
 void main() {
   testWidgets('asks for confidence before revealing explanatory feedback',
@@ -33,6 +44,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -44,6 +57,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'base_rates'),
         ),
       ),
@@ -86,6 +102,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -97,6 +115,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'abstraction'),
         ),
       ),
@@ -160,6 +181,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -171,6 +194,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'regression_to_mean'),
         ),
       ),
@@ -179,7 +205,7 @@ void main() {
 
     expect(find.text('Select up to 3 concepts'), findsOneWidget);
     expect(find.text('0 selected'), findsOneWidget);
-    await tester.tap(find.text('Regression To Mean'));
+    await tester.tap(find.text('Regression to the Mean'));
     await tester.pump();
     await tester.tap(find.text('Selection Bias'));
     await tester.pump();
@@ -217,6 +243,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -228,6 +256,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'regression_to_mean'),
         ),
       ),
@@ -283,6 +314,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -294,6 +327,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'abstraction'),
         ),
       ),
@@ -352,6 +388,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -363,6 +401,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'mediator'),
         ),
       ),
@@ -415,6 +456,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider
+              .overrideWithValue(const AsyncData(_conceptNames)),
           exercisesForConceptProvider.overrideWith(
             (ref, id) async => [exercise],
           ),
@@ -426,6 +469,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PracticeScreen(conceptId: 'mediator'),
         ),
       ),

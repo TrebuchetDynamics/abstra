@@ -7,7 +7,9 @@ import 'package:ergo/core/models/review_response.dart';
 import 'package:ergo/features/daily/daily_practice_screen.dart';
 import 'package:ergo/features/daily/daily_session_planner.dart';
 import 'package:ergo/features/daily/daily_session_providers.dart';
+import 'package:ergo/features/practice/practice_providers.dart';
 import 'package:ergo/features/practice/practice_session_controller.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +42,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          practiceChoiceNamesProvider.overrideWithValue(const AsyncData({})),
           dailySessionPlanProvider.overrideWith((ref) async => plan),
           dailyPracticeSessionControllerProvider.overrideWith(
             (ref) => PracticeSessionController(
@@ -48,7 +51,11 @@ void main() {
             ),
           ),
         ],
-        child: const MaterialApp(home: DailyPracticeScreen()),
+        child: const MaterialApp(
+            locale: Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: DailyPracticeScreen()),
       ),
     );
     await tester.pumpAndSettle();

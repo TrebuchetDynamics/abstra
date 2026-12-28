@@ -4,6 +4,7 @@ import 'package:ergo/core/models/concept_relationship.dart';
 import 'package:ergo/features/graph/knowledge_graph_model.dart';
 import 'package:ergo/features/graph/knowledge_graph_providers.dart';
 import 'package:ergo/features/graph/knowledge_graph_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,7 +91,11 @@ void main() {
         overrides: [
           knowledgeGraphProvider.overrideWith((ref) async => graph),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();
@@ -101,7 +106,7 @@ void main() {
     expect(find.byTooltip('Zoom in'), findsOneWidget);
     expect(find.byTooltip('Zoom out'), findsOneWidget);
     expect(find.byTooltip('Reset view'), findsOneWidget);
-    expect(find.text('REQUIRES'), findsOneWidget);
+    expect(find.text('Requires'), findsOneWidget);
 
     await tester.tap(find.text('Due'));
     await tester.pump();

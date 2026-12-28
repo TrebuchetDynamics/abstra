@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/models/exercise.dart';
 import '../../core/repositories/learning_providers.dart';
 import 'practice_providers.dart';
@@ -19,9 +20,9 @@ class PracticeScreen extends ConsumerWidget {
     final exercises = ref.watch(exercisesForConceptProvider(conceptId));
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Practice',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        title: Text(
+          context.l10n.practice,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: exercises.when(
@@ -35,7 +36,7 @@ class PracticeScreen extends ConsumerWidget {
         loading: () => Center(
           child: Semantics(
             liveRegion: true,
-            child: const Text('Loading practice…'),
+            child: Text(context.l10n.practiceLoading),
           ),
         ),
         error: (error, _) => _PracticeLoadError(
@@ -64,31 +65,41 @@ class _ActivePractice extends ConsumerWidget {
   }
 }
 
-class PracticeSessionView extends StatelessWidget {
+class PracticeSessionView extends ConsumerWidget {
   final PracticeSessionState state;
   final PracticeSessionController controller;
   final VoidCallback onDone;
-  final String doneLabel;
+  final String? doneLabel;
 
   const PracticeSessionView({
     super.key,
     required this.state,
     required this.controller,
     required this.onDone,
-    this.doneLabel = 'Back to concept',
+    this.doneLabel,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (state.completed) {
       return _SessionComplete(
         state: state,
         onDone: onDone,
-        doneLabel: doneLabel,
+        doneLabel: doneLabel ?? context.l10n.backToConcept,
       );
     }
 
     final exercise = state.currentExercise;
+    final names = ref.watch(practiceChoiceNamesProvider);
+    if (names.hasError) {
+      return _PracticeLoadError(
+          onRetry: () => ref.invalidate(conceptsProvider));
+    }
+    if (!names.hasValue) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    String display(String source) =>
+        names.requireValue[source] ?? context.l10n.choiceLabel(source);
     return Column(
       children: [
         _ProgressHeader(state: state),
@@ -113,21 +124,23 @@ class PracticeSessionView extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     if (exercise.allowsMultipleSelections) ...[
-                      Row(
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        spacing: 12,
+                        runSpacing: 6,
                         children: [
-                          Expanded(
-                            child: Text(
-                              'Select up to ${exercise.maximumSelections} concepts',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleSmall
-                                  ?.copyWith(fontWeight: FontWeight.w800),
-                            ),
+                          Text(
+                            context.l10n.selectUpTo(exercise.maximumSelections),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(fontWeight: FontWeight.w800),
                           ),
                           Semantics(
                             liveRegion: true,
                             child: Text(
-                              '${state.selectedChoices.length} selected',
+                              context.l10n
+                                  .selectedCount(state.selectedChoices.length),
                               style: Theme.of(context).textTheme.labelLarge,
                             ),
                           ),
@@ -137,7 +150,7 @@ class PracticeSessionView extends StatelessWidget {
                     ],
                     if (exercise.showsCausalStructures) ...[
                       Text(
-                        'Choose the causal structure',
+                        context.l10n.chooseCausal,
                         style: Theme.of(context)
                             .textTheme
                             .titleSmall
@@ -171,7 +184,7 @@ class PracticeSessionView extends StatelessWidget {
                         (choice) => Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: _AnswerChoice(
-                            choice: choice,
+                            choice: display(choice),
                             selected: state.isChoiceSelected(choice),
                             answerRevealed: state.answerRevealed,
                             correct: exercise.answers.contains(choice),
@@ -190,7 +203,7 @@ class PracticeSessionView extends StatelessWidget {
                       ),
                     const SizedBox(height: 14),
                     Text(
-                      'How confident are you?',
+                      context.l10n.confidenceQuestion,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
@@ -202,7 +215,8 @@ class PracticeSessionView extends StatelessWidget {
                       children: const [0.25, 0.50, 0.75, 0.95]
                           .map(
                             (confidence) => ChoiceChip(
-                              label: Text('${(confidence * 100).round()}%'),
+                              label: Text(context.l10n
+                                  .percent((confidence * 100).round())),
                               selected: state.confidence == confidence,
                               onSelected: state.answerRevealed
                                   ? null
@@ -254,7 +268,7 @@ class PracticeSessionView extends StatelessWidget {
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size.fromHeight(52),
                             ),
-                            child: const Text('Not yet'),
+                            child: Text(context.l10n.notYet),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -277,7 +291,7 @@ class PracticeSessionView extends StatelessWidget {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Text('Yes, it fits'),
+                                : Text(context.l10n.matches),
                           ),
                         ),
                       ],
@@ -303,11 +317,11 @@ class PracticeSessionView extends StatelessWidget {
                                 state.answerRevealed
                                     ? state.currentIndex ==
                                             state.exercises.length - 1
-                                        ? 'Finish session'
-                                        : 'Next question'
+                                        ? context.l10n.finishSession
+                                        : context.l10n.nextQuestion
                                     : exercise.requiresSelfAssessment
-                                        ? 'Compare response'
-                                        : 'Check answer',
+                                        ? context.l10n.compareResponse
+                                        : context.l10n.checkAnswer,
                               ),
                       ),
                     ),
@@ -327,8 +341,8 @@ class PracticeSessionView extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your review could not be saved. Try again.'),
+        SnackBar(
+          content: Text(context.l10n.saveReviewError),
         ),
       );
     }
@@ -344,8 +358,8 @@ class PracticeSessionView extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Your self-assessment could not be saved. Try again.'),
+        SnackBar(
+          content: Text(context.l10n.saveAssessmentError),
         ),
       );
     }
@@ -368,7 +382,8 @@ class _ProgressHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Question ${state.currentIndex + 1} of ${state.exercises.length}',
+                context.l10n.questionNumber(
+                    state.currentIndex + 1, state.exercises.length),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
@@ -376,7 +391,7 @@ class _ProgressHeader extends StatelessWidget {
                 value: (state.currentIndex + 1) / state.exercises.length,
                 minHeight: 6,
                 borderRadius: BorderRadius.circular(10),
-                semanticsLabel: 'Practice progress',
+                semanticsLabel: context.l10n.practiceProgress,
               ),
             ],
           ),
@@ -399,14 +414,14 @@ class _ExerciseHeader extends StatelessWidget {
       children: [
         Chip(
           avatar: const Icon(Icons.psychology_alt_outlined, size: 17),
-          label: Text(_label(exercise.type.storageValue)),
+          label: Text(context.l10n.exerciseLabel(exercise.type)),
         ),
         if (exercise.domains.isNotEmpty)
           Chip(
             avatar: const Icon(Icons.public_outlined, size: 17),
-            label: Text(_label(exercise.domains.first)),
+            label: Text(context.l10n.domainLabel(exercise.domains.first)),
           ),
-        Chip(label: Text('Level ${exercise.difficulty}')),
+        Chip(label: Text(context.l10n.level(exercise.difficulty))),
       ],
     );
   }
@@ -423,9 +438,9 @@ class _GraphCompletionPrompt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = missingKind.replaceAll('_', ' ');
+    final label = context.l10n.missingGraphItem(missingKind);
     return Semantics(
-      label: 'Incomplete graph. Missing $missingKind. $template',
+      label: context.l10n.graphMissingSemantics(label, template),
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -439,13 +454,13 @@ class _GraphCompletionPrompt extends StatelessWidget {
                 children: [
                   const Icon(Icons.account_tree_outlined),
                   Text(
-                    'Complete the graph',
+                    context.l10n.completeGraph,
                     style: Theme.of(context)
                         .textTheme
                         .titleMedium
                         ?.copyWith(fontWeight: FontWeight.w800),
                   ),
-                  Chip(label: Text('Missing $label')),
+                  Chip(label: Text(label)),
                 ],
               ),
               const SizedBox(height: 18),
@@ -485,7 +500,7 @@ class _OrderingInteraction extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Arrange from first to last',
+          context.l10n.arrangeInOrder,
           style: Theme.of(context)
               .textTheme
               .titleSmall
@@ -503,12 +518,12 @@ class _OrderingInteraction extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 17,
-                    child: Text('${index + 1}'),
+                    child: Text((index + 1).toString()),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      _label(item),
+                      item,
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -517,10 +532,10 @@ class _OrderingInteraction extends StatelessWidget {
                     children: [
                       IconButton(
                         constraints: const BoxConstraints(
-                          minWidth: 44,
-                          minHeight: 44,
+                          minWidth: 48,
+                          minHeight: 48,
                         ),
-                        tooltip: 'Move $item up',
+                        tooltip: context.l10n.moveUp(item),
                         onPressed: enabled && index > 0
                             ? () => onMove(item, -1)
                             : null,
@@ -528,10 +543,10 @@ class _OrderingInteraction extends StatelessWidget {
                       ),
                       IconButton(
                         constraints: const BoxConstraints(
-                          minWidth: 44,
-                          minHeight: 44,
+                          minWidth: 48,
+                          minHeight: 48,
                         ),
-                        tooltip: 'Move $item down',
+                        tooltip: context.l10n.moveDown(item),
                         onPressed: enabled && index < items.length - 1
                             ? () => onMove(item, 1)
                             : null,
@@ -565,10 +580,10 @@ class _FreeResponseInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final generation = exercise.type == ExerciseType.generation;
-    final label = generation ? 'Write your example' : 'Write your explanation';
-    final hint = generation
-        ? 'Describe the structure in your own words…'
-        : 'Explain the mechanism in your own words…';
+    final label =
+        generation ? context.l10n.writeExample : context.l10n.writeExplanation;
+    final hint =
+        generation ? context.l10n.exampleHint : context.l10n.explanationHint;
     return TextFormField(
       key: const Key('free-response-field'),
       initialValue: response,
@@ -581,7 +596,8 @@ class _FreeResponseInput extends StatelessWidget {
         labelText: label,
         alignLabelWithHint: true,
         hintText: hint,
-        helperText: 'Your response stays on this device.',
+        helperMaxLines: 3,
+        helperText: context.l10n.responsePrivate,
         border: const OutlineInputBorder(),
       ),
     );
@@ -601,10 +617,10 @@ class _SelfAssessmentPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final pending = state.wasCorrect == null;
     final title = pending
-        ? 'Reflection guide'
+        ? context.l10n.reflectionGuide
         : state.wasCorrect!
-            ? 'Self-assessed: matched'
-            : 'Self-assessed: needs work';
+            ? context.l10n.assessmentMatch
+            : context.l10n.assessmentNeedsWork;
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       liveRegion: true,
@@ -642,7 +658,7 @@ class _SelfAssessmentPanel extends StatelessWidget {
             if (pending) ...[
               const SizedBox(height: 14),
               Text(
-                'Look for',
+                context.l10n.lookFor,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: scheme.onSecondaryContainer,
                       fontWeight: FontWeight.w800,
@@ -651,7 +667,7 @@ class _SelfAssessmentPanel extends StatelessWidget {
               const SizedBox(height: 5),
               Text(
                 explanation.isEmpty
-                    ? 'Check whether your response clearly applies the concept to the prompt.'
+                    ? context.l10n.reflectionPrompt
                     : explanation,
                 style: TextStyle(
                   color: scheme.onSecondaryContainer,
@@ -660,7 +676,7 @@ class _SelfAssessmentPanel extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                'Did your response demonstrate the pattern?',
+                context.l10n.reflectionQuestion,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       color: scheme.onSecondaryContainer,
                       fontWeight: FontWeight.w800,
@@ -670,8 +686,8 @@ class _SelfAssessmentPanel extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 state.wasCorrect!
-                    ? 'You found the relevant structure. Keep varying the domain to strengthen transfer.'
-                    : 'That honest judgment helps the scheduler revisit this concept with another angle.',
+                    ? context.l10n.reflectionSuccess
+                    : context.l10n.reflectionRetry,
                 style: TextStyle(
                   color: scheme.onSecondaryContainer,
                   height: 1.45,
@@ -738,6 +754,11 @@ class _AnswerChoice extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
+      value: showCorrect
+          ? context.l10n.correctChoice
+          : showIncorrect
+              ? context.l10n.chosenIncorrect
+              : null,
       child: OutlinedButton(
         onPressed: enabled ? onPressed : null,
         style: OutlinedButton.styleFrom(
@@ -756,7 +777,7 @@ class _AnswerChoice extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _label(choice),
+                    choice,
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   if (supportingText case final diagram?) ...[
@@ -815,12 +836,14 @@ class _FeedbackPanel extends StatelessWidget {
                   color: foreground,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  correct ? 'Correct' : 'Not quite',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: foreground,
-                        fontWeight: FontWeight.w800,
-                      ),
+                Expanded(
+                  child: Text(
+                    correct ? context.l10n.correct : context.l10n.incorrect,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: foreground,
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
                 ),
               ],
             ),
@@ -861,14 +884,15 @@ class _SessionComplete extends StatelessWidget {
               const Icon(Icons.auto_awesome_rounded, size: 64),
               const SizedBox(height: 20),
               Text(
-                'Session complete',
+                context.l10n.sessionComplete,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
               ),
               const SizedBox(height: 12),
               Text(
-                '${state.correctCount} of ${state.exercises.length} correct',
+                context.l10n
+                    .correctTotal(state.correctCount, state.exercises.length),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 24),
@@ -889,11 +913,11 @@ class _NoPracticeAvailable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(32),
         child: Text(
-          'No interactive exercises are available for this concept yet.',
+          context.l10n.practiceEmpty,
           textAlign: TextAlign.center,
         ),
       ),
@@ -912,16 +936,8 @@ class _PracticeLoadError extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh_rounded),
-        label: const Text('Try loading practice again'),
+        label: Text(context.l10n.retryPractice),
       ),
     );
   }
-}
-
-String _label(String value) {
-  return value
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-      .join(' ');
 }

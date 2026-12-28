@@ -44,6 +44,25 @@ void main() {
     answers: const ['regression_to_mean'],
   );
 
+  test('search folds case and both forms of Spanish accents', () {
+    const concept = Concept(
+      id: 'sample',
+      name: 'Lógica',
+      domains: ['language'],
+      difficulty: 1,
+      summary: 'Señal de ambigüedad',
+    );
+    for (final query in ['logica', 'LO\u0301GICA', 'SeNaL', 'AMBIGUEDAD']) {
+      final results = const UniversalSearchEngine().search(
+        query: query,
+        concepts: const [concept],
+        relationships: const [],
+        exercises: const [],
+      );
+      expect(results.single.concept, concept, reason: query);
+    }
+  });
+
   test('returns direct concepts, graph neighbors, and associated exercises',
       () {
     final results = const UniversalSearchEngine().search(

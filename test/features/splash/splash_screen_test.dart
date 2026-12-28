@@ -1,4 +1,6 @@
+import 'package:ergo/core/ui/abstra_mark.dart';
 import 'package:ergo/features/splash/splash_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -47,7 +49,15 @@ void main() {
       );
       addTearDown(router.dispose);
 
-      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pumpWidget(MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router));
+      expect(find.byType(AbstraMark), findsOneWidget);
+      expect(find.byType(Text), findsNothing);
+      expect(find.byType(Image), findsNothing);
+      expect(find.bySemanticsLabel('Abstra'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
       await tester.pump();
 
