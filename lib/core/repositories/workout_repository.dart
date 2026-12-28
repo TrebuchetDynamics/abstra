@@ -125,7 +125,9 @@ class WorkoutRepository {
         if (alternate &&
             puzzle is Estimate &&
             last != null &&
-            last.startsWith('${puzzle.kind.name}:')) continue;
+            last.startsWith('${puzzle.kind.name}:')) {
+          continue;
+        }
         return candidate;
       }
       return fresh ?? seed;
