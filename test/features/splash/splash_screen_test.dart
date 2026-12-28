@@ -14,9 +14,9 @@ void main() {
       route: 'onboarding',
     ),
     (
-      name: 'stored true navigates to home',
+      name: 'stored true navigates to today',
       read: () async => true,
-      route: 'home',
+      route: 'today',
     ),
     (
       name: 'stored false navigates to onboarding',
@@ -35,9 +35,9 @@ void main() {
             ),
           ),
           GoRoute(
-            path: '/home',
-            name: 'home',
-            builder: (_, __) => const Scaffold(body: Text('Home destination')),
+            path: '/',
+            name: 'today',
+            builder: (_, __) => const Scaffold(body: Text('Today destination')),
           ),
           GoRoute(
             path: '/onboarding',
@@ -58,12 +58,12 @@ void main() {
       expect(find.byType(Text), findsNothing);
       expect(find.byType(Image), findsNothing);
       expect(find.bySemanticsLabel('Abstra'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
       await tester.pump();
 
       expect(
           find.text(
-              '${testCase.route == 'home' ? 'Home' : 'Onboarding'} destination'),
+              '${testCase.route == 'today' ? 'Today' : 'Onboarding'} destination'),
           findsOneWidget);
       expect(tester.takeException(), isNull);
     });

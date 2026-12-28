@@ -58,7 +58,13 @@ class AboutScreen extends StatelessWidget {
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: strings.appName,
-                  applicationIcon: const AbstraMark(size: 48),
+                  applicationIcon: const ColoredBox(
+                    color: AbstraMark.background,
+                    child: Padding(
+                      padding: EdgeInsets.all(10),
+                      child: AbstraMark(size: 48),
+                    ),
+                  ),
                 ),
               ),
               _Link(title: strings.aboutAuthor, url: _author),
@@ -77,11 +83,6 @@ class AboutScreen extends StatelessWidget {
                 title: strings.aboutIssues,
                 subtitle: strings.aboutIssuesDetail,
                 url: '$_repository/issues/new',
-              ),
-              _Link(
-                title: strings.aboutPacks,
-                subtitle: strings.aboutPacksDetail,
-                url: '$_author/ergo-db',
               ),
             ],
           ),

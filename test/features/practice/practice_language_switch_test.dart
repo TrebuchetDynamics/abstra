@@ -7,6 +7,7 @@ import 'package:ergo/core/models/exercise.dart';
 import 'package:ergo/core/repositories/learning_providers.dart';
 import 'package:ergo/core/router/app_router.dart';
 import 'package:ergo/features/daily/daily_session_providers.dart';
+import 'package:ergo/features/daily/daily_practice_screen.dart';
 import 'package:ergo/features/practice/practice_screen.dart';
 import 'package:ergo/l10n/l10n.dart';
 import 'package:ergo/l10n/language.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -42,6 +44,17 @@ void main() {
       {AppLanguage language = AppLanguage.english, bool debug = true}) async {
     await database.installContentPack(overlaySample(core, types));
     container = ProviderContainer(overrides: [
+      // The archived screen has no production route. Keep the regression
+      // against its original plan and session providers in an isolated router.
+      if (route == '/daily/practice')
+        appRouterProvider.overrideWith((_) => GoRouter(
+                initialLocation: route,
+                routes: [
+                  GoRoute(
+                      path: route,
+                      builder: (_, __) => const DailyPracticeScreen())
+                ])),
+
       databaseServiceProvider.overrideWithValue(database),
       languagePolicyProvider
           .overrideWithValue(LanguagePolicy(debug: debug, preview: true)),

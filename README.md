@@ -1,103 +1,40 @@
-# Ergo 🧠
+# Abstra
 
-A scalable, offline-first mobile learning application built with Flutter.
+Abstra is an offline mental gym for Android. A workout has seven rounds, with no countdown. You estimate quantities, keep a running total in your head, challenge a claim and test a hidden rule. The app waits for your answer before explaining it.
 
-**Learn anything, anywhere — no internet required.**
+## Playing
 
----
+On your first visit, tap **Start**. On later visits, **Today** shows a barbell with your current station levels. Start a workout, resume one you left, or practice a single station. Difficulty starts at level 2, rises quickly until your first miss and then follows your recent answers. Extra workouts change your levels and count once per day for your streak.
 
-## ✨ Features
+**Library** contains the existing offline concept course. **Progress** starts with your four station levels. **Settings** controls language, vibration and optional result sounds. You can read the full license offline in About.
 
-- **Quiz Engine** — Multiple-choice quizzes with 3 difficulty modes (Plot Armor, Almost Him, Canon Event) and 3 speed modes (Snail, Crunch Time, Panic)
-- **Offline-First** — All data stored locally in SQLite. Internet only needed to download new quiz packs
-- **DLC Store** — Browse and download quiz packs from a growing catalog
-- **Analytics** — Activity heatmap, performance trends, category breakdowns, and streak tracking
-- **Audio Feedback** — Sound effects for correct/incorrect answers, streaks, and level-ups
-- **Onboarding** — Interactive first-launch walkthrough explaining quiz modes, analytics, and the DLC store
-- **Dark Mode** — Follows system theme automatically
+Abstra uses no AI, accounts or tracking. Progress stays in the local SQLite database. The previous quiz modes, pack store and daily-session screens are no longer in navigation. Existing progress is retained.
 
-## 📦 Tech Stack
+## Running locally
 
-| Component | Technology |
-|---|---|
-| Framework | Flutter |
-| State Management | Riverpod |
-| Database | SQLite (sqflite) |
-| Routing | GoRouter |
-| Charts | FL Chart + Heatmap Calendar |
-| Typography | Google Fonts (Inter) |
+Use Flutter with a compatible Dart SDK and an Android device or emulator. The app uses Riverpod, sqflite, GoRouter and bundled Inter fonts.
 
-## 🏗️ Architecture
-
-```
-lib/
-├── core/
-│   ├── audio/          # Audio feedback service
-│   ├── database/       # SQLite service + seed data
-│   ├── models/         # Category, Subject, Question, QuizAttempt
-│   ├── router/         # GoRouter configuration
-│   ├── ui/             # Main layout with navigation bar
-│   └── utils.dart      # Shared utilities (color parsing, icon mapping)
-├── features/
-│   ├── home/           # Category grid + streak display
-│   ├── category/       # Subject listing
-│   ├── quiz/           # Quiz engine + game modes
-│   ├── history/        # Analytics dashboard
-│   ├── onboarding/     # First-launch walkthrough
-│   ├── settings/       # User preferences + About page
-│   ├── splash/         # Animated splash screen
-│   └── storefront/     # DLC store + download manager
-└── main.dart
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Flutter SDK ≥ 3.2.0
-- Android SDK (API 21+)
-
-### Run
-
-```bash
+```sh
 flutter pub get
 flutter run
 ```
 
-### Test
+Release builds use English. The Spanish interface and all four stations are available in the [debug preview](runbook.md#preview-the-spanish-interface). The Library translation pilot includes three concepts and eleven exercises. Other course material falls back to English during preview.
 
-```bash
-flutter test
+```sh
+flutter run --dart-define=ABSTRA_SPANISH_PREVIEW=true
 ```
 
-## 🧪 Test Coverage
+## Verification
 
-| Suite | Tests |
-|---|---|
-| Quiz Provider | 15 (init, config, scoring, game-over, timeout, overlapping submissions) |
-| Streak Provider | 10 (gaps, consecutive days, best streak, 14-day activity window) |
-| History Provider | 7 (accuracy, heatmap, category breakdown, selected-category filtering) |
-| Category Provider | 6 (filtering, description, isolation, subject question counts) |
-| Analytics Provider | 6 (aggregation, accuracy, time, zero-question attempts) |
-| Database Service | 9 (schema, CRUD, DLC merge, upsert) |
-| Core Utils | 17 (color parsing, icon mapping, case handling) |
+```sh
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test --concurrency=2
+```
 
-## 📚 Project documents
+See the [test plan](test-plan.md) for database upgrades, the four [drill generators](lib/core/drills/), offline workout tests and Android playtests. The [runbook](runbook.md) covers installation and translation checks. The [product requirements](PRD.md), [specification](spec.md) and [roadmap](TODO.md) distinguish the playable gym from later work. The [release notes](RELEASE_NOTES.md) record the original Ergo release.
 
-- [Product requirements](PRD.md) — released scope and open product questions
-- [Technical specification](spec.md) — current architecture and data behavior
-- [Test plan](test-plan.md) — verification scope and known gaps
-- [Local runbook](runbook.md) — setup and local operation
-- [Release notes](RELEASE_NOTES.md) — v1.0.0 release record
-- [TODO](TODO.md) — goal coverage and next tasks
+## License
 
-## 📄 License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
-## 🤝 Contributing
-
-1. Fork the repo
-2. Create a feature branch
-3. Submit a PR
-
-Quiz packs can be contributed to [ergo-db](https://github.com/dev-Aatif/ergo-db).
+Abstra builds on Ergo by dev-Aatif. The [MIT license](LICENSE) and original copyright notice are preserved.

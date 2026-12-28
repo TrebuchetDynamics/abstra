@@ -7,7 +7,9 @@ import 'package:ergo/core/models/exercise.dart';
 import 'package:ergo/core/models/review_response.dart';
 import 'package:ergo/core/repositories/learning_providers.dart';
 import 'package:ergo/core/router/app_router.dart';
-import 'package:ergo/features/settings/providers/analytics_provider.dart';
+import 'package:ergo/features/gym/workout_controller.dart';
+import 'package:ergo/core/drills/workout.dart';
+import 'package:ergo/core/drills/station.dart';
 import 'package:ergo/l10n/l10n.dart';
 import 'package:ergo/l10n/language.dart';
 import 'package:ergo/main.dart';
@@ -88,8 +90,12 @@ Future<void> _open(WidgetTester tester, String path) async {
         .overrideWithValue(const LanguagePolicy(debug: true, preview: true)),
     initialLanguageProvider.overrideWithValue(AppLanguage.spanish),
     databaseServiceProvider.overrideWithValue(_PracticeDatabase()),
-    analyticsProvider.overrideWith((_) async => const AnalyticsData(
-        totalQuizzes: 123, averageAccuracy: 87, totalTimeSpentSeconds: 300)),
+    gymOverviewProvider.overrideWith((_) async => GymOverview(
+        levels: {for (final station in Station.values) station: 10},
+        streak: 122,
+        hasWorkout: false,
+        finishedToday: true,
+        practicing: const {})),
     conceptsProvider.overrideWith((_) async => [_concept, _other]),
     conceptProvider.overrideWith((_, id) async => _concept),
     exercisesProvider.overrideWith((_) async => [_exercise]),
@@ -143,30 +149,24 @@ Future<void> _scroll(WidgetTester tester) async {
 void main() {
   final labels = lookupAppLocalizations(const Locale('es'));
   for (final entry in {
-    '/': labels.library,
+    '/': labels.gymToday,
+    '/library': labels.library,
     '/settings': labels.language,
     '/about': labels.about,
     '/skills': labels.skills,
     '/graph': labels.knowledgeGraph,
     '/search': labels.search,
-    '/daily': labels.dailyTitle,
-    '/daily/settings': labels.sessionSettings,
-    '/daily/practice': _exercise.prompt,
-    '/history': labels.analyticsTitle,
+    '/progress': labels.analyticsTitle,
     '/concept/base_rate': _concept.name,
     '/practice/base_rate': _exercise.prompt,
-    '/onboarding': labels.welcome,
+    '/onboarding': labels.gymIntro,
   }.entries) {
     testWidgets('Spanish at 360 dp and 200% text on ${entry.key}',
         (tester) async {
       await _open(tester, entry.key);
       expect(find.text(entry.value), findsWidgets);
       if (entry.key == '/onboarding') {
-        for (var i = 0; i < 3; i++) {
-          await tester.tap(find.text(labels.next));
-          await tester.pumpAndSettle();
-        }
-        expect(find.text(labels.onboardingOffline), findsOneWidget);
+        expect(find.text(labels.gymStart), findsOneWidget);
       }
       if (entry.key == '/search') {
         await tester.enterText(find.byType(TextField), 'LOGICA');

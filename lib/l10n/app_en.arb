@@ -180,7 +180,7 @@
       }
     }
   },
-  "aboutSummary": "Practice recognizing patterns and applying them in new situations. Your progress stays on this device.",
+  "aboutSummary": "Practice estimation, working memory and testing ideas in seven rounds. Your progress stays on this device.",
   "aboutFoundation": "Open-source foundation",
   "aboutCredit": "Abstra builds on Ergo by dev-Aatif. The original work is distributed under the MIT License.",
   "aboutCopyright": "Copyright © 2026 dev-Aatif",
@@ -199,7 +199,7 @@
   "aboutPacks": "Original Ergo pack catalog",
   "aboutPacksDetail": "Contribute quiz packs",
   "aboutPrivacy": "Privacy",
-  "aboutPrivacyBody": "The core lessons work offline without an account. Your practice history stays on your device. Downloading extra packs or following external links requires internet access.",
+  "aboutPrivacyBody": "Workouts and the library work offline without an account. Your practice history stays on your device. External links need an internet connection.",
   "aboutTech": "Technology",
   "aboutFlutter": "Flutter for the interface",
   "aboutRiverpod": "Riverpod for state management",
@@ -1134,5 +1134,938 @@
   "termVoice": "Voice",
   "termVolatility": "Volatility",
   "termWarnings": "Warnings",
-  "termWeightedAverage": "Weighted average"
+  "termWeightedAverage": "Weighted average",
+  "gymToday": "Today",
+  "gymLibrary": "Library",
+  "gymProgress": "Progress",
+  "gymIntro": "A daily workout for your mind.",
+  "gymIntroBody": "Estimate, hold numbers in mind and test ideas. Seven rounds, at your own pace. Everything stays on this device.",
+  "gymStart": "Start",
+  "gymStartWorkout": "Start workout",
+  "gymResume": "Resume",
+  "gymAgain": "Train again",
+  "gymStreak": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@gymStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gymStations": "Station levels",
+  "gymBarbell": "Your barbell",
+  "gymEstimate": "Estimate",
+  "gymHold": "Hold",
+  "gymClaim": "Break the claim",
+  "gymRule": "Find the rule",
+  "gymStationLevel": "{station}, level {level}",
+  "@gymStationLevel": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gymPracticeStation": "Practice {station}",
+  "@gymPracticeStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "gymResumeStation": "Resume {station}",
+  "@gymResumeStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHaptics": "Vibration",
+  "gymHapticsInfo": "Short taps on keys and results",
+  "gymSound": "Sound",
+  "gymSoundInfo": "Only for passes, misses and level ups",
+  "gymSaveError": "Couldn’t save your changes. Try again.",
+  "gymLoadError": "Couldn’t load your workout.",
+  "gymClose": "Close and save",
+  "gymRound": "Round {current} of {total}",
+  "@gymRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gymCommit": "Commit",
+  "gymDone": "Done",
+  "gymNext": "Next round",
+  "gymResults": "See results",
+  "gymPassed": "Passed",
+  "gymMissed": "Missed",
+  "gymComplete": "Workout complete",
+  "gymPassCount": "{total, plural, =1{{passed} of 1 passed} other{{passed} of {total} passed}}",
+  "@gymPassCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "passed": {
+        "type": "int"
+      }
+    }
+  },
+  "gymChanges": "Level changes",
+  "gymChange": "{station}, level {before} to {after}",
+  "@gymChange": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBest": "Best moment",
+  "gymClosest": "Estimate · {percent}% off",
+  "@gymClosest": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymBestRule": "Find the rule · {count} of 6 correct",
+  "@gymBestRule": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBestHold": "Hold · {steps} steps from memory",
+  "@gymBestHold": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBestClaim": "Break the claim · judged correctly",
+  "gymAnswer": "Your answer",
+  "gymEnter": "Enter a number",
+  "gymBackspace": "Delete last digit",
+  "gymClear": "Clear",
+  "gymDecimal": "Decimal separator",
+  "gymSkipReveal": "Tap to finish the reveal",
+  "gymEstimateGoal": "Estimate within {percent}%",
+  "@gymEstimateGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGrowth": "{amount} growing {rate}% each year for {years} years",
+  "@gymGrowth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "gymProductSpoken": "{a} times {b}",
+  "@gymProductSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRootSpoken": "Square root of {a}",
+  "@gymRootSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDivideSpoken": "{a} divided by {b}",
+  "@gymDivideSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRatioSpoken": "{a} times {b} divided by {c}",
+  "@gymRatioSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPowerSpoken": "2 to the power of {n}",
+  "@gymPowerSpoken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymExact": "Exact value  {value}",
+  "@gymExact": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGuess": "Your estimate  {value}",
+  "@gymGuess": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOff": "{percent}% off",
+  "@gymOff": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymFactor": "Off by a factor of {factor}",
+  "@gymFactor": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "gymScale": "You entered {guess}. Exact value {actual}. Pass zone from {low} to {high}.",
+  "@gymScale": {
+    "placeholders": {
+      "guess": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymScaleZero": "You entered zero. Exact value {actual}. Pass zone from {low} to {high}.",
+  "@gymScaleZero": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymShortcut": "Shortcut",
+  "gymRoundProduct": "Round to {left} × {right} ≈ {result}.",
+  "@gymRoundProduct": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSplitProduct": "Split the product into {left} × {base} + {left} × {extra}.",
+  "@gymSplitProduct": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundDivide": "Try {guess} × {divisor} = {product}, close to {value}.",
+  "@gymRoundDivide": {
+    "placeholders": {
+      "guess": {
+        "type": "String"
+      },
+      "divisor": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundRatio": "Divide first. {left} ÷ {divisor} ≈ {factor}, then {factor} × {other} = {result}.",
+  "@gymRoundRatio": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "divisor": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundRoot": "Use a nearby square. {root}² = {square}, close to {value}.",
+  "@gymRoundRoot": {
+    "placeholders": {
+      "root": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundPower": "Use 2¹⁰ ≈ {thousand}. That gives {multiple} × {base} ≈ {result}.",
+  "@gymRoundPower": {
+    "placeholders": {
+      "thousand": {
+        "type": "String"
+      },
+      "multiple": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundGrowth": "Ignore compounding for a first estimate. {rate}% × {years} = {extra}%. Add that to {amount} for about {result}.",
+  "@gymRoundGrowth": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoubles": "72 ÷ {rate} ≈ {period} years per doubling. Use {amount} × {multiple} ≈ {result}.",
+  "@gymDoubles": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "multiple": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoublePlus": "72 ÷ {rate} ≈ {period} years to double. Then add {rate}% × {remaining} = {extra}% to the doubled amount for about {result}.",
+  "@gymDoublePlus": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldStart": "Remember this number",
+  "gymHoldTap": "Tap anywhere to advance",
+  "gymHoldStep": "Step {step} of {total}",
+  "@gymHoldStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gymHoldPrompt": "What are you holding?",
+  "gymHoldAnswer": "You entered {guess}. Total {actual}.",
+  "@gymHoldAnswer": {
+    "placeholders": {
+      "guess": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldSlip": "Tap where you slipped, if you know.",
+  "gymHoldStartValue": "Start with {value}",
+  "@gymHoldStartValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAdd": "Add {value}",
+  "@gymAdd": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSubtract": "Subtract {value}",
+  "@gymSubtract": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymMultiply": "Multiply by {value}",
+  "@gymMultiply": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDivide": "Divide by {value}",
+  "@gymDivide": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldLine": "Step {step}. From {start}, {operation}. Total {end}.",
+  "@gymHoldLine": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "operation": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldEquation": "{start} {symbol} {value} = {end}",
+  "@gymHoldEquation": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTry": "Try it",
+  "gymAlways": "Always true",
+  "gymStuck": "I’m stuck",
+  "gymFirstTry": "Can you break it? 6 tries.",
+  "gymTryCount": "Try {current} of 6",
+  "@gymTryCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWhole": "n from {low} to {high}",
+  "@gymWhole": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymEven": "Even n from {low} to {high}",
+  "@gymEven": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOdd": "Odd n from {low} to {high}",
+  "@gymOdd": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPrime": "Prime n from {low} to {high}",
+  "@gymPrime": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymInvalid": "Outside the range. Try again.",
+  "gymDuplicate": "Already tested. Try another.",
+  "gymBroken": "Broken at n = {n}",
+  "@gymBroken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymCounterexample": "Counterexample at n = {n}",
+  "@gymCounterexample": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymTrue": "The claim holds",
+  "gymClaimLine": "n = {n} · {work}",
+  "@gymClaimLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPrimeValue": "{math}, prime",
+  "@gymPrimeValue": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymComposite": "{math}, composite",
+  "@gymComposite": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymFirstPrime": "{math} · first prime",
+  "@gymFirstPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSecondPrime": "{math} · second prime",
+  "@gymSecondPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymBothPrime": "{math} · both prime",
+  "@gymBothPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymNeitherPrime": "{math} · neither prime",
+  "@gymNeitherPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGcd": "GCD{math}",
+  "@gymGcd": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymCondition": "{math} · condition unmet",
+  "@gymCondition": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymNoSquares": "{math} has no such sum",
+  "@gymNoSquares": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPalindrome": "{math} · palindrome",
+  "@gymPalindrome": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAsymmetric": "{math} · asymmetric",
+  "@gymAsymmetric": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTest": "Test",
+  "gymKnow": "I know the rule",
+  "gymFits": "Fits",
+  "gymDoesNotFit": "Doesn’t fit",
+  "gymExample": "{triple} fits. Test your idea.",
+  "@gymExample": {
+    "placeholders": {
+      "triple": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTests": "{count} of 8 tests",
+  "@gymTests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymTestLimit": "Eight tests used. Classify six new triples.",
+  "gymNudge": "All yes so far. Try to break your idea.",
+  "gymWheel": "Number {index} of 3",
+  "@gymWheel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWheelHint": "Swipe to change. Tap to type a number from 0 to 99.",
+  "gymWheelEntry": "Number {index} · 0–99",
+  "@gymWheelEntry": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWheelSet": "Set number",
+  "gymCancel": "Cancel",
+  "gymTriple": "{a}   {b}   {c}",
+  "@gymTriple": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTripleSpoken": "{a}, {b}, {c}",
+  "@gymTripleSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymClassify": "Triple {current} of 6",
+  "@gymClassify": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "gymRuleGoal": "Classify at least 5 of 6 correctly.",
+  "gymRuleScore": "{count} of 6 correct",
+  "@gymRuleScore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymOtherIdea": "Another idea that fits the example",
+  "gymRuledOut": "Rules it out",
+  "gymPossible": "Can’t tell",
+  "gymNoProbes": "Try a case where the two ideas predict different results.",
+  "gymClaimLimit": "Six tries used. Decide whether the claim always holds.",
+  "gymChangeNumbers": "Swipe or tap a number to change it.",
+  "gymEvenResult": "{math}, even",
+  "@gymEvenResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOddResult": "{math}, odd",
+  "@gymOddResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRemainders": "Digit sum {sum}. Both leave {remainder}.",
+  "@gymRemainders": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDigitSums": "Double {value} · digit sum {sums}",
+  "@gymDigitSums": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "sums": {
+        "type": "String"
+      }
+    }
+  },
+  "gymClaimSquareGreater": "n² is always greater than n.",
+  "gymClaimConsecutiveEven": "n² + n is always even.",
+  "gymClaimConsecutiveOdd": "n + (n + 1) is always odd.",
+  "gymClaimTripleLarger": "For n ≥ 1, 3n is greater than n².",
+  "gymClaimDigitDouble": "Doubling n increases its digit sum.",
+  "gymClaimSquareEnd": "n² never ends in 2, 3, 7 or 8.",
+  "gymClaimDivisibleThree": "n and its digit sum leave the same remainder when divided by 3.",
+  "gymClaimSameDigit": "n² ends in the same digit as n.",
+  "gymClaimOddSum": "The first n positive odd numbers add up to a square.",
+  "gymClaimTwelve": "If 12 divides n², then 12 divides n.",
+  "gymClaimCoprime": "n and n + 1 have no common divisor above 1.",
+  "gymClaimEvenDigitSum": "If the digit sum of n is even, n is even.",
+  "gymClaimSixCube": "6 always divides n³ − n.",
+  "gymClaimDigitSeven": "If 7 divides the digit sum of n, it divides n.",
+  "gymClaimEvenSquare": "For even n, 4 divides n².",
+  "gymClaimDoublePrime": "For n ≥ 1, 2n + 1 is prime.",
+  "gymClaimSixSquare": "If 6 divides n², then 6 divides n.",
+  "gymClaimElevenPrime": "For n ≥ 1, n² − n + 11 is prime.",
+  "gymClaimConsecutiveProduct": "For n ≥ 1, n(n + 1) is never a square.",
+  "gymClaimEvenPlusOne": "For even n ≥ 2, n² + 1 is prime.",
+  "gymClaimFactorial": "For n ≥ 1, n! + 1 is prime.",
+  "gymClaimThreeSquares": "Every n ≥ 1 is a sum of three squares, allowing 0².",
+  "gymClaimOddSquare": "For odd n, 8 divides n² − 1.",
+  "gymClaimOddPower": "For odd n, 3 divides 2ⁿ + 1.",
+  "gymClaimSixNeighbors": "For n ≥ 1, at least one of 6n − 1 and 6n + 1 is prime.",
+  "gymClaimMersenne": "If n is prime, 2ⁿ − 1 is prime.",
+  "gymClaimFourthRemainder": "Dividing n⁴ by 5 always leaves 0 or 1.",
+  "gymClaimOddPlusTwo": "For odd n, n² + 2 is prime.",
+  "gymClaimFourSquare": "n(n + 1)(n + 2)(n + 3) + 1 is a square.",
+  "gymClaimPrimeDifference": "If n is prime, 3ⁿ − 2ⁿ is prime.",
+  "gymClaimFourProduct": "24 divides n(n + 1)(n + 2)(n + 3).",
+  "gymClaimSixApart": "For odd n, n and n + 6 share no divisor above 1.",
+  "gymClaimTwentyFour": "For prime n ≥ 5, 24 divides n² − 1.",
+  "gymClaimOnes": "A number made of n ones has a square that reads the same backwards.",
+  "gymClaimNextPrime": "For prime n ≥ 5, n + 2 or n + 4 is prime.",
+  "gymClaimTwentyFive": "25 never divides n² + 1.",
+  "gymClaimThirty": "30 always divides n⁵ − n.",
+  "gymClaimFortyOne": "n² + n + 41 is always prime.",
+  "gymClaimOddFourth": "For odd n, 16 divides n⁴ − 1.",
+  "gymClaimReverseSquare": "For two-digit n, reversing its digits then squaring gives n² reversed.",
+  "gymProofSquareGreater": "Try the boundary. Both 0 and 1 are equal to their squares.",
+  "gymProofConsecutiveEven": "Factor it as n × (n + 1). One of two consecutive numbers is even.",
+  "gymProofConsecutiveOdd": "The sum is 2n + 1. That’s one more than an even number.",
+  "gymProofTripleLarger": "At n = 3 both sides equal 9. Above 3 the square is larger.",
+  "gymProofDigitDouble": "Doubling 5 gives 10. Carrying a digit drops the sum from 5 to 1.",
+  "gymProofSquareEnd": "Only the last digit matters. Squaring 0 through 9 gives endings 0, 1, 4, 9, 6, 5, 6, 9, 4, 1.",
+  "gymProofDivisibleThree": "Every power of 10 leaves remainder 1 when divided by 3. Each digit contributes just its own value to the remainder.",
+  "gymProofSameDigit": "The first two cases work, but 2² = 4. The last digit changes.",
+  "gymProofOddSum": "Each odd number fills the gap between consecutive squares. Adding the first n gaps takes you from 0 to n².",
+  "gymProofTwelve": "6² = 36 is a multiple of 12, but 6 isn’t. Squaring supplies the extra factor of 2.",
+  "gymProofCoprime": "A common divisor must divide the difference. Here the difference is 1.",
+  "gymProofEvenDigitSum": "The digits of 11 add to 2, yet 11 is odd. Only the last digit determines parity.",
+  "gymProofSixCube": "Write it as (n − 1)n(n + 1). Three consecutive integers include a multiple of 3 and an even number.",
+  "gymProofDigitSeven": "The digits of 16 add to 7. Dividing 16 by 7 leaves remainder 2.",
+  "gymProofEvenSquare": "Write an even number as 2k. Squaring gives 4k².",
+  "gymProofDoublePrime": "At n = 4 the result is 9 = 3 × 3. Being odd doesn’t guarantee a prime.",
+  "gymProofSixSquare": "The primes 2 and 3 must both divide n². Squaring adds no new prime factors, so both divide n.",
+  "gymProofElevenPrime": "Try the constant itself. At n = 11 the last two terms cancel, leaving 11².",
+  "gymProofConsecutiveProduct": "The product is greater than n² and less than (n + 1)². No square lies between consecutive squares.",
+  "gymProofEvenPlusOne": "The first three even inputs work. Then 8² + 1 = 65 = 5 × 13.",
+  "gymProofFactorial": "4! + 1 = 24 + 1 = 25. It has a factor larger than 4, namely 5.",
+  "gymProofThreeSquares": "For 7 the only available squares are 0, 1 and 4. One 4 is too little with two ones, and two 4s are too much.",
+  "gymProofOddSquare": "The factors n − 1 and n + 1 are consecutive even numbers. One supplies a factor of 4 and the other a factor of 2.",
+  "gymProofOddPower": "Modulo 3, 2 behaves like −1. An odd power keeps the minus sign, so adding 1 gives remainder 0.",
+  "gymProofSixNeighbors": "At n = 20 the neighbors are 119 = 7 × 17 and 121 = 11 × 11. Both are composite.",
+  "gymProofMersenne": "11 is prime. But 2¹¹ − 1 = 2047 = 23 × 89.",
+  "gymProofFourthRemainder": "Use 0, ±1 and ±2 for the five possible residues. Their fourth powers are 0, 1 or 16, and 16 leaves remainder 1.",
+  "gymProofOddPlusTwo": "Try n = 5. The result is 27, which equals 3 × 3 × 3.",
+  "gymProofFourSquare": "Pair the outer factors to get x = n² + 3n. The inner pair gives x + 2, so the result is x(x + 2) + 1 = (x + 1)².",
+  "gymProofPrimeDifference": "7 is prime, but 3⁷ − 2⁷ = 2059. It factors as 29 × 71.",
+  "gymProofFourProduct": "Among four consecutive numbers, one is divisible by 4 and another by 2. There’s also a multiple of 3, giving 4 × 2 × 3 = 24.",
+  "gymProofSixApart": "A shared divisor can divide the gap of 6. At n = 3 both 3 and 9 are divisible by 3.",
+  "gymProofTwentyFour": "The consecutive even numbers n − 1 and n + 1 contribute a factor of 8 together. Since n isn’t divisible by 3, one neighbor is.",
+  "gymProofOnes": "With ten ones the middle column carries a digit. The square 1234567900987654321 reads differently backwards.",
+  "gymProofNextPrime": "Try the prime 23. The next two odd numbers are 25 = 5² and 27 = 3³.",
+  "gymProofTwentyFive": "At n = 7 the square is one less than 50. Adding 1 gives 2 × 25.",
+  "gymProofThirty": "The product (n − 1)n(n + 1)(n² + 1) contains factors of 2 and 3. Modulo 5, either n is 0 or ±1, or n is ±2 and n² + 1 supplies the factor of 5.",
+  "gymProofFortyOne": "Try one less than the constant. At n = 40 the expression becomes 40 × 41 + 41 = 41².",
+  "gymProofOddFourth": "Split it into (n − 1)(n + 1)(n² + 1). The first two factors supply 8 together and the last is even.",
+  "gymProofReverseSquare": "14² = 196, which reverses to 691. Reversing first gives 41² = 1681 instead.",
+  "gymRuleIncreasing": "Each number is larger than the one before it.",
+  "gymRuleAllEven": "All three numbers are even.",
+  "gymRuleLastLargest": "The last number is larger than both others.",
+  "gymRuleDifferent": "All three numbers are different.",
+  "gymRuleMiddleLargest": "The middle number is larger than both others.",
+  "gymRuleNearEnds": "The first and last numbers differ by at most 5.",
+  "gymRuleEvenSum": "The three numbers add up to an even number.",
+  "gymRuleRepetition": "At least two numbers are equal.",
+  "gymRuleOneEven": "Exactly one number is even.",
+  "gymRuleAverage": "The middle number is the average of the other two.",
+  "gymRuleSum": "The first two numbers add up to the third.",
+  "gymRuleTriangle": "These can be the sides of a triangle. Any two must add up to more than the third.",
+  "gymRuleMultipleOfThree": "The sum is a multiple of 3.",
+  "gymRuleCommonFactor": "All three numbers share a divisor greater than 1.",
+  "gymIdeaEqualSteps": "The gaps are equal.",
+  "gymIdeaIncreasing": "The numbers increase strictly.",
+  "gymIdeaAllEven": "All three are even.",
+  "gymIdeaOutsideEqual": "The first and last are equal.",
+  "gymIdeaFirstTwoEqual": "The first two are equal.",
+  "gymIdeaMiddleEven": "The middle number is even.",
+  "gymIdeaLastLargest": "The last number is the largest.",
+  "gymIdeaMultipleOfThree": "All three are multiples of 3."
 }

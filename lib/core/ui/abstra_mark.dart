@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'gym_theme.dart';
+
 /// Three interlocking planes. The native launch drawable uses the same paths.
 class AbstraMark extends StatelessWidget {
   const AbstraMark({super.key, this.size = 128});
 
-  static const background = Color(0xFF141329);
+  static const background = GymColors.yellow;
   final double size;
 
   @override
@@ -21,7 +23,7 @@ class _MarkPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 128, size.height / 128);
-    final paint = Paint()..color = const Color(0xFFB9AAFF);
+    final paint = Paint()..color = GymColors.ink;
     canvas.drawPath(
       Path()
         ..moveTo(64, 8)
@@ -38,7 +40,7 @@ class _MarkPainter extends CustomPainter {
         ..lineTo(100, 118)
         ..lineTo(69, 65)
         ..close(),
-      paint..color = const Color(0xFF7C6DE8),
+      paint,
     );
     canvas.drawPath(
       Path()
@@ -47,7 +49,7 @@ class _MarkPainter extends CustomPainter {
         ..lineTo(90, 118)
         ..lineTo(0, 118)
         ..close(),
-      paint..color = const Color(0xFF80DCCA),
+      paint,
     );
     canvas.restore();
   }

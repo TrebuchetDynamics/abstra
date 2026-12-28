@@ -2,126 +2,77 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/l10n.dart';
+import 'gym_theme.dart';
 
-class MainLayout extends StatefulWidget {
+class MainLayout extends StatelessWidget {
+  const MainLayout({super.key, required this.navigationShell});
   final Widget navigationShell;
-
-  const MainLayout({
-    super.key,
-    required this.navigationShell,
-  });
-
-  @override
-  State<MainLayout> createState() => _MainLayoutState();
-}
-
-class _MainLayoutState extends State<MainLayout>
-    with SingleTickerProviderStateMixin {
-  bool _isSwipingForward = true;
-
-  int _calculateSelectedIndex(BuildContext context) {
-    final String location = GoRouterState.of(context).uri.toString();
-    if (location.startsWith('/storefront')) return 1;
-    if (location.startsWith('/history')) return 2;
-    if (location.startsWith('/settings')) return 3;
-    return 0;
-  }
-
-  void _onItemTapped(int index, BuildContext context) {
-    final currentIndex = _calculateSelectedIndex(context);
-    setState(() {
-      _isSwipingForward = index > currentIndex;
-    });
-
-    switch (index) {
-      case 0:
-        context.goNamed('home');
-        break;
-      case 1:
-        context.goNamed('storefront');
-        break;
-      case 2:
-        context.goNamed('history');
-        break;
-      case 3:
-        context.goNamed('settings');
-        break;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    final currentIndex = _calculateSelectedIndex(context);
-    final isSwipeable = currentIndex < 3;
+    final path = GoRouterState.of(context).uri.path;
+    final selected = path.startsWith('/library')
+        ? 1
+        : path.startsWith('/progress')
+            ? 2
+            : path.startsWith('/settings')
+                ? 3
+                : 0;
+    final large = MediaQuery.textScalerOf(context).scale(12) > 17 &&
+        MediaQuery.sizeOf(context).width < 560;
+    Widget tab(int index, String label, IconData icon, VoidCallback action) {
+      final active = index == selected;
+      return Expanded(
+          child: Semantics(
+              selected: active,
+              button: true,
+              label: label,
+              excludeSemantics: true,
+              onTap: action,
+              child: InkWell(
+                  onTap: action,
+                  child: ColoredBox(
+                    color: active ? GymColors.yellow : Colors.transparent,
+                    child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 56),
+                        child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (!large)
+                                Icon(icon,
+                                    color: active ? GymColors.ink : null),
+                              Text(label,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: active
+                                          ? FontWeight.w800
+                                          : FontWeight.w600,
+                                      color: active ? GymColors.ink : null)),
+                            ])),
+                  ))));
+    }
 
+    final s = context.l10n;
+    final tabs = [
+      tab(0, s.gymToday, Icons.fitness_center, () => context.goNamed('today')),
+      tab(1, s.gymLibrary, Icons.menu_book_outlined,
+          () => context.goNamed('library')),
+      tab(2, s.gymProgress, Icons.bar_chart, () => context.goNamed('progress')),
+      tab(3, s.settings, Icons.tune, () => context.goNamed('settings')),
+    ];
     return Scaffold(
-      body: GestureDetector(
-        onHorizontalDragEnd: isSwipeable
-            ? (details) {
-                if (details.primaryVelocity == null) return;
-                if (details.primaryVelocity! > 300 && currentIndex > 0) {
-                  _onItemTapped(currentIndex - 1, context);
-                }
-                if (details.primaryVelocity! < -300 && currentIndex < 2) {
-                  _onItemTapped(currentIndex + 1, context);
-                }
-              }
-            : null,
-        child: AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 300),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
-          transitionBuilder: (child, animation) {
-            final slideIn = Tween<Offset>(
-              begin: Offset(_isSwipingForward ? 1.0 : -1.0, 0),
-              end: Offset.zero,
-            ).animate(animation);
-
-            final slideOut = Tween<Offset>(
-              begin: Offset(_isSwipingForward ? -1.0 : 1.0, 0),
-              end: Offset.zero,
-            ).animate(animation);
-
-            // The incoming widget uses slideIn, the outgoing uses slideOut
-            if (child.key == ValueKey(widget.navigationShell.key)) {
-              return SlideTransition(position: slideIn, child: child);
-            }
-            return SlideTransition(position: slideOut, child: child);
-          },
-          child: KeyedSubtree(
-            key: ValueKey(currentIndex),
-            child: widget.navigationShell,
-          ),
-        ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) => _onItemTapped(index, context),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book),
-            label: context.l10n.navConcepts,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.storefront_outlined),
-            selectedIcon: const Icon(Icons.storefront),
-            label: context.l10n.navPacks,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.query_stats_outlined),
-            selectedIcon: const Icon(Icons.query_stats),
-            label: context.l10n.analytics,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: context.l10n.settings,
-          ),
-        ],
-      ),
-    );
+        body: navigationShell,
+        bottomNavigationBar: Material(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Divider(height: 1),
+            if (large) ...[
+              Row(children: tabs.take(2).toList()),
+              Row(children: tabs.skip(2).toList())
+            ] else
+              Row(children: tabs),
+          ]),
+        ));
   }
 }

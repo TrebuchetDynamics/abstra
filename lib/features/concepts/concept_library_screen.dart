@@ -72,86 +72,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
                       horizontalPadding,
-                      24,
-                      horizontalPadding,
-                      28,
-                    ),
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: scheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(28),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            context.l10n.appName,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineLarge
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -1,
-                                  color: scheme.onPrimaryContainer,
-                                ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            context.l10n.tagline,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                  height: 1.45,
-                                  color: scheme.onPrimaryContainer,
-                                ),
-                          ),
-                          const SizedBox(height: 20),
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.account_tree_outlined,
-                                color: scheme.onPrimaryContainer,
-                                size: 20,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  context.l10n.patternCount(concepts.length),
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: scheme.onPrimaryContainer,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 18),
-                          FilledButton.icon(
-                            onPressed: () => context.pushNamed('daily'),
-                            icon: const Icon(Icons.today_outlined),
-                            label: Text(context.l10n.planSession),
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size(180, 48),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1120),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      0,
+                      12,
                       horizontalPadding,
                       12,
                     ),
@@ -169,7 +90,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                                   ),
                         ),
                         Text(
-                          context.l10n.foundations,
+                          context.l10n.patternCount(concepts.length),
                           style: TextStyle(
                             color: scheme.onSurfaceVariant,
                             fontWeight: FontWeight.w600,
@@ -250,7 +171,6 @@ class _ConceptCard extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: scheme.secondaryContainer,
-                        borderRadius: BorderRadius.circular(14),
                       ),
                       child: Icon(
                         Icons.hub_outlined,

@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('shows the Abstra promise and available concepts',
+  testWidgets('shows available concepts without the old daily route',
       (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
@@ -44,8 +44,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Abstra'), findsOneWidget);
-    expect(find.text('Learn the patterns behind everything.'), findsOneWidget);
+    expect(find.text('Concept library'), findsOneWidget);
+    expect(find.text('2 reusable patterns'), findsOneWidget);
     expect(find.text('Abstraction'), findsOneWidget);
     expect(find.text('Base Rates'), findsOneWidget);
     expect(tester.takeException(), isNull);

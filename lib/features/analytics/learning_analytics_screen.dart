@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/l10n.dart';
 
+import '../gym/today_screen.dart';
 import 'learning_analytics.dart';
 import 'learning_analytics_providers.dart';
 
@@ -15,9 +16,8 @@ class LearningAnalyticsScreen extends ConsumerWidget {
     final analytics = ref.watch(learningAnalyticsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.analytics,
+        title: Text(context.l10n.gymProgress,
             style: const TextStyle(fontWeight: FontWeight.w700)),
-        centerTitle: true,
       ),
       body: analytics.when(
         data: (stats) => stats.hasLearningData
@@ -77,6 +77,7 @@ class _AnalyticsDashboard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const ProgressLevels(),
                   Text(
                     context.l10n.analyticsEyebrow,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -522,11 +523,12 @@ class _EmptyAnalytics extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(16),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
             child: Column(
               children: [
+                const ProgressLevels(),
                 Icon(Icons.insights_outlined,
                     size: 64, color: Theme.of(context).colorScheme.primary),
                 const SizedBox(height: 20),
@@ -545,9 +547,9 @@ class _EmptyAnalytics extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 FilledButton.icon(
-                  onPressed: () => context.goNamed('daily'),
+                  onPressed: () => context.goNamed('library'),
                   icon: const Icon(Icons.play_arrow),
-                  label: Text(context.l10n.planSession),
+                  label: Text(context.l10n.exploreConcepts),
                 ),
               ],
             ),

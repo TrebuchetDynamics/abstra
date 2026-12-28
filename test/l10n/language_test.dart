@@ -116,7 +116,7 @@ void main() {
     await _tap(tester, 'Español');
     expect(find.text('Idioma'), findsOneWidget);
     expect(find.text('Ajustes'), findsWidgets);
-    expect(find.text('Conceptos'), findsOneWidget);
+    expect(find.text('Biblioteca'), findsOneWidget);
     expect(tester.element(find.byType(SettingsScreen)), same(original));
     expect(await LanguageController.readPreference(), AppLanguage.spanish);
 
