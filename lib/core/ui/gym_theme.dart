@@ -31,7 +31,16 @@ Duration gymMotion(BuildContext context, [int milliseconds = 180]) =>
         ? Duration.zero
         : Duration(milliseconds: milliseconds);
 
-ThemeData gymTheme(Brightness brightness) {
+// Keep the native predictive back gesture. The default Android route takes
+// 450 ms, long enough to get in the way of opening and resuming a drill.
+class _GymTransitions extends PredictiveBackPageTransitionsBuilder {
+  const _GymTransitions(this.transitionDuration);
+
+  @override
+  final Duration transitionDuration;
+}
+
+ThemeData gymTheme(Brightness brightness, {bool reducedMotion = false}) {
   final dark = brightness == Brightness.dark;
   final surface = dark ? GymColors.night : Colors.white;
   final text = dark ? Colors.white : GymColors.ink;
@@ -67,6 +76,11 @@ ThemeData gymTheme(Brightness brightness) {
   const button = TextStyle(fontWeight: FontWeight.w700, fontSize: 16);
   return ThemeData(
     brightness: brightness,
+    pageTransitionsTheme: PageTransitionsTheme(builders: {
+      TargetPlatform.android: reducedMotion
+          ? const _GymTransitions(Duration.zero)
+          : const _GymTransitions(Duration(milliseconds: 180)),
+    }),
     colorScheme: scheme,
     fontFamily: 'Inter',
     useMaterial3: true,

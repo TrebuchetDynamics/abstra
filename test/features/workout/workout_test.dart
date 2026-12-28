@@ -66,6 +66,7 @@ void main() {
       bool reduced = false,
       double bottom = 48,
       bool returning = false,
+      bool settle = true,
       Station? solo}) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 640);
@@ -104,7 +105,7 @@ void main() {
     if (solo != null) router.goNamed('workout', extra: solo);
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container, child: const AbstraApp()));
-    await tester.pumpAndSettle();
+    if (settle) await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   }
 
@@ -421,6 +422,51 @@ void main() {
     expect(feedback.haptics, isFalse);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  for (final reduced in [false, true]) {
+    testWidgets(
+        'Android route timing and system bars with reduced motion $reduced',
+        (tester) async {
+      final s = lookupAppLocalizations(const Locale('en'));
+      await open(tester,
+          language: AppLanguage.english,
+          returning: true,
+          reduced: reduced,
+          settle: false);
+      final maximum =
+          reduced ? Duration.zero : const Duration(milliseconds: 300);
+      void checkRoute(Finder finder) {
+        final route = ModalRoute.of(tester.element(finder))!;
+        expect(route.transitionDuration, lessThanOrEqualTo(maximum));
+        expect(route.reverseTransitionDuration, lessThanOrEqualTo(maximum));
+      }
+
+      Future<void> checkInsets() async {
+        final tab = find.ancestor(
+            of: find.text(s.settings), matching: find.byType(InkWell));
+        for (var frame = 0; frame < 20; frame++) {
+          await tester.pump(const Duration(milliseconds: 16));
+          for (final control in [tab, find.byType(DrillButton)]) {
+            if (control.evaluate().isNotEmpty) {
+              final bottom = tester.getBottomRight(control).dy;
+              expect(bottom, lessThanOrEqualTo(640 - 48));
+            }
+          }
+        }
+        await tester.pumpAndSettle();
+        expect(tab, findsOneWidget);
+      }
+
+      await checkInsets();
+      checkRoute(find.text(s.gymStartWorkout));
+      await tap(tester, s.gymStartWorkout);
+      checkRoute(find.byType(NumberPad));
+      await tester.tap(find.byTooltip(s.gymClose));
+      await checkInsets();
+      expect(find.text(s.gymResume), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
 
   testWidgets('keypad keeps quick taps delivered in the same frame',
       (tester) async {

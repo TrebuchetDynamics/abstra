@@ -49,6 +49,7 @@ class AbstraApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final languages = ref.watch(languagePolicyProvider);
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
@@ -57,8 +58,10 @@ class AbstraApp extends ConsumerWidget {
       supportedLocales: languages.supportedLocales,
       localeListResolutionCallback: languages.resolve,
       locale: ref.watch(activeLocaleProvider),
-      theme: gymTheme(Brightness.light),
-      darkTheme: gymTheme(Brightness.dark),
+      theme: gymTheme(Brightness.light, reducedMotion: reducedMotion),
+      darkTheme: gymTheme(Brightness.dark, reducedMotion: reducedMotion),
+      themeAnimationDuration:
+          reducedMotion ? Duration.zero : kThemeAnimationDuration,
       builder: (context, child) => ColoredBox(
         color: Theme.of(context).scaffoldBackgroundColor,
         child: SafeArea(child: child ?? const SizedBox.shrink()),
