@@ -1,30 +1,98 @@
-# Technical specification
+# Abstra technical specification
 
-## Current application boundary
+## Verified baseline
 
-The project is a Flutter mobile application. `lib/main.dart` initializes `DatabaseService`, installs bundled curriculum packs, and then starts the Riverpod application. `lib/core/router/app_router.dart` defines navigation. The README lists Riverpod, SQLite (`sqflite`) and GoRouter as core technologies.
+Phase 1 inspected the accepted [`8939b72` snapshot](https://github.com/TrebuchetDynamics/abstra/commit/8939b721aebd35cd74bcf6a41c5cef78d35353be) on 2026-12-28. Local and remote `main` matched. This section describes that snapshot. The remaining sections specify the [approved changes](PRD.md) for later phases.
 
-## Local data and startup
+### Runtime and storage
 
-`DatabaseService` opens `ergo_main.db` in the application documents directory unless a path is supplied. Its schema version is 8. The database contains quiz-era tables and learning tables for concepts, relationships, exercises, mastery, review history and installed content-pack metadata. Upgrade steps are conditional on the prior schema version. Keep migrations additive and preserve existing user data; no rollback procedure is evidenced.
+[`main.dart`](lib/main.dart) opens the local database, installs bundled curriculum and starts the Riverpod app. [GoRouter](lib/core/router/app_router.dart) starts at `/splash`, sends new users through onboarding and maps `/` to `ConceptLibraryScreen`. The [navigation bar](lib/core/ui/main_layout.dart) offers Concepts, Packs, Analytics and Settings. Legacy routes include `/quiz-library`, `/category/:id`, `/quiz/:subjectId` and `/storefront`.
 
-On startup, `BundledCurriculumBootstrapper` loads the Core Reasoning and Controlled Language packs. It installs a pack when its installed version differs from the bundled manifest version. `installContentPack` applies content changes in a SQLite transaction. This describes the inspected worktree, which contains uncommitted implementation; it does not establish release or approval status for those features.
+[`DatabaseService`](lib/core/database/database_service.dart) opens `ergo_main.db` in the application documents directory by default. SQLite schema 8 contains quiz data, concepts, relationships, exercises, concept links, mastery, review history and pack metadata. [`LearningEngine`](lib/core/learning/learning_engine.dart) applies the scheduler. `recordReview` writes a review and its matching concept mastery in one transaction. [Practice](lib/features/practice/practice_session_controller.dart) submits one review per distinct primary concept. A multi-concept answer can therefore create several history rows.
 
-## Learning state
+[`BundledCurriculumBootstrapper`](lib/core/content/bundled_curriculum_bootstrapper.dart) loads both manifests and compares installed versions. `installContentPack` validates pack ownership, updates rows by ID, inserts missing rows, refreshes links and removes stale pack items in a transaction. A second translation pack with the same IDs would overwrite source data. Separate translated IDs would split progress.
 
-The current code records a review and its updated concept mastery in one database transaction (`DatabaseService.recordReview`). `LearningEngine.submitReview` obtains current mastery, applies `MasteryScheduler`, and saves both values. Exercise/concept links support selecting exercises for a concept. These are observed implementation details, not approved product requirements.
+### Findings at the baseline
+
+| Finding | Evidence at the baseline |
+| --- | --- |
+| 1. Exercise difficulty | [`DailySessionPlanner.choose`](lib/features/daily/daily_session_planner.dart) sorts by unused first domain, ascending difficulty, then ID. Exposure and due date affect eligibility. The four skill scores do not affect the chosen difficulty. With only Abstraction due, mean scores of 0 and 1 both selected `abstraction_software_001` at level 1. |
+| 2. Repetition | `addSpecial` selects transfer, contrast and synthesis by type. `selectedIds` prevents duplicates within the plan. The [provider](lib/features/daily/daily_session_providers.dart) supplies no review history. Six of seven special items repeated in the next-day simulation below. |
+| 3. Answer length | The first longest source option was correct in 117 of 153 sentence-length items (76.5%). The [pack audit](#pack-audit) defines the sample and tie handling. |
+| 4. Latency | [`MasteryScheduler`](lib/core/scheduling/mastery_scheduler.dart) reduces the quality multiplier after 5 seconds to a floor of 0.55 at 120 seconds. A correct level-2 explanation from zero mastery at 75% confidence received 0.216 application credit at 5 seconds and 0.1188 at both 120 and 300 seconds. |
+| 5. Confidence | Both the scheduler and [analytics](lib/features/analytics/learning_analytics.dart) average absolute errors. A single correct 75% rating produces 0.25. Confidence increases correct-answer quality and the difficulty penalty after a miss. The [screen](lib/features/analytics/learning_analytics_screen.dart) has no 20-rating threshold. |
+| 6. Entry and duration | The library leads to a daily plan. Default counts of 3 new, 8 due, 4 transfer, 2 contrast and 1 synthesis request 18 activities and estimate 19 minutes. With no history, the actual plan contained 10 activities and estimated 13 minutes. |
+| 7. Difficulty range | The 412 exercises span levels 1–4. Only 25 are level 4. None are level 5. |
+| 8. Language | A static scan found literal text or labels in 20 UI files and six screens defining `_label`. There is no ARB catalog, app locale configuration or Android locale list. Both pack manifests declare `en`. [Search normalization](lib/features/search/universal_search_engine.dart) strips accented letters. |
+
+The simulations called the existing Dart planner and scheduler without modifying a user database. The first plan used both packs, default settings and empty mastery at noon UTC on 2026-12-28. For the next day each primary concept from that plan had one exposure and a review date on December 30. The minutes above are planner estimates.
+
+The [splash screen](lib/features/splash/splash_screen.dart) loads `assets/images/home-screen.png`. Text recognition found “developed by dev-Aatif” embedded in the bitmap. Move that credit to a localized label while retaining attribution. The other logo and launcher images yielded a single “E”.
+
+### Pack audit
+
+The [pack parser](lib/core/content/content_pack_parser.dart) loaded every exercise file referenced by the two schema-1 manifests.
+
+| Pack | Version | Concepts | Exercises | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Core Reasoning](assets/packs/core-reasoning/manifest.yaml) | 0.20.0 | 50 | 352 | 14 | 142 | 174 | 22 | 0 |
+| [Controlled Language](assets/packs/controlled-language/manifest.yaml) | 0.1.0 | 10 | 60 | 9 | 32 | 16 | 3 | 0 |
+| Both | | 60 | 412 | 23 | 174 | 190 | 25 | 0 |
+
+Of 297 single-choice exercises, 153 averaged at least six whitespace-delimited words per choice. Count characters in the source strings and choose the first maximum in file order for ties. This reproduces 117 correct longest choices, including 110 unique maxima. Practice shuffles the displayed choices. Uniform guessing averages 34.4% across 143 three-choice and 10 two-choice items. These figures measure the options alone.
+
+All choices are concept IDs in 57 exercises. Exercise `domains` and `transfer_domains` contain 196 distinct slugs. Adding concept `domains` and `applications` brings the union to 212. Concept tags add a separate vocabulary of 125 distinct tags.
+
+## Compatibility and data preservation
+
+- Keep Flutter, Riverpod, sqflite, GoRouter, Dart package `ergo`, Android application ID `io.github.dev_aatif.ergo`, the signing setup and the MIT license with dev-Aatif's copyright. Explain any proposed dependency in its PR before adding it, including why existing packages and the SDK are insufficient.
+- Never rename, delete or reset `ergo_main.db`. Use tested versioned migrations. Check both fresh installs and upgrades from populated schema 8 through each intervening version. Preserve mastery, review history, quiz attempts and answer logs across database and pack upgrades.
+- Keep source IDs stable. The schema declares cascading foreign keys from history to content. A pack refresh must preserve content referenced by a learner's records. Test version changes with existing progress and verify the result after reopening.
+
+## Language and content architecture
+
+**Phase 2** introduces Flutter `gen-l10n` with `lib/l10n/app_en.arb` and `lib/l10n/app_es.arb`. Keep keys and placeholders paired, use complete messages and ICU plurals, and replace slug formatting with localized lookups for exercise and relationship types, domains, applications and tags. Include semantics, errors, tooltips, notifications, charts, dates and embedded image text.
+
+Persist System, English or Español. Resolve System by language code, mapping Spanish variants to Spanish and other languages to English. Keep regional number conventions distinct from string selection. Handle Android 13+ per-app selection via `locales_config.xml`. Format and parse values such as `1,234.5` in Mexico and `1.234,5` in Spain. Request clarification without consuming a try on ambiguous input. Fold accents and case for search. Gate Spanish behind a debug flag until phase 6.
+
+Store translations under `assets/packs/<pack>/i18n/es/`, mirroring source files. List each asset directory in `pubspec.yaml`. Overlays contain the source ID, source hash, translated text, ordered display labels where needed and review status. Keep exercise type, difficulty, canonical choice values and answers in the source. Localize concept-ID choices through the concept name. Preserve choice identity for grading, ordering and `choice_diagrams`.
+
+Install overlays alongside the source in tables keyed by ID and locale. Return localized views from repositories. Bump the owning pack version on overlay changes. Keep the same round, source IDs and learning records through locale changes. **Phase 6** requires a glossary, full coverage and valid hashes. Mark machine drafts `review: pending` and list them in the PR. Only human reviewers may mark them reviewed.
+
+## Adaptive training and workout state
+
+**Phase 3** uses `ConceptMastery.overallScore` (the mean of recognition, discrimination, application and transfer) as `m`. Target `clamp(1 + round(4 * m), 1, 5)`. Exclude exercises seen in `review_history` in the last 14 days when alternatives fit. Rank by target distance, least recent use, then unused domain. Supply the clock and seed so identical dated inputs produce the same plan. Require exposure for contrast and transfer and provide an introductory fallback.
+
+Keep latency in history. Remove latency and confidence from mastery and scheduling. Compute mean Brier loss over rated answers using `(confidence - outcome)²` with outcomes 0 or 1. Backfill from rated history, skip null confidence and preserve existing skill scores. Count a single rated answer once in aggregate calibration even if it covers several concepts. Show no score below 20 ratings.
+
+**Phase 4** moves the [workout](PRD.md#the-daily-workout) to Today. Persist the dated plan, stable item identities, seeds, position and completed results so a restart or language switch cannot replan or double-credit a round. Save a round on completion and count each finished workout day once. Migrate the total of existing [session preferences](lib/features/daily/daily_session_preferences.dart) to the nearest of 5, 7 and 10. Default to 7 when no preferences exist.
+
+## Stations
+
+**Phase 5** puts deterministic generators and checkers in `lib/core/drills/` without Flutter imports. Key puzzles by station, level and seed. Levels range from 1 to 10. Two consecutive passes raise the level by one and a miss lowers it by one. Keep drill history and progress in dedicated tables because `review_history` requires a concept.
+
+| Station | Interaction and scoring |
+| --- | --- |
+| Estimate | Accept a number. After commitment show the exact value, percentage miss and a useful shortcut. Use the tolerances below. |
+| Hold | Show a start number, then one operation at a time. Advance only on request, without going back. Use `4 + floor(level / 2)` operations. Every intermediate value must be a positive integer and every division exact. Check the final total. |
+| Find the rule | Show a fitting triple that also suggests a plausible wrong rule. Allow eight probes, then present six fresh triples, three accepted and three rejected. Exclude tested triples. Five correct classifications pass. Reveal the rule after submission. |
+| Break the claim | Allow six tries or a commitment to “Always true” or “False, but I'm stuck”. Pass a valid counterexample or a correct “Always true”. Bound each domain to keep arithmetic exact and fast. An out-of-domain value consumes no try. Explain the result after commitment. |
+| Audit | Add an authored `audit` pack type with 4–6 numbered steps. Ask for the first wrong step or “No error” followed by confidence. Grade the step and explain the root error or why the reasoning holds. Follow the [content requirements](PRD.md#what-makes-practice-useful). |
+
+| Estimate level | Puzzle and maximum percentage error |
+| --- | --- |
+| 1–2 | Two digits × two digits, 10% |
+| 3–4 | Three digits × two digits, 10% |
+| 5–6 | Square root, 5%, or five digits ÷ two digits, 10% |
+| 7–8 | `a × b ÷ c`, 15% |
+| 9–10 | 2ⁿ for n from 15 to 30, 15%, or compound growth, 25% |
+
+Order the initial triple rules from easy to hard. Start with strictly increasing, all even, last largest, all different and middle largest. Continue with endpoints at most five apart, even sum, at least two equal, exactly one even, and middle equal to the average of the others. Finish with the first two summing to the third, valid triangle sides, sum divisible by three and a shared factor above one. For example, 2, 4, 6 fits the increasing rule while also suggesting equal spacing.
+
+## Recall and self-assessment
+
+**Phase 7** adds the optional `recall_first` payload only for standalone prompts. Keep the typed recall visible through choice selection and grade the choice. Require every item-specific checklist point for self-assessed explanation and generation.
 
 ## Network boundary
 
-The release notes state that internet access is only needed to download quiz packs. The storefront provider uses an injected HTTP client for catalog access. Offline behavior of all current screens and failure behavior during downloads require runtime coverage; see `test-plan.md`.
-
-## Compatibility and failure behavior
-
-- Database upgrades are implemented in `DatabaseService._onUpgrade`; migration tests should cover supported historical versions and preserve existing quiz data.
-- Pack installation validates that content items belong to the manifest pack and then writes within a transaction.
-- Review recording rejects a response whose concept ID does not match the supplied mastery record.
-- A failed startup, migration or pack installation has no documented user-facing recovery or data-restore process.
-
-## Planned design
-
-No accepted future design or rollout plan was found in the inspected repository. The uncommitted learning and content work remains outside declared approved scope until the open question in `PRD.md` is resolved.
+The existing [storefront provider](lib/features/storefront/providers/storefront_provider.dart) uses HTTP for catalog and download requests. Keep its code and local data while retiring entry points. The gym must complete onboarding and the full workout with networking blocked. [Verification](test-plan.md) must cover that path independently of storefront tests.
