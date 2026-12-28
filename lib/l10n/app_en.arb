@@ -1,0 +1,1133 @@
+{
+  "@@locale": "en",
+  "appName": "Abstra",
+  "navConcepts": "Concepts",
+  "navPacks": "Packs",
+  "analytics": "Analytics",
+  "settings": "Settings",
+  "retry": "Try again",
+  "general": "General",
+  "unspecified": "Unspecified",
+  "otherDomain": "Other field",
+  "level": "Level {level}",
+  "@level": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTotal": "{count} of {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fraction": "{count} / {total}",
+  "@fraction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "nameAndDetail": "{name}, {detail}",
+  "@nameAndDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "nameWithDomain": "{name} · {domain}",
+  "@nameWithDomain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "domain": {
+        "type": "String"
+      }
+    }
+  },
+  "domainWithConcept": "{domain} · {name}",
+  "@domainWithConcept": {
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "masteryScore": "Mastery {value}%",
+  "@masteryScore": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "masteryBySkill": "{skill} {value}%",
+  "@masteryBySkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "skillMasterySemantics": "{skill} mastery, {value} percent",
+  "@skillMasterySemantics": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "recognition": "Recognition",
+  "discrimination": "Discrimination",
+  "application": "Application",
+  "transfer": "Transfer",
+  "contrast": "Contrast",
+  "synthesis": "Synthesis",
+  "generation": "Generation",
+  "counterexample": "Counterexample",
+  "explanation": "Explanation",
+  "ordering": "Ordering",
+  "causalStructure": "Causal structure",
+  "graphCompletion": "Graph completion",
+  "newConcept": "New concept",
+  "scheduledReview": "Scheduled review",
+  "accuracy": "Accuracy",
+  "mastered": "Mastered",
+  "learning": "Learning",
+  "reviewDue": "Review due",
+  "allDomains": "All domains",
+  "planSession": "Plan today’s session",
+  "relationRequires": "Requires",
+  "relationRequiredBy": "Required by",
+  "relationRelated": "Related to",
+  "relationContrasts": "Contrasts with",
+  "relationSpecialCase": "Special case of",
+  "relationHasSpecialCase": "Has special case",
+  "relationGeneralizes": "Generalizes",
+  "relationGeneralizedBy": "Generalized by",
+  "relationCauses": "Can cause",
+  "relationCausedBy": "Can be caused by",
+  "relationMeasuredBy": "Measured by",
+  "relationMeasures": "Measures",
+  "relationApplication": "Application of",
+  "relationHasApplication": "Has application",
+  "relationConfused": "Often confused with",
+  "language": "Language",
+  "systemLanguage": "System",
+  "englishLanguage": "English",
+  "spanishLanguage": "Español",
+  "languageSaveError": "Couldn’t save your language. Try again.",
+  "settingsProgress": "YOUR PROGRESS",
+  "quizCountLabel": "Quizzes",
+  "minutesShort": "{value} min",
+  "@minutesShort": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "time": "Time",
+  "progressError": "Couldn’t load your progress.",
+  "settingsData": "DATA",
+  "exportData": "Export data",
+  "importData": "Import data",
+  "comingSoon": "Coming soon",
+  "exportUnavailable": "Export will be available in a future update.",
+  "importUnavailable": "Import will be available in a future update.",
+  "settingsApp": "APP",
+  "aboutCredits": "About & credits",
+  "aboutSubtitle": "Privacy, technology and links",
+  "about": "About",
+  "version": "Version {number}",
+  "@version": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSummary": "Practice recognizing patterns and applying them in new situations. Your progress stays on this device.",
+  "aboutFoundation": "Open-source foundation",
+  "aboutCredit": "Abstra builds on Ergo by dev-Aatif. The original work is distributed under the MIT License.",
+  "aboutCopyright": "Copyright © 2026 dev-Aatif",
+  "viewLicense": "View MIT License",
+  "aboutLinks": "Links",
+  "aboutSource": "Abstra source code",
+  "aboutAuthor": "Original author",
+  "aboutUpstream": "Ergo source code",
+  "aboutIssues": "Report an issue",
+  "aboutIssuesDetail": "Open an issue on GitHub",
+  "aboutPacks": "Original Ergo pack catalog",
+  "aboutPacksDetail": "Contribute quiz packs",
+  "aboutPrivacy": "Privacy",
+  "aboutPrivacyBody": "The core lessons work offline without an account. Your practice history stays on your device. Downloading extra packs or following external links requires internet access.",
+  "aboutTech": "Technology",
+  "aboutFlutter": "Flutter for the interface",
+  "aboutRiverpod": "Riverpod for state management",
+  "aboutSqlite": "SQLite (sqflite) for local storage",
+  "aboutRouting": "GoRouter for navigation",
+  "aboutCharts": "FL Chart and Heatmap for charts",
+  "aboutOpenError": "Couldn’t open this link.",
+  "welcome": "Welcome to Abstra",
+  "welcomeBody": "Learn to recognize patterns you can use in many situations.",
+  "onboardingRecognize": "Recognize the pattern",
+  "onboardingRecognizeBody": "Recall a concept when you see it at work in a real situation.",
+  "onboardingTransfer": "Tell similar ideas apart",
+  "onboardingTransferBody": "Compare related ideas and apply them to new fields, from sports to business.",
+  "onboardingOffline": "Learn offline",
+  "onboardingOfflineBody": "Your lessons and history stay on this device. No account needed.",
+  "onboardingSaveError": "Couldn’t save your preferences. Try again.",
+  "skip": "Skip",
+  "getStarted": "Get started",
+  "next": "Next",
+  "slideNumber": "Page {current} of {total}",
+  "@slideNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "library": "Concept library",
+  "openSkills": "Open recommended skill path",
+  "openGraph": "Explore knowledge graph",
+  "openSearch": "Search concepts and exercises",
+  "tagline": "Learn the patterns behind everything.",
+  "patternCount": "{count, plural, =1{1 reusable pattern} other{{count} reusable patterns}}",
+  "@patternCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreConcepts": "Explore concepts",
+  "foundations": "Foundations",
+  "openConcept": "Open {name}",
+  "@openConcept": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryEmpty": "No concepts are installed yet.",
+  "libraryError": "The concept library could not be loaded.",
+  "concept": "Concept",
+  "conceptSummary": "ONE-LINE HANDLE",
+  "conceptIntuition": "INTUITION",
+  "conceptExample": "CANONICAL EXAMPLE",
+  "conceptWhy": "WHY IT HAPPENS",
+  "conceptMistake": "COMMON MISTAKE",
+  "conceptRelated": "CONNECTED CONCEPTS",
+  "conceptApplications": "APPLICATIONS",
+  "loadingMastery": "Loading mastery",
+  "masteryUnavailable": "Mastery unavailable",
+  "mastery": "MASTERY",
+  "reviewsCompleted": "{count, plural, =1{1 review completed} other{{count} reviews completed}}",
+  "@reviewsCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noConnections": "No connected concepts are installed yet.",
+  "loadingConnections": "Loading connections…",
+  "retryConnections": "Try loading connections again",
+  "conceptMissing": "This concept is not installed.",
+  "retryConcept": "Try loading this concept again",
+  "loadingPractice": "Loading practice",
+  "practiceCount": "{count, plural, =1{Practice · 1 exercise} other{Practice · {count} exercises}}",
+  "@practiceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyTitle": "Abstra Daily",
+  "noDailyActivities": "No daily activities are available.",
+  "loadingDailyPractice": "Loading daily practice…",
+  "retryDailyPractice": "Try loading daily practice again",
+  "backToLibrary": "Back to library",
+  "dailySession": "Daily session",
+  "configureSession": "Configure daily session",
+  "buildingSession": "Building today’s session…",
+  "caughtUp": "You’re caught up",
+  "caughtUpBody": "Explore another concept in the library.",
+  "dailyEyebrow": "ABSTRA DAILY",
+  "trainTransfer": "Train for transfer",
+  "activities": "{count, plural, =1{1 activity} other{{count} activities}}",
+  "@activities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimatedMinutes": "{minutes, plural, =1{About 1 minute} other{About {minutes} minutes}}",
+  "@estimatedMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyRoute": "Today’s route",
+  "beginSession": "Begin daily session",
+  "sessionError": "Today’s session could not be built.",
+  "newConceptCount": "{count, plural, =1{1 new concept} other{{count} new concepts}}",
+  "@newConceptCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduledReviewCount": "{count, plural, =1{1 scheduled review} other{{count} scheduled reviews}}",
+  "@scheduledReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transferCount": "{count, plural, =1{1 transfer problem} other{{count} transfer problems}}",
+  "@transferCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contrastCount": "{count, plural, =1{1 contrast problem} other{{count} contrast problems}}",
+  "@contrastCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "synthesisCount": "{count, plural, =1{1 synthesis challenge} other{{count} synthesis challenges}}",
+  "@synthesisCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionUpdated": "Daily session updated",
+  "sessionSaveError": "Couldn’t save your session settings. Try again.",
+  "sessionSettings": "Daily session settings",
+  "saving": "Saving…",
+  "save": "Save",
+  "loadingSettings": "Loading daily session settings…",
+  "sessionEditorTitle": "Build a session you can finish",
+  "sessionEditorBody": "Choose the mix. Abstra will adapt when a requested activity is unavailable.",
+  "sessionSummary": "{count, plural, =1{1 activity} other{{count} activities}}, {minutes, plural, =1{about 1 minute} other{about {minutes} minutes}}",
+  "@sessionSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "newConcepts": "New concepts",
+  "newConceptsBody": "Introduce unfamiliar mental models.",
+  "scheduledReviews": "Scheduled reviews",
+  "scheduledReviewsBody": "Strengthen concepts that are due.",
+  "transferProblems": "Transfer problems",
+  "transferBody": "Recognize a structure in a different domain.",
+  "contrastProblems": "Contrast problems",
+  "contrastBody": "Distinguish concepts that are easy to confuse.",
+  "synthesisChallenges": "Synthesis challenges",
+  "synthesisBody": "Combine several abstractions in one scenario.",
+  "restoreSession": "Restore default mix",
+  "decreaseCount": "Decrease {activity}",
+  "@decreaseCount": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "increaseCount": "Increase {activity}",
+  "@increaseCount": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "practice": "Practice",
+  "practiceLoading": "Loading practice…",
+  "backToConcept": "Back to concept",
+  "selectUpTo": "{count, plural, =1{Select up to 1 concept} other{Select up to {count} concepts}}",
+  "@selectUpTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseCausal": "Choose the causal structure",
+  "confidenceQuestion": "How confident are you?",
+  "notYet": "Not yet",
+  "matches": "Yes, it fits",
+  "finishSession": "Finish session",
+  "nextQuestion": "Next question",
+  "compareResponse": "Compare response",
+  "checkAnswer": "Check answer",
+  "saveReviewError": "Your review could not be saved. Try again.",
+  "saveAssessmentError": "Your self-assessment could not be saved. Try again.",
+  "questionNumber": "Question {current} of {total}",
+  "@questionNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceProgress": "Practice progress",
+  "graphMissingSemantics": "Incomplete graph. {missing}. {template}",
+  "@graphMissingSemantics": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      },
+      "template": {
+        "type": "String"
+      }
+    }
+  },
+  "completeGraph": "Complete the graph",
+  "missingConcept": "Missing concept",
+  "missingCause": "Missing cause",
+  "missingConclusion": "Missing conclusion",
+  "missingDenominator": "Missing denominator",
+  "missingOperation": "Missing operation",
+  "missingOutflow": "Missing outflow",
+  "missingProcess": "Missing process",
+  "missingRelationship": "Missing relationship",
+  "missingRepresentation": "Missing representation",
+  "missingStatistic": "Missing statistic",
+  "missingElement": "Missing element",
+  "arrangeInOrder": "Arrange from first to last",
+  "moveUp": "Move {item} up",
+  "@moveUp": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDown": "Move {item} down",
+  "@moveDown": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "writeExample": "Write your example",
+  "writeExplanation": "Write your explanation",
+  "exampleHint": "Describe the structure in your own words…",
+  "explanationHint": "Explain the mechanism in your own words…",
+  "responsePrivate": "Your response stays on this device.",
+  "reflectionGuide": "Reflection guide",
+  "assessmentMatch": "Self-assessed: matched",
+  "assessmentNeedsWork": "Self-assessed: needs work",
+  "lookFor": "Look for",
+  "reflectionPrompt": "Check whether your response clearly applies the concept to the prompt.",
+  "reflectionQuestion": "Did your response demonstrate the pattern?",
+  "reflectionSuccess": "You found the relevant structure. Try it in another field.",
+  "reflectionRetry": "You’ll revisit this concept from a different angle.",
+  "correct": "Correct",
+  "incorrect": "Not quite",
+  "correctChoice": "Correct option",
+  "chosenIncorrect": "Your choice was incorrect",
+  "sessionComplete": "Session complete",
+  "correctTotal": "{count} of {total} correct",
+  "@correctTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceEmpty": "No interactive exercises are available for this concept yet.",
+  "retryPractice": "Try loading practice again",
+  "causalChain": "Chain",
+  "directCause": "Direct cause",
+  "contradicts": "Contradicts",
+  "supports": "Supports",
+  "mean": "Mean",
+  "median": "Median",
+  "answerYes": "Yes",
+  "answerNo": "No",
+  "knowledgeGraph": "Knowledge graph",
+  "graphLoading": "Loading knowledge graph…",
+  "retryGraph": "Try loading graph again",
+  "graphEyebrow": "KNOWLEDGE GRAPH",
+  "graphCount": "{count, plural, =1{1 concept} other{{count} concepts}} · {edges, plural, =1{1 connection} other{{edges} connections}}",
+  "@graphCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "edges": {
+        "type": "int"
+      }
+    }
+  },
+  "all": "All",
+  "graph": "Graph",
+  "list": "List",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "resetView": "Reset view",
+  "lockedNode": "{name}, {status}, locked",
+  "@lockedNode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statusAndMastery": "{status} · {value}%",
+  "@statusAndMastery": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "prerequisiteNotLearned": "Prerequisite not yet learned",
+  "prerequisiteNeeded": "Prerequisite needed",
+  "graphEmpty": "No concepts match these filters.",
+  "unseen": "Unseen",
+  "notSeen": "Not seen",
+  "due": "Due",
+  "skills": "Skills",
+  "skillsLoading": "Building your skill tree…",
+  "retrySkills": "Try loading skills again",
+  "skillTree": "SKILL TREE",
+  "skillPath": "A recommended path through the concept graph",
+  "skillPathBody": "Each step builds on the ones before it. You can explore related ideas in the graph at any time.",
+  "skillProgressSemantics": "{count} of {total, plural, =1{1 skill} other{{total} skills}} mastered",
+  "@skillProgressSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "skillProgress": "{count} of {total} mastered",
+  "@skillProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewNow": "Review now",
+  "openSkill": "Open skill",
+  "recommendedNext": "Recommended next",
+  "stage": "STAGE {number}",
+  "@stage": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "overallMastery": "Overall mastery",
+  "skillsEmpty": "Install a concept pack to build your skill tree.",
+  "noDomainSkills": "No skills match this domain.",
+  "readyToLearn": "Ready to learn",
+  "needsPrerequisites": "Needs {concepts}",
+  "@needsPrerequisites": {
+    "placeholders": {
+      "concepts": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendDue": "It’s time to recall this concept.",
+  "recommendLearning": "Keep practicing this skill while the idea is fresh.",
+  "recommendReady": "You’ve covered the prerequisites for this skill.",
+  "recommendMastered": "This skill is mastered.",
+  "recommendLocked": "Complete its prerequisites first.",
+  "search": "Search",
+  "searchHint": "Search concepts, patterns, or scenarios",
+  "clearSearch": "Clear search",
+  "searchTitle": "Search your offline library",
+  "searchBody": "Find concepts, connected ideas, and practice scenarios without an internet connection.",
+  "noMatches": "No matches for “{query}”",
+  "@noMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAdvice": "Try a concept name, domain, or phrase from a scenario.",
+  "searchResults": "{count, plural, =1{1 result} other{{count} results}}",
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searching": "Searching offline library…",
+  "retrySearch": "Try search again",
+  "relatedConcept": "Related concept",
+  "exerciseResult": "Exercise · {exercise}",
+  "@exerciseResult": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsLoading": "Calculating your learning analytics…",
+  "analyticsError": "Analytics could not be loaded.",
+  "analyticsEyebrow": "LEARNING ANALYTICS",
+  "analyticsTitle": "Your mental operations",
+  "analyticsBody": "Your local history shows what you can apply in new situations and what to review next.",
+  "encountered": "Encountered",
+  "conceptsExplored": "concepts explored",
+  "masteredThreshold": "at 80%+ across skills",
+  "reviews": "Reviews",
+  "dueReviews": "{count, plural, =1{1 due} other{{count} due}}",
+  "@dueReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordedResponses": "{count, plural, =1{1 response recorded} other{{count} responses recorded}}",
+  "@recordedResponses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastMonth": "Last 30 days",
+  "distinctReviewed": "distinct concepts reviewed",
+  "learningQuality": "Learning quality",
+  "qualityBody": "Compare accuracy, transfer and confidence.",
+  "retrievalAttempts": "all retrieval attempts",
+  "retention": "Retention",
+  "retrievalStrength": "current retrieval strength",
+  "contrastAccuracy": "contrast accuracy",
+  "novelAccuracy": "novel-domain accuracy",
+  "calibrationError": "Calibration error",
+  "lowerBetter": "lower is better",
+  "transferGap": "Transfer gap",
+  "positivePoints": "+{value} pts",
+  "@positivePoints": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "points": "{value} pts",
+  "@points": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "gapEqual": "similar results in familiar and new fields",
+  "gapFamiliar": "better results in familiar fields",
+  "gapNew": "better results in new fields",
+  "abstractionRadar": "Abstraction radar",
+  "radarBody": "Mastery by skill across the concepts you’ve practiced.",
+  "calibration": "Confidence calibration",
+  "calibrationBody": "Compare how certain you felt with how often you were right.",
+  "calibrationEmpty": "Rate your confidence to see how it compares with your results.",
+  "domainStrengths": "Domain strengths",
+  "domainStrengthsBody": "Accuracy by field of practice.",
+  "domainStrengthsEmpty": "Domain strengths appear after your first review.",
+  "curriculumSemantics": "Curriculum progress, {count} of {total, plural, =1{1 concept} other{{total} concepts}} encountered",
+  "@curriculumSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "curriculum": "Curriculum progress",
+  "masteredAndDue": "{count} mastered · {due} due",
+  "@masteredAndDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "due": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationSemantics": "{stated} confidence, {actual} correct, {count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@calibrationSemantics": {
+    "placeholders": {
+      "stated": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actualAccuracy": "{percent} actual",
+  "@actualAccuracy": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "domainSemantics": "{domain}, {percent} accuracy over {count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@domainSemantics": {
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "domainResult": "{percent} · {count}",
+  "@domainResult": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsEmpty": "Your analytics will grow with every review",
+  "analyticsNoPack": "Install a content pack to start practicing.",
+  "analyticsNoReviews": "Practice a concept to see how well you recall and apply it.",
+  "quizAccuracy": "{fraction}",
+  "@quizAccuracy": {
+    "placeholders": {
+      "fraction": {
+        "type": "double",
+        "format": "decimalPercentPattern",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "termAccessControl": "Access control",
+  "termAdvertising": "Advertising",
+  "termAgriculture": "Agriculture",
+  "termApiDesign": "API design",
+  "termArchaeology": "Archaeology",
+  "termArgumentMapping": "Argument mapping",
+  "termAstronomy": "Astronomy",
+  "termAuditing": "Auditing",
+  "termAviation": "Aviation",
+  "termBanking": "Banking",
+  "termBiology": "Biology",
+  "termBudgeting": "Budgeting",
+  "termBusiness": "Business",
+  "termCareerDecisions": "Career decisions",
+  "termCashManagement": "Cash management",
+  "termCausality": "Causality",
+  "termChemistry": "Chemistry",
+  "termClimate": "Climate",
+  "termCloudComputing": "Cloud computing",
+  "termCommunication": "Communication",
+  "termCompensation": "Compensation",
+  "termCompliance": "Compliance",
+  "termComputerScience": "Computer science",
+  "termComputing": "Computing",
+  "termConstruction": "Construction",
+  "termConsumerFinance": "Consumer finance",
+  "termContractReview": "Contract review",
+  "termControlSystems": "Control systems",
+  "termControlledLanguage": "Controlled language",
+  "termCooking": "Cooking",
+  "termCriminalInvestigation": "Criminal investigation",
+  "termCriticalThinking": "Critical thinking",
+  "termCustomerAnalytics": "Customer analytics",
+  "termCustomerResearch": "Customer research",
+  "termCustomerSupport": "Customer support",
+  "termCybersecurity": "Cybersecurity",
+  "termDataAnalysis": "Data analysis",
+  "termDataJournalism": "Data journalism",
+  "termDataScience": "Data science",
+  "termDebt": "Debt",
+  "termDebugging": "Debugging",
+  "termDecisionAnalysis": "Decision analysis",
+  "termDecisionMaking": "Decision making",
+  "termDemographics": "Demographics",
+  "termDemography": "Demography",
+  "termDesign": "Design",
+  "termDiagnosis": "Diagnosis",
+  "termEcology": "Ecology",
+  "termEconomics": "Economics",
+  "termEducation": "Education",
+  "termEmergencyResponse": "Emergency response",
+  "termEnergy": "Energy",
+  "termEnergyEfficiency": "Energy efficiency",
+  "termEngineering": "Engineering",
+  "termEntrepreneurship": "Entrepreneurship",
+  "termEnvironment": "Environment",
+  "termEnvironmentalPolicy": "Environmental policy",
+  "termEpidemiology": "Epidemiology",
+  "termEpistemology": "Epistemology",
+  "termEstimation": "Estimation",
+  "termEverydayDecisions": "Everyday decisions",
+  "termEverydayLife": "Everyday life",
+  "termExercise": "Exercise",
+  "termExperimentation": "Experimentation",
+  "termFinance": "Finance",
+  "termForecasting": "Forecasting",
+  "termFormalReasoning": "Formal reasoning",
+  "termFraudDetection": "Fraud detection",
+  "termGameTheory": "Game theory",
+  "termGames": "Games",
+  "termHealth": "Health",
+  "termHealthcare": "Healthcare",
+  "termHiring": "Hiring",
+  "termHistory": "History",
+  "termHomeAppliances": "Home appliances",
+  "termHousing": "Housing",
+  "termHydrology": "Hydrology",
+  "termIncidentResponse": "Incident response",
+  "termIncome": "Income",
+  "termInformationSecurity": "Information security",
+  "termInsurance": "Insurance",
+  "termIntelligenceAnalysis": "Intelligence analysis",
+  "termInventory": "Inventory",
+  "termInvestigation": "Investigation",
+  "termInvesting": "Investing",
+  "termInvestment": "Investment",
+  "termJournalism": "Journalism",
+  "termLabor": "Labor",
+  "termLaboratory": "Laboratory",
+  "termLaboratoryScience": "Laboratory science",
+  "termLaw": "Law",
+  "termLearning": "Learning",
+  "termLegalReasoning": "Legal reasoning",
+  "termLicensing": "Licensing",
+  "termLogic": "Logic",
+  "termLogistics": "Logistics",
+  "termMachineLearning": "Machine learning",
+  "termMaintenance": "Maintenance",
+  "termManagement": "Management",
+  "termManufacturing": "Manufacturing",
+  "termMapping": "Mapping",
+  "termMarketResearch": "Market research",
+  "termMarketing": "Marketing",
+  "termMarkets": "Markets",
+  "termMathematics": "Mathematics",
+  "termMeasurement": "Measurement",
+  "termMedia": "Media",
+  "termMedicine": "Medicine",
+  "termMetacognition": "Metacognition",
+  "termMicrobiology": "Microbiology",
+  "termMilitaryHistory": "Military history",
+  "termNavigation": "Navigation",
+  "termNetworkLatency": "Network latency",
+  "termNetworkPerformance": "Network performance",
+  "termNetworking": "Networking",
+  "termNutrition": "Nutrition",
+  "termOperations": "Operations",
+  "termOrganizationalDesign": "Organizational design",
+  "termOrganizations": "Organizations",
+  "termPerformance": "Performance",
+  "termPerformanceAnalysis": "Performance analysis",
+  "termPersonalDecisions": "Personal decisions",
+  "termPersonalFinance": "Personal finance",
+  "termPersonalPlanning": "Personal planning",
+  "termPersonalProductivity": "Personal productivity",
+  "termPharmacology": "Pharmacology",
+  "termPhilosophy": "Philosophy",
+  "termPhysics": "Physics",
+  "termPhysiology": "Physiology",
+  "termPolicy": "Policy",
+  "termPolicyDesign": "Policy design",
+  "termPolitics": "Politics",
+  "termPolling": "Polling",
+  "termPopulation": "Population",
+  "termPricing": "Pricing",
+  "termProbability": "Probability",
+  "termProcedures": "Procedures",
+  "termProductAnalytics": "Product analytics",
+  "termProductDesign": "Product design",
+  "termProductExperiments": "Product experiments",
+  "termProductManagement": "Product management",
+  "termProductPricing": "Product pricing",
+  "termProductResearch": "Product research",
+  "termProductStrategy": "Product strategy",
+  "termProduction": "Production",
+  "termProgramVerification": "Program verification",
+  "termProjectForecasting": "Project forecasting",
+  "termProjectManagement": "Project management",
+  "termProjectPlanning": "Project planning",
+  "termPsychology": "Psychology",
+  "termPublicHealth": "Public health",
+  "termPublicPolicy": "Public policy",
+  "termPublicSafety": "Public safety",
+  "termPublicServices": "Public services",
+  "termQualityAssurance": "Quality assurance",
+  "termQualityControl": "Quality control",
+  "termQueues": "Queues",
+  "termReasoning": "Reasoning",
+  "termRecipes": "Recipes",
+  "termRecruiting": "Recruiting",
+  "termReliability": "Reliability",
+  "termRequirements": "Requirements",
+  "termRequirementsEngineering": "Requirements engineering",
+  "termResearch": "Research",
+  "termReservoirs": "Reservoirs",
+  "termResourceAllocation": "Resource allocation",
+  "termRetail": "Retail",
+  "termRiskAnalysis": "Risk analysis",
+  "termRiskAssessment": "Risk assessment",
+  "termRiskCommunication": "Risk communication",
+  "termRiskManagement": "Risk management",
+  "termSafety": "Safety",
+  "termSales": "Sales",
+  "termScheduling": "Scheduling",
+  "termScience": "Science",
+  "termScientificAnalysis": "Scientific analysis",
+  "termScientificCommunication": "Scientific communication",
+  "termScientificReasoning": "Scientific reasoning",
+  "termScientificResearch": "Scientific research",
+  "termScreening": "Screening",
+  "termSecurity": "Security",
+  "termSiteReliability": "Site reliability",
+  "termSocialMedia": "Social media",
+  "termSocialScience": "Social science",
+  "termSoftware": "Software",
+  "termSoftwareEngineering": "Software engineering",
+  "termSoftwareOperations": "Software operations",
+  "termSports": "Sports",
+  "termStaffing": "Staffing",
+  "termStatistics": "Statistics",
+  "termStrategy": "Strategy",
+  "termSupplyChains": "Supply chains",
+  "termSurveyResearch": "Survey research",
+  "termSurveys": "Surveys",
+  "termSystems": "Systems",
+  "termTaxation": "Taxation",
+  "termTechnicalDebt": "Technical debt",
+  "termTechnicalWriting": "Technical writing",
+  "termTechnology": "Technology",
+  "termTelecommunications": "Telecommunications",
+  "termTimeManagement": "Time management",
+  "termTimeSeries": "Time series",
+  "termTranslation": "Translation",
+  "termTransportation": "Transportation",
+  "termUrbanPlanning": "Urban planning",
+  "termUserResearch": "User research",
+  "termWaterSystems": "Water systems",
+  "termWeather": "Weather",
+  "termWebsiteLatency": "Website latency",
+  "termWorkforce": "Workforce",
+  "termWorkforcePlanning": "Workforce planning",
+  "termWorkplaceResearch": "Workplace research",
+  "termAbstraction": "Abstraction",
+  "termAccumulation": "Accumulation",
+  "termAdaptation": "Adaptation",
+  "termAgency": "Agency",
+  "termAlternatives": "Alternatives",
+  "termArguments": "Arguments",
+  "termAssignment": "Assignment",
+  "termAssociation": "Association",
+  "termBalance": "Balance",
+  "termBehavior": "Behavior",
+  "termBias": "Bias",
+  "termCausalGraphs": "Causal graphs",
+  "termCentralTendency": "Central tendency",
+  "termCertainty": "Certainty",
+  "termChange": "Change",
+  "termChoice": "Choice",
+  "termClarity": "Clarity",
+  "termCommonCause": "Common cause",
+  "termComparison": "Comparison",
+  "termCompression": "Compression",
+  "termConditionalProbability": "Conditional probability",
+  "termConditioning": "Conditioning",
+  "termConditions": "Conditions",
+  "termConfidence": "Confidence",
+  "termConsequences": "Consequences",
+  "termConsistency": "Consistency",
+  "termConstraints": "Constraints",
+  "termCounterfactual": "Counterfactual",
+  "termDecisions": "Decisions",
+  "termDynamics": "Dynamics",
+  "termEvidence": "Evidence",
+  "termExperiments": "Experiments",
+  "termExplanation": "Explanation",
+  "termFeasibility": "Feasibility",
+  "termFidelity": "Fidelity",
+  "termFrequency": "Frequency",
+  "termGeneralization": "Generalization",
+  "termGrowth": "Growth",
+  "termHazards": "Hazards",
+  "termHypotheses": "Hypotheses",
+  "termImplication": "Implication",
+  "termIncentives": "Incentives",
+  "termIncrements": "Increments",
+  "termInference": "Inference",
+  "termInterpretation": "Interpretation",
+  "termIntervention": "Intervention",
+  "termKnowledge": "Knowledge",
+  "termLimits": "Limits",
+  "termLoops": "Loops",
+  "termMeaning": "Meaning",
+  "termMechanism": "Mechanism",
+  "termMissingData": "Missing data",
+  "termModels": "Models",
+  "termNoise": "Noise",
+  "termNonlinear": "Nonlinear",
+  "termNormalization": "Normalization",
+  "termObjectives": "Objectives",
+  "termObligation": "Obligation",
+  "termOptionality": "Optionality",
+  "termOrdering": "Ordering",
+  "termPathDependence": "Path dependence",
+  "termPathway": "Pathway",
+  "termPowersOfTen": "Powers of ten",
+  "termPrecision": "Precision",
+  "termPrediction": "Prediction",
+  "termPrevalence": "Prevalence",
+  "termPriors": "Priors",
+  "termProcess": "Process",
+  "termProof": "Proof",
+  "termProportion": "Proportion",
+  "termRates": "Rates",
+  "termReadability": "Readability",
+  "termReferenceClasses": "Reference classes",
+  "termRepresentation": "Representation",
+  "termResources": "Resources",
+  "termResponsibility": "Responsibility",
+  "termResults": "Results",
+  "termRewriting": "Rewriting",
+  "termRisk": "Risk",
+  "termRules": "Rules",
+  "termSampling": "Sampling",
+  "termScale": "Scale",
+  "termScaling": "Scaling",
+  "termScarcity": "Scarcity",
+  "termSelection": "Selection",
+  "termSequencing": "Sequencing",
+  "termShape": "Shape",
+  "termSimplification": "Simplification",
+  "termSkew": "Skew",
+  "termSpread": "Spread",
+  "termStability": "Stability",
+  "termSteps": "Steps",
+  "termStructure": "Structure",
+  "termSummaries": "Summaries",
+  "termTerminology": "Terminology",
+  "termTestability": "Testability",
+  "termTesting": "Testing",
+  "termThroughput": "Throughput",
+  "termTradeoffs": "Trade-offs",
+  "termUncertainty": "Uncertainty",
+  "termUnits": "Units",
+  "termUpdating": "Updating",
+  "termValidity": "Validity",
+  "termVariance": "Variance",
+  "termVariation": "Variation",
+  "termVerification": "Verification",
+  "termVocabulary": "Vocabulary",
+  "termVoice": "Voice",
+  "termVolatility": "Volatility",
+  "termWarnings": "Warnings",
+  "termWeightedAverage": "Weighted average"
+}

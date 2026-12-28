@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../l10n/l10n.dart';
+import '../../l10n/language.dart';
 import 'providers/analytics_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -8,230 +11,166 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final strings = context.l10n;
     final analytics = ref.watch(analyticsProvider);
-    final theme = Theme.of(context);
+    final scheme = Theme.of(context).colorScheme;
+
+    void unavailable(String message) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+      ));
+    }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings',
-            style: TextStyle(fontWeight: FontWeight.bold)),
-        centerTitle: false,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-      ),
+      appBar: AppBar(title: Text(strings.settings)),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          // ── Stats Section ──
-          Text(
-            'YOUR PROGRESS',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1,
-              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-            ),
-          ),
-          const SizedBox(height: 12),
-          analytics.when(
-            data: (data) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color:
-                        theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
-                  ),
-                ),
-                padding: const EdgeInsets.all(20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+          const Card(child: _LanguageTile()),
+          _SectionTitle(strings.settingsProgress),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: analytics.when(
+                data: (data) => Wrap(
+                  alignment: WrapAlignment.spaceAround,
+                  spacing: 16,
+                  runSpacing: 16,
                   children: [
                     _StatTile(
-                      value: '${data.totalQuizzes}',
-                      label: 'Quizzes',
+                      value: data.totalQuizzes.toString(),
+                      label: strings.quizCountLabel,
                       icon: Icons.quiz_rounded,
-                      color: Colors.blue,
                     ),
                     _StatTile(
-                      value: '${data.averageAccuracy.toStringAsFixed(1)}%',
-                      label: 'Accuracy',
+                      value: strings.quizAccuracy(data.averageAccuracy / 100),
+                      label: strings.accuracy,
                       icon: Icons.gps_fixed_rounded,
-                      color: Colors.green,
                     ),
                     _StatTile(
-                      value: '${(data.totalTimeSpentSeconds / 60).round()}m',
-                      label: 'Time',
+                      value: strings.minutesShort(
+                          (data.totalTimeSpentSeconds / 60).round()),
+                      label: strings.time,
                       icon: Icons.timer_rounded,
-                      color: Colors.orange,
                     ),
                   ],
                 ),
-              );
-            },
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Text('Error: $e'),
-          ),
-
-          const SizedBox(height: 28),
-
-          // ── Data Section ──
-          Text(
-            'DATA',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1,
-              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, __) => Text(strings.progressError),
               ),
             ),
-            clipBehavior: Clip.antiAlias,
+          ),
+          _SectionTitle(strings.settingsData),
+          Card(
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.upload_rounded,
-                      color: theme.colorScheme.onSurfaceVariant),
-                  title: const Text('Export Data'),
-                  subtitle: Text('Coming Soon',
-                      style: TextStyle(
-                          fontSize: 12,
-                          color: theme.colorScheme.onSurfaceVariant
-                              .withValues(alpha: 0.6))),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                            'Export will be available in a future update.'),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                  },
+                  leading: const Icon(Icons.upload_rounded),
+                  title: Text(strings.exportData),
+                  subtitle: Text(strings.comingSoon),
+                  onTap: () => unavailable(strings.exportUnavailable),
                 ),
-                Divider(
-                    height: 1,
-                    color: theme.colorScheme.outlineVariant
-                        .withValues(alpha: 0.3)),
+                const Divider(height: 1),
                 ListTile(
-                  leading: Icon(Icons.download_rounded,
-                      color: theme.colorScheme.onSurfaceVariant),
-                  title: const Text('Import Data'),
-                  subtitle: Text('Coming Soon',
-                      style: TextStyle(
-                          fontSize: 12,
-                          color: theme.colorScheme.onSurfaceVariant
-                              .withValues(alpha: 0.6))),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                            'Import will be available in a future update.'),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                  },
+                  leading: const Icon(Icons.download_rounded),
+                  title: Text(strings.importData),
+                  subtitle: Text(strings.comingSoon),
+                  onTap: () => unavailable(strings.importUnavailable),
                 ),
               ],
             ),
           ),
-
-          const SizedBox(height: 28),
-
-          // ── About Section ──
-          Text(
-            'APP',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1,
-              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+          _SectionTitle(strings.settingsApp),
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.info_outline_rounded, color: scheme.primary),
+              title: Text(strings.aboutCredits),
+              subtitle: Text(strings.aboutSubtitle),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.pushNamed('about'),
             ),
           ),
-          const SizedBox(height: 12),
-          Container(
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
-              ),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                ListTile(
-                  leading: Icon(Icons.info_outline_rounded,
-                      color: theme.colorScheme.primary),
-                  title: const Text('About & Credits'),
-                  subtitle: Text('Privacy, Tech Stack, Links',
-                      style: TextStyle(
-                          fontSize: 12,
-                          color: theme.colorScheme.onSurfaceVariant)),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.push('/about'),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 16),
         ],
       ),
     );
   }
 }
 
+class _LanguageTile extends ConsumerWidget {
+  const _LanguageTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(languageProvider);
+    final choices = ref.watch(languagePolicyProvider).choices;
+    return ListTile(
+      leading: const Icon(Icons.language),
+      title: Text(context.l10n.language),
+      subtitle: Text(context.l10n.languageName(selected)),
+      trailing: const Icon(Icons.expand_more),
+      onTap: () async {
+        final choice = await showDialog<AppLanguage>(
+          context: context,
+          builder: (context) => SimpleDialog(
+            title: Text(context.l10n.language),
+            children: [
+              for (final language in choices)
+                ListTile(
+                  selected: language == selected,
+                  title: Text(context.l10n.languageName(language)),
+                  trailing:
+                      language == selected ? const Icon(Icons.check) : null,
+                  onTap: () => Navigator.pop(context, language),
+                ),
+            ],
+          ),
+        );
+        if (choice == null || !context.mounted) return;
+        final saved = await ref.read(languageProvider.notifier).select(choice);
+        if (!saved && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.languageSaveError)),
+          );
+        }
+      },
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.label);
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(6, 24, 6, 8),
+        child: Text(label, style: Theme.of(context).textTheme.labelLarge),
+      );
+}
+
 class _StatTile extends StatelessWidget {
   final String value;
   final String label;
   final IconData icon;
-  final Color color;
 
   const _StatTile({
     required this.value,
     required this.label,
     required this.icon,
-    required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: color, size: 22),
-        ),
+        Icon(icon, color: theme.colorScheme.primary),
         const SizedBox(height: 8),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
+        Text(value, style: theme.textTheme.titleLarge),
+        Text(label,
+            textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
       ],
     );
   }

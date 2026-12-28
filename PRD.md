@@ -4,7 +4,7 @@
 
 On 2026-12-28 the owner accepted the concept-learning and content-pack work at [`8939b72`](https://github.com/TrebuchetDynamics/abstra/commit/8939b721aebd35cd74bcf6a41c5cef78d35353be) as the baseline and made the bilingual mental gym the active objective. This resolves [BLK-20261005-002](BLOCKERS.md#blk-20261005-002--confirm-the-active-product-objective-and-dirty-feature-baseline).
 
-At that baseline, Abstra opens on an English concept library after onboarding. It has local practice, scheduled reviews, analytics and two bundled English packs. The [technical baseline](spec.md#verified-baseline) records what works today and what needs to change. The workout below is the target for the next release.
+At that baseline, Abstra opens on an English concept library after onboarding. It has local practice, scheduled reviews, analytics and two bundled English packs. The [technical baseline](spec.md#verified-baseline) records that starting point. The workout below is the target for the next release.
 
 ## Who it serves
 
@@ -55,19 +55,19 @@ Lead with recognition, discrimination, application and transfer averaged over co
 - Offer System, English and Español. System chooses Spanish for every `es-*` locale and English otherwise. Apply changes immediately, including during practice. Preserve mastery, reviews, levels and streaks across languages.
 - Localize the complete experience, including onboarding, errors, charts, dates, accessibility labels, drills and content. Only language names may appear in another language. Respect regional number conventions, ask again about ambiguous input and make search ignore case and accents.
 - Use natural Latin American Spanish appropriate for Mexico, consistent **tú**, sentence case, accents and Spanish punctuation. Adapt language exercises to Spanish ambiguity, voice and word choice. Check the intended answer and distractors in context.
-- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. Spanish remains debug-only until complete coverage in phase 6. Release requires human review of every Spanish item.
+- Start the glossary before bulk translation. Keep machine drafts pending until a person reviews them. Until phase 6, release builds offer System and English, use English on Spanish devices and advertise only English to Android. The [debug preview](runbook.md#preview-the-spanish-interface) exposes Español for interface testing. Enable Spanish in the app and in Android settings together at complete coverage in phase 6. Release requires human review of every Spanish item.
 
 ## Product boundaries
 
 - Run offline, privately and without an account or tracking. Keep progress on the device. Use deterministic code and human-authored or human-reviewed material. No AI calls, generated hints or AI tutor.
 - Use calm adult language, text labels for actions and feedback that works without color. Support TalkBack, touch targets of at least 48 dp, 200% text at 360 dp width, dark mode and reduced motion. Avoid mascots, coins and hype.
 - Describe the skills practiced. Make no claims about IQ, preventing decline or treating a condition.
-- Remove navigation into the legacy quiz library, quiz modes and pack store in phase 4. Keep their implementation and stored data. Exclude new store features, payments, advertising, leaderboards, sync, accounts, iOS, Rust and framework changes.
+- Leave the quiz, storefront, history, home and category feature folders untranslated. Remove every route and entry point to those legacy screens in phase 4. Keep their implementation and stored data. Exclude new store features, payments, advertising, leaderboards, sync, accounts, iOS, Rust and framework changes.
 - Protect installed users. Preserve the app identity, signing setup, database, history, MIT license and dev-Aatif copyright as specified in [the compatibility requirements](spec.md#compatibility-and-data-preservation).
 
 ## Acceptance and review
 
-A new user must be able to onboard and finish seven rounds with networking blocked in either language. An existing user must keep all progress through upgrade and language changes. Verify both languages, accessibility and content review, pass all [release checks](test-plan.md), and bring the README, requirements, specification, test plan and release notes up to date. Follow the [phase order](TODO.md) with a separate branch and PR for each phase. Stop for review after every PR.
+A new user must be able to onboard and finish seven rounds with networking blocked in either language. An existing user must keep all progress through upgrade and language changes. Verify both languages, accessibility and content review, pass all [release checks](test-plan.md), and bring the README, requirements, specification, test plan and release notes up to date. Follow the [phase order](TODO.md) with a separate branch and PR for each phase, splitting the interface (2a) and translation storage (2b) into separate reviews. Stop for review after every PR.
 
 ## Released product goals
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/repositories/learning_providers.dart';
 import '../practice/practice_screen.dart';
 import 'daily_session_providers.dart';
@@ -14,25 +15,25 @@ class DailyPracticeScreen extends ConsumerWidget {
     final plan = ref.watch(dailySessionPlanProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Abstra Daily',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        title: Text(
+          context.l10n.dailyTitle,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: plan.when(
         data: (value) => value.items.isEmpty
-            ? const Center(child: Text('No daily activities are available.'))
+            ? Center(child: Text(context.l10n.noDailyActivities))
             : const _ActiveDailyPractice(),
         loading: () => Center(
           child: Semantics(
             liveRegion: true,
-            child: const Text('Loading daily practice…'),
+            child: Text(context.l10n.loadingDailyPractice),
           ),
         ),
         error: (error, _) => Center(
           child: OutlinedButton(
             onPressed: () => ref.invalidate(dailySessionPlanProvider),
-            child: const Text('Try loading daily practice again'),
+            child: Text(context.l10n.retryDailyPractice),
           ),
         ),
       ),
@@ -51,7 +52,7 @@ class _ActiveDailyPractice extends ConsumerWidget {
     return PracticeSessionView(
       state: state,
       controller: controller,
-      doneLabel: 'Back to library',
+      doneLabel: context.l10n.backToLibrary,
       onDone: () {
         ref.invalidate(conceptMasteriesProvider);
         context.goNamed('home');

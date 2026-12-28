@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/ui/abstra_mark.dart';
+import '../../l10n/l10n.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.readOnboardingComplete});
@@ -11,43 +16,24 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeIn;
-  late Animation<double> _scale;
+class _SplashScreenState extends State<SplashScreen> {
+  late final Timer _timer;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
+    _timer = Timer(const Duration(seconds: 2), _continue);
+  }
 
-    _fadeIn = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
-
-    _scale = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
-
-    _controller.forward();
-
-    Future.delayed(const Duration(seconds: 2), () async {
-      if (!mounted) return;
-      var onboardingDone = false;
-      try {
-        onboardingDone = await (widget.readOnboardingComplete?.call() ??
-            _readOnboardingComplete());
-      } catch (_) {
-        // A failed read uses the same default as a missing key.
-      }
-      if (mounted) {
-        context.goNamed(onboardingDone ? 'home' : 'onboarding');
-      }
-    });
+  Future<void> _continue() async {
+    var onboarded = false;
+    try {
+      onboarded = await (widget.readOnboardingComplete?.call() ??
+          _readOnboardingComplete());
+    } catch (_) {
+      // A failed read uses the same default as a missing key.
+    }
+    if (mounted) context.goNamed(onboarded ? 'home' : 'onboarding');
   }
 
   Future<bool> _readOnboardingComplete() async {
@@ -57,26 +43,19 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    _controller.dispose();
+    _timer.cancel();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: FadeTransition(
-        opacity: _fadeIn,
-        child: ScaleTransition(
-          scale: _scale,
-          child: SizedBox.expand(
-            child: Image.asset(
-              'assets/images/home-screen.png',
-              fit: BoxFit.contain,
-            ),
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: AbstraMark.background,
+        body: Center(
+          child: Semantics(
+            image: true,
+            label: context.l10n.appName,
+            child: const AbstraMark(),
           ),
         ),
-      ),
-    );
-  }
+      );
 }

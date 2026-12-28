@@ -3,6 +3,7 @@ import 'package:ergo/core/models/exercise.dart';
 import 'package:ergo/features/daily/daily_session_planner.dart';
 import 'package:ergo/features/daily/daily_session_providers.dart';
 import 'package:ergo/features/daily/daily_session_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,7 +56,11 @@ void main() {
         overrides: [
           dailySessionPlanProvider.overrideWith((ref) async => plan),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();

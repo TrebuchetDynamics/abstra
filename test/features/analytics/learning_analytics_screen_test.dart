@@ -5,6 +5,7 @@ import 'package:ergo/core/models/review_response.dart';
 import 'package:ergo/features/analytics/learning_analytics.dart';
 import 'package:ergo/features/analytics/learning_analytics_providers.dart';
 import 'package:ergo/features/analytics/learning_analytics_screen.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,7 +83,11 @@ void main() {
         overrides: [
           learningAnalyticsProvider.overrideWith((ref) async => stats)
         ],
-        child: const MaterialApp(home: LearningAnalyticsScreen()),
+        child: const MaterialApp(
+            locale: Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: LearningAnalyticsScreen()),
       ),
     );
     await tester.pumpAndSettle();

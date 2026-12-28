@@ -4,6 +4,7 @@ import 'package:ergo/core/models/concept_relationship.dart';
 import 'package:ergo/core/models/concept_mastery.dart';
 import 'package:ergo/core/repositories/learning_providers.dart';
 import 'package:ergo/features/concepts/concept_page.dart';
+import 'package:ergo/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,7 +94,11 @@ void main() {
             ],
           ),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();

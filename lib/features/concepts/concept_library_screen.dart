@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/models/concept.dart';
 import '../../core/repositories/learning_providers.dart';
 
@@ -13,23 +14,23 @@ class ConceptLibraryScreen extends ConsumerWidget {
     final concepts = ref.watch(conceptsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Concept library',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        title: Text(
+          context.l10n.library,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(
-            tooltip: 'Open recommended skill path',
+            tooltip: context.l10n.openSkills,
             onPressed: () => context.pushNamed('skills'),
             icon: const Icon(Icons.route_outlined),
           ),
           IconButton(
-            tooltip: 'Explore knowledge graph',
+            tooltip: context.l10n.openGraph,
             onPressed: () => context.pushNamed('graph'),
             icon: const Icon(Icons.hub_outlined),
           ),
           IconButton(
-            tooltip: 'Search concepts and exercises',
+            tooltip: context.l10n.openSearch,
             onPressed: () => context.pushNamed('search'),
             icon: const Icon(Icons.search),
           ),
@@ -59,6 +60,9 @@ class _ConceptLibraryContent extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final horizontalPadding = constraints.maxWidth >= 800 ? 32.0 : 16.0;
+        final scaledWidth = MediaQuery.textScalerOf(context).scale(360);
+        final columns =
+            (constraints.maxWidth / scaledWidth).floor().clamp(1, 3);
         return CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -83,7 +87,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Abstra',
+                            context.l10n.appName,
                             style: Theme.of(context)
                                 .textTheme
                                 .headlineLarge
@@ -95,7 +99,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Learn the patterns behind everything.',
+                            context.l10n.tagline,
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -115,7 +119,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  '${concepts.length} reusable patterns',
+                                  context.l10n.patternCount(concepts.length),
                                   style: TextStyle(
                                     fontWeight: FontWeight.w600,
                                     color: scheme.onPrimaryContainer,
@@ -128,7 +132,7 @@ class _ConceptLibraryContent extends StatelessWidget {
                           FilledButton.icon(
                             onPressed: () => context.pushNamed('daily'),
                             icon: const Icon(Icons.today_outlined),
-                            label: const Text('Plan today’s session'),
+                            label: Text(context.l10n.planSession),
                             style: FilledButton.styleFrom(
                               minimumSize: const Size(180, 48),
                             ),
@@ -158,14 +162,14 @@ class _ConceptLibraryContent extends StatelessWidget {
                       runSpacing: 8,
                       children: [
                         Text(
-                          'Explore concepts',
+                          context.l10n.exploreConcepts,
                           style:
                               Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontWeight: FontWeight.w700,
                                   ),
                         ),
                         Text(
-                          'Foundations',
+                          context.l10n.foundations,
                           style: TextStyle(
                             color: scheme.onSurfaceVariant,
                             fontWeight: FontWeight.w600,
@@ -184,16 +188,27 @@ class _ConceptLibraryContent extends StatelessWidget {
                 horizontalPadding,
                 32,
               ),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 420,
-                  mainAxisExtent: 220,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                ),
+              sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
-                  (context, index) => _ConceptCard(concept: concepts[index]),
-                  childCount: concepts.length,
+                  (context, row) {
+                    final start = row * columns;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (var offset = 0; offset < columns; offset++)
+                            Expanded(
+                              child: start + offset < concepts.length
+                                  ? _ConceptCard(
+                                      concept: concepts[start + offset])
+                                  : const SizedBox.shrink(),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                  childCount: (concepts.length / columns).ceil(),
                 ),
               ),
             ),
@@ -214,7 +229,7 @@ class _ConceptCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
-      label: 'Open ${concept.name}',
+      label: context.l10n.openConcept(concept.name),
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -244,7 +259,7 @@ class _ConceptCard extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      'Level ${concept.difficulty}',
+                      context.l10n.level(concept.difficulty),
                       style: TextStyle(
                         color: scheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
@@ -260,24 +275,23 @@ class _ConceptCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   concept.name,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                 ),
                 const SizedBox(height: 8),
-                Expanded(
-                  child: Text(
-                    concept.summary,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: scheme.onSurfaceVariant,
-                      height: 1.45,
-                    ),
+                Text(
+                  concept.summary,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.45,
                   ),
                 ),
+                const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -292,7 +306,7 @@ class _ConceptCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        _label(domain),
+                        context.l10n.domainLabel(domain),
                         style: Theme.of(context).textTheme.labelMedium,
                       ),
                     );
@@ -312,11 +326,11 @@ class _EmptyLibrary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(32),
         child: Text(
-          'No concepts are installed yet.',
+          context.l10n.libraryEmpty,
           textAlign: TextAlign.center,
         ),
       ),
@@ -339,24 +353,16 @@ class _LibraryError extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline_rounded, size: 40),
             const SizedBox(height: 12),
-            const Text('The concept library could not be loaded.'),
+            Text(context.l10n.libraryError),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try again'),
+              label: Text(context.l10n.retry),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-String _label(String value) {
-  return value
-      .split('_')
-      .where((part) => part.isNotEmpty)
-      .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-      .join(' ');
 }

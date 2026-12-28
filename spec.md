@@ -51,13 +51,17 @@ All choices are concept IDs in 57 exercises. Exercise `domains` and `transfer_do
 
 ## Language and content architecture
 
-**Phase 2** introduces Flutter `gen-l10n` with `lib/l10n/app_en.arb` and `lib/l10n/app_es.arb`. Keep keys and placeholders paired, use complete messages and ICU plurals, and replace slug formatting with localized lookups for exercise and relationship types, domains, applications and tags. Include semantics, errors, tooltips, notifications, charts, dates and embedded image text.
+**Phase 2a** uses Flutter `gen-l10n` with [English](lib/l10n/app_en.arb) and [Spanish](lib/l10n/app_es.arb) ARBs. Generate the ignored Dart bindings with `flutter pub get`. Use complete ICU messages for labels, plurals, errors, semantics and tooltips. Resolve exercise and relationship types and the [domain and tag vocabulary](lib/l10n/terms.dart) through the catalog. Search folds accents and case and includes localized metadata. Display concept names for concept-ID choices and keep the original values for grading.
 
-Persist System, English or Español. Resolve System by language code, mapping Spanish variants to Spanish and other languages to English. Keep regional number conventions distinct from string selection. Handle Android 13+ per-app selection via `locales_config.xml`. Format and parse values such as `1,234.5` in Mexico and `1.234,5` in Spain. Request clarification without consuming a try on ambiguous input. Fold accents and case for search. Gate Spanish behind a debug flag until phase 6.
+[LanguagePolicy](lib/l10n/language.dart) enables Spanish only in debug builds with `ABSTRA_SPANISH_PREVIEW=true`. System uses the primary device language, with Spanish for `es-*` in preview and English otherwise. Persist explicit choices under `abstra.language` and remove that preference for System. A locale change updates the existing router. Profile, release and default debug builds support only English, even on a Spanish device or with a stored Spanish choice. The Android 13+ [locale configuration](android/app/src/main/res/xml/locales_config.xml) lists only `en` until phase 6.
+
+The [Flutter splash](lib/features/splash/splash_screen.dart) paints a text-free mark. About contains the dev-Aatif and MIT credit. The five legacy feature directories listed in the [widget text check](test/l10n/hardcoded_text_test.dart) remain in English until phase 4 removes their routes and entry points. The bundled content remains English during interface testing.
+
+**Phase 2b** must first test the current foreign-key setting. Keep SQLite foreign keys disabled. When a pack drops a concept or exercise, mark it retired. Exclude retired items from practice, search and the library while keeping their history and mastery readable. Test the schema-8 upgrade and pack refresh with previously reviewed items. Prove overlay loading with three concepts and at least one exercise of each type.
 
 Store translations under `assets/packs/<pack>/i18n/es/`, mirroring source files. List each asset directory in `pubspec.yaml`. Overlays contain the source ID, source hash, translated text, ordered display labels where needed and review status. Keep exercise type, difficulty, canonical choice values and answers in the source. Localize concept-ID choices through the concept name. Preserve choice identity for grading, ordering and `choice_diagrams`.
 
-Install overlays alongside the source in tables keyed by ID and locale. Return localized views from repositories. Bump the owning pack version on overlay changes. Keep the same round, source IDs and learning records through locale changes. **Phase 6** requires a glossary, full coverage and valid hashes. Mark machine drafts `review: pending` and list them in the PR. Only human reviewers may mark them reviewed.
+Install overlays alongside the source in tables keyed by ID and locale. Return localized views from repositories. Bump the owning pack version on overlay changes. Keep the same round, source IDs and learning records through locale changes. **Phase 6** requires a glossary, full coverage and valid hashes. Enable Spanish in the app and add `es` to the Android locale list together. Mark machine drafts `review: pending` and list them in the PR. Only human reviewers may mark them reviewed.
 
 ## Adaptive training and workout state
 
@@ -69,7 +73,9 @@ Keep latency in history. Remove latency and confidence from mastery and scheduli
 
 ## Stations
 
-**Phase 5** puts deterministic generators and checkers in `lib/core/drills/` without Flutter imports. Key puzzles by station, level and seed. Levels range from 1 to 10. Two consecutive passes raise the level by one and a miss lowers it by one. Keep drill history and progress in dedicated tables because `review_history` requires a concept.
+**Phase 5** introduces regional numeric input. Parse and format `1,234.5` in Mexico and `1.234,5` in Spain. Ask again without consuming a try when input is ambiguous.
+
+Put deterministic generators and checkers in `lib/core/drills/` without Flutter imports. Key puzzles by station, level and seed. Levels range from 1 to 10. Two consecutive passes raise the level by one and a miss lowers it by one. Keep drill history and progress in dedicated tables because `review_history` requires a concept.
 
 | Station | Interaction and scoring |
 | --- | --- |
