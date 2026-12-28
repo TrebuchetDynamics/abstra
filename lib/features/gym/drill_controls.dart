@@ -169,6 +169,9 @@ class NumberPad extends StatelessWidget {
     final s = context.l10n;
     final mark = GymNumbers.of(context).decimal;
     final color = Theme.of(context).colorScheme.onSurface;
+    // Several taps can arrive before Flutter builds the next frame. Each
+    // callback must continue from the last tap, not the last frame.
+    var buffer = entry;
     Widget key(String digit) {
       final erase = digit.isEmpty;
       final extra = digit == '.';
@@ -181,8 +184,10 @@ class NumberPad extends StatelessWidget {
         onKey();
         final updated = extra && !decimal
             ? ''
-            : inputDigit(entry, digit, maxDigits: maxDigits);
-        if (updated != entry) onChange(updated);
+            : inputDigit(buffer, digit, maxDigits: maxDigits);
+        if (updated == buffer) return;
+        buffer = updated;
+        onChange(updated);
       }
 
       return Expanded(

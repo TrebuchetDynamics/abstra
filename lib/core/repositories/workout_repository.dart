@@ -110,13 +110,25 @@ class WorkoutRepository {
           whereArgs: [station.name],
           orderBy: 'id DESC',
           limit: 5);
-      final used = recent.map((r) => r['item_key']).toSet();
+      final used = recent.map((r) => r['item_key'] as String).toSet();
+      final alternate = station == Station.estimate &&
+          ((level >= 5 && level <= 6) || level >= 9);
+      final last = used.firstOrNull;
+      int? fresh;
       for (var i = 0; i < 32; i++) {
-        if (!used.contains(generatePuzzle(station, level, seed + i).key)) {
-          return seed + i;
-        }
+        // Neighboring seeds can give the same first random choice. Space
+        // retries out to keep both methods available at mixed levels.
+        final candidate = seed + i * 104729;
+        final puzzle = generatePuzzle(station, level, candidate);
+        if (used.contains(puzzle.key)) continue;
+        fresh ??= candidate;
+        if (alternate &&
+            puzzle is Estimate &&
+            last != null &&
+            last.startsWith('${puzzle.kind.name}:')) continue;
+        return candidate;
       }
-      return seed;
+      return fresh ?? seed;
     }
     // Select unseen first, then the least recently seen *in the current
     // neighborhood*. The adjusted seed also regenerates this exact item.
@@ -156,6 +168,7 @@ class WorkoutRepository {
       initialLevels: {
         for (final s in Station.values) s: initial[s.name] as int
       },
+      finalLevels: run['finished_at'] == null ? const {} : await _levels(tx),
       results: [
         for (final row in rows)
           if (row['graded_at'] != null)
@@ -164,7 +177,8 @@ class WorkoutRepository {
                 row['passed'] == 1,
                 row['level_before'] as int,
                 row['level_after'] as int,
-                (row['error_percent'] as num?)?.toDouble()),
+                (row['error_percent'] as num?)?.toDouble(),
+                playedLevel: row['level'] as int),
       ],
       attemptId: last['id'] as int,
       position: last['position'] as int,

@@ -37,23 +37,22 @@ enum SimpleIdea {
 }
 
 enum TripleRule {
-  increasing((2, 4, 6), SimpleIdea.equalSteps),
-  allEven((2, 6, 8), SimpleIdea.increasing),
-  lastLargest((1, 3, 7), SimpleIdea.increasing),
-  different((3, 6, 9), SimpleIdea.increasing),
-  middleLargest((3, 8, 3), SimpleIdea.outsideEqual),
-  nearEnds((4, 9, 4), SimpleIdea.outsideEqual),
-  evenSum((2, 4, 8), SimpleIdea.allEven),
-  repetition((3, 3, 7), SimpleIdea.firstTwoEqual),
-  oneEven((3, 6, 9), SimpleIdea.middleEven),
-  average((2, 5, 8), SimpleIdea.increasing),
-  sum((2, 5, 7), SimpleIdea.lastLargest),
-  triangle((3, 4, 5), SimpleIdea.increasing),
-  multipleOfThree((3, 6, 12), SimpleIdea.multipleOfThree),
-  commonFactor((2, 6, 10), SimpleIdea.allEven);
+  increasing(SimpleIdea.equalSteps),
+  allEven(SimpleIdea.increasing),
+  lastLargest(SimpleIdea.increasing),
+  different(SimpleIdea.increasing),
+  middleLargest(SimpleIdea.outsideEqual),
+  nearEnds(SimpleIdea.outsideEqual),
+  evenSum(SimpleIdea.allEven),
+  repetition(SimpleIdea.firstTwoEqual),
+  oneEven(SimpleIdea.middleEven),
+  average(SimpleIdea.increasing),
+  sum(SimpleIdea.lastLargest),
+  triangle(SimpleIdea.increasing),
+  multipleOfThree(SimpleIdea.multipleOfThree),
+  commonFactor(SimpleIdea.allEven);
 
-  const TripleRule(this.example, this.idea);
-  final Triple example;
+  const TripleRule(this.idea);
   final SimpleIdea idea;
 
   bool accepts(Triple triple) {
@@ -118,7 +117,22 @@ class RulePuzzle implements Puzzle {
   Station get station => Station.rule;
   @override
   String get key => rule.name;
-  Triple get example => rule.example;
+  // The same rule shouldn't be recognizable by its starting numbers.
+  // Every example also supports a tempting alternative the player can test.
+  static final _examples = {
+    for (final rule in TripleRule.values)
+      rule: [
+        for (var a = 1; a <= 12; a++)
+          for (var b = 1; b <= 12; b++)
+            for (var c = 1; c <= 12; c++)
+              if ((a != b || b != c) &&
+                  rule.accepts((a, b, c)) &&
+                  rule.idea.accepts((a, b, c)))
+                (a, b, c),
+      ],
+  };
+
+  late final Triple example = DrillRandom(seed).pick(_examples[rule]!);
 
   static List<TripleRule> pool(int level) {
     final center = ((level - 1) * (TripleRule.values.length - 1) / 9).round();

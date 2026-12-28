@@ -35,6 +35,9 @@ void main() {
       expect(us.typing(entry.key), entry.value);
     }
     expect(es.typing('1234.50'), '1.234,50');
+    expect(es.percent(0.002), '<0,1');
+    expect(mx.percent(10), '10');
+    expect(mx.percent(10.01, missedLimit: 10), '>10');
     expect(es.value(1234567.8901), '1.234.567,8901');
     expect(mx.value(1234567.8901), '1,234,567.8901');
     String add(String current, String key) =>
@@ -120,9 +123,12 @@ void main() {
     void sequence() {
       controller.key();
       controller.commit();
-      controller.result(const RoundResult(Station.rule, true, 5, 5, null));
-      controller.result(const RoundResult(Station.rule, false, 5, 4, null));
-      controller.result(const RoundResult(Station.rule, true, 4, 5, null));
+      controller.result(
+          const RoundResult(Station.rule, true, 5, 5, null, playedLevel: 5));
+      controller.result(
+          const RoundResult(Station.rule, false, 5, 4, null, playedLevel: 5));
+      controller.result(
+          const RoundResult(Station.rule, true, 4, 5, null, playedLevel: 4));
     }
 
     sequence();

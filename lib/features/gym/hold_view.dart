@@ -42,7 +42,7 @@ class HoldView extends StatelessWidget {
                 station: Station.hold,
                 onTap: draft.entry.isEmpty
                     ? null
-                    : () => controller.commit(draft)),
+                    : () => controller.commit(controller.currentDraft)),
           ]));
     }
     final step = draft.step == 0 ? null : puzzle.steps[draft.step - 1];

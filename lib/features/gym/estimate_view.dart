@@ -31,10 +31,11 @@ class EstimateView extends StatelessWidget {
         PuzzleNumber(numbers.expression(puzzle),
             size: 92, spoken: numbers.spoken(s, puzzle)),
         if (puzzle.kind == EstimateKind.growth)
-          Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child:
-                  Text(numbers.spoken(s, puzzle), textAlign: TextAlign.center)),
+          ExcludeSemantics(
+              child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: Text(numbers.spoken(s, puzzle),
+                      textAlign: TextAlign.center))),
       ]),
       footer: Column(mainAxisSize: MainAxisSize.min, children: [
         Padding(
@@ -48,7 +49,9 @@ class EstimateView extends StatelessWidget {
             onChange: (entry) => controller.edit(EstimateDraft(entry))),
         DrillButton(s.gymCommit,
             station: Station.estimate,
-            onTap: draft.entry.isEmpty ? null : () => controller.commit(draft)),
+            onTap: draft.entry.isEmpty
+                ? null
+                : () => controller.commit(controller.currentDraft)),
       ]),
     );
   }
@@ -89,7 +92,10 @@ class EstimateReveal extends StatelessWidget {
                 children: [
                   GradeLabel(passed),
                   const SizedBox(height: 8),
-                  PuzzleNumber(s.gymOff(numbers.percent(error)), size: 45),
+                  PuzzleNumber(
+                      s.gymOff(numbers.percent(error,
+                          missedLimit: passed ? null : puzzle.tolerance)),
+                      size: 45),
                   if (factor != null)
                     Text(s.gymFactor(numbers.value(factor, 1)),
                         textAlign: TextAlign.center,

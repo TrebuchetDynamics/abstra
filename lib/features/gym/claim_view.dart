@@ -24,7 +24,7 @@ class _ClaimViewState extends State<ClaimView> {
   InputIssue? _issue;
 
   void _try() {
-    final draft = widget.draft;
+    final draft = widget.controller.currentDraft as ClaimDraft;
     final claim = widget.puzzle.claim;
     final issue = draft.issue(claim);
     if (issue != null) {
@@ -41,7 +41,7 @@ class _ClaimViewState extends State<ClaimView> {
   }
 
   void _decide(ClaimDecision decision) {
-    final draft = widget.draft;
+    final draft = widget.controller.currentDraft as ClaimDraft;
     widget.controller.commit(
         ClaimDraft(tries: draft.tries, entry: draft.entry, decision: decision));
   }
@@ -68,6 +68,7 @@ class _ClaimViewState extends State<ClaimView> {
     final label = switch (_issue) {
       InputIssue.duplicate => s.gymDuplicate,
       InputIssue.outOfRange => s.gymInvalid,
+      null when draft.tries.isEmpty => s.gymFirstTry,
       null => s.gymTryCount(draft.tries.length + 1),
     };
     return DrillLayout(

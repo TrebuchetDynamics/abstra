@@ -34,10 +34,12 @@ class Hold implements Puzzle {
   String get key =>
       '$start:${steps.map((s) => '${s.operation.symbol}${s.operand}').join()}';
 
+  static int stepCount(int level) => 4 + level ~/ 2;
+
   factory Hold.generate(int level, int seed) {
     final rng = DrillRandom(seed);
     final start = rng.between(8, 12 + 7 * level);
-    final count = 4 + level ~/ 2;
+    final count = stepCount(level);
     final steps = <HoldStep>[];
     final seen = {start};
     var current = start;

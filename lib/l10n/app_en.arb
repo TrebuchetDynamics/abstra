@@ -1144,7 +1144,7 @@
   "gymStartWorkout": "Start workout",
   "gymResume": "Resume",
   "gymAgain": "Train again",
-  "gymStreak": "{days, plural, =1{1 day in a row} other{{days} days in a row}}",
+  "gymStreak": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
   "@gymStreak": {
     "placeholders": {
       "days": {
@@ -1434,30 +1434,36 @@
       }
     }
   },
-  "gymRoundDivide": "Use nearby numbers. {left} ÷ {right} ≈ {result}.",
+  "gymRoundDivide": "Try {guess} × {divisor} = {product}, close to {value}.",
   "@gymRoundDivide": {
     "placeholders": {
-      "left": {
+      "guess": {
         "type": "String"
       },
-      "right": {
+      "divisor": {
         "type": "String"
       },
-      "result": {
+      "product": {
+        "type": "String"
+      },
+      "value": {
         "type": "String"
       }
     }
   },
-  "gymRoundRatio": "Group the factors. {left} × ({right} ÷ {divisor}) ≈ {result}.",
+  "gymRoundRatio": "Divide first. {left} ÷ {divisor} ≈ {factor}, then {factor} × {other} = {result}.",
   "@gymRoundRatio": {
     "placeholders": {
       "left": {
         "type": "String"
       },
-      "right": {
+      "divisor": {
         "type": "String"
       },
-      "divisor": {
+      "factor": {
+        "type": "String"
+      },
+      "other": {
         "type": "String"
       },
       "result": {
@@ -1496,13 +1502,56 @@
       }
     }
   },
-  "gymRoundGrowth": "Start with {amount}. Add {simple} in simple interest and about {extra} in interest on interest to get {result}.",
+  "gymRoundGrowth": "Ignore compounding for a first estimate. {rate}% × {years} = {extra}%. Add that to {amount} for about {result}.",
   "@gymRoundGrowth": {
     "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "String"
+      },
       "amount": {
         "type": "String"
       },
-      "simple": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoubles": "72 ÷ {rate} ≈ {period} years per doubling. Use {amount} × {multiple} ≈ {result}.",
+  "@gymDoubles": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "multiple": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoublePlus": "72 ÷ {rate} ≈ {period} years to double. Then add {rate}% × {remaining} = {extra}% to the doubled amount for about {result}.",
+  "@gymDoublePlus": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "remaining": {
         "type": "String"
       },
       "extra": {
@@ -1616,6 +1665,7 @@
   "gymTry": "Try it",
   "gymAlways": "Always true",
   "gymStuck": "I’m stuck",
+  "gymFirstTry": "Can you break it? 6 tries.",
   "gymTryCount": "Try {current} of 6",
   "@gymTryCount": {
     "placeholders": {
@@ -1877,6 +1927,45 @@
   "gymPossible": "Can’t tell",
   "gymNoProbes": "Try a case where the two ideas predict different results.",
   "gymClaimLimit": "Six tries used. Decide whether the claim always holds.",
+  "gymChangeNumbers": "Swipe or tap a number to change it.",
+  "gymEvenResult": "{math}, even",
+  "@gymEvenResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOddResult": "{math}, odd",
+  "@gymOddResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRemainders": "Digit sum {sum}. Both leave {remainder}.",
+  "@gymRemainders": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDigitSums": "Double {value} · digit sum {sums}",
+  "@gymDigitSums": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "sums": {
+        "type": "String"
+      }
+    }
+  },
   "gymClaimSquareGreater": "n² is always greater than n.",
   "gymClaimConsecutiveEven": "n² + n is always even.",
   "gymClaimConsecutiveOdd": "n + (n + 1) is always odd.",

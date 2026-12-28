@@ -17,9 +17,12 @@ class GymOverview {
 
 class RoundResult {
   const RoundResult(
-      this.station, this.passed, this.before, this.after, this.errorPercent);
+      this.station, this.passed, this.before, this.after, this.errorPercent,
+      {required this.playedLevel});
   final Station station;
   final bool passed;
+  // A solo session can change the station level after this puzzle was made.
+  final int playedLevel;
   final int before;
   final int after;
   final double? errorPercent;
@@ -31,6 +34,7 @@ class Workout {
     required this.solo,
     required this.startDay,
     required this.initialLevels,
+    required this.finalLevels,
     required this.results,
     required this.attemptId,
     required this.position,
@@ -44,6 +48,9 @@ class Workout {
   final Station? solo;
   final String startDay;
   final Map<Station, int> initialLevels;
+
+  /// Populated at grading of the last round, including any solo practice.
+  final Map<Station, int> finalLevels;
   final List<RoundResult> results;
   final int attemptId;
   final int position;
@@ -56,16 +63,13 @@ class Workout {
   int get passes => results.where((r) => r.passed).length;
   RoundResult? get result => results.length > position ? results.last : null;
   bool get finished => results.length == count;
-  Map<Station, int> get finalLevels => {
-        ...initialLevels,
-        for (final result in results) result.station: result.after
-      };
 
   Workout edit(DrillDraft next) => Workout(
       id: id,
       solo: solo,
       startDay: startDay,
       initialLevels: initialLevels,
+      finalLevels: finalLevels,
       results: results,
       attemptId: attemptId,
       position: position,

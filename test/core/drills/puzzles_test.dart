@@ -48,16 +48,20 @@ void main() {
   for (var level = 1; level <= 10; level++) {
     test('level $level · 2,000 seeds per station', () {
       final kinds = <EstimateKind>{};
-      final rules = <TripleRule>{};
+      final growth = <(int, int)>{};
+      final examples = <TripleRule, Set<Triple>>{};
       final claims = <Claim>{};
       for (var seed = 0; seed < 2000; seed++) {
         final estimate = Estimate.generate(level, seed);
         kinds.add(estimate.kind);
+        if (estimate.kind == EstimateKind.growth) {
+          growth.add((estimate.b, estimate.c));
+        }
         _estimate(estimate, level, seed);
         _hold(Hold.generate(level, seed), level, seed);
         final rule = RulePuzzle.generate(level, seed);
         _rule(rule, level, seed);
-        rules.add(rule.rule);
+        (examples[rule.rule] ??= {}).add(rule.example);
         final puzzle = ClaimPuzzle.generate(level, seed);
         final claim = puzzle.claim;
         claims.add(claim);
@@ -76,7 +80,19 @@ void main() {
             <= 8 => [EstimateKind.ratio],
             _ => [EstimateKind.power, EstimateKind.growth],
           }));
-      expect(rules, unorderedEquals(RulePuzzle.pool(level)));
+      expect(examples.keys, unorderedEquals(RulePuzzle.pool(level)));
+      if (level >= 9) {
+        expect(
+            growth,
+            unorderedEquals([
+              for (final rate in [5, 10, 15, 20, 25])
+                for (var years = 3; years <= (level == 9 ? 4 : 6); years++)
+                  (rate, years),
+            ]));
+      }
+      for (final group in examples.values) {
+        expect(group.length, greaterThanOrEqualTo(12));
+      }
       expect(claims, unorderedEquals(ClaimPuzzle.pool(level)));
     });
   }
@@ -145,8 +161,6 @@ void main() {
         {for (var level = 1; level <= 10; level++) ...RulePuzzle.pool(level)},
         unorderedEquals(TripleRule.values));
     for (final rule in TripleRule.values) {
-      expect(rule.accepts(rule.example), isTrue);
-      expect(rule.idea.accepts(rule.example), isTrue);
       expect([
         for (var a = 0; a < 10; a++)
           for (var b = 0; b < 10; b++)
@@ -226,9 +240,13 @@ void _rule(RulePuzzle puzzle, int level, int seed) {
   final rule = puzzle.rule;
   final probes = [...puzzle.exam([]), (0, 0, 0), (99, 99, 99)];
   final six = puzzle.exam(probes);
-  final again = RulePuzzle.generate(level, seed).exam(probes);
+  final replay = RulePuzzle.generate(level, seed);
+  final again = replay.exam(probes);
   final truth = six.map(rule.accepts).toList();
-  if (six.length != 6 ||
+  if (!rule.accepts(puzzle.example) ||
+      !rule.idea.accepts(puzzle.example) ||
+      puzzle.example != replay.example ||
+      six.length != 6 ||
       six.toSet().length != 6 ||
       six.any((t) =>
           t == puzzle.example ||

@@ -213,6 +213,43 @@ void main() {
     expect((await repo.overview()).streak, 0);
   });
 
+  test(
+      'solo practice during a break keeps the puzzle and the real final levels',
+      () async {
+    var run = await repo.start();
+    while (run.position < 6) {
+      run = await repo.advance(await repo.commit(run.edit(_solve(run.puzzle))));
+    }
+    final practice = await repo.start(Station.estimate);
+    final extra = await repo.commit(practice.edit(_solve(practice.puzzle)));
+    expect(extra.result!.after, 10);
+    final resumed = await repo.start();
+    expect(resumed.attemptId, run.attemptId);
+    final complete = await repo.commit(resumed.edit(_solve(resumed.puzzle)));
+    expect(complete.passes, 7);
+    expect(complete.finalLevels, (await repo.overview()).levels);
+  });
+
+  test('mixed Estimate levels alternate methods and avoid recent puzzles',
+      () async {
+    for (final level in [5, 6, 9, 10]) {
+      final recent = <String>[];
+      EstimateKind? previous;
+      for (var i = 0; i < 12; i++) {
+        await service.db.update('station_levels', {'level': level},
+            where: 'station=?', whereArgs: [Station.estimate.name]);
+        final run = await repo.start(Station.estimate);
+        final puzzle = run.puzzle as Estimate;
+        expect(puzzle.kind, isNot(previous));
+        expect(recent, isNot(contains(puzzle.key)));
+        previous = puzzle.kind;
+        recent.add(puzzle.key);
+        if (recent.length > 5) recent.removeAt(0);
+        await repo.commit(run.edit(_solve(puzzle)));
+      }
+    }
+  });
+
   test('even a constant seed exhausts nearby claims before a repeat', () async {
     final seen = <String>[];
     for (var i = 0; i <= ClaimPuzzle.pool(1).length; i++) {
@@ -260,9 +297,10 @@ void main() {
       'eight tests max, one strategy nudge and no grade until classification six',
       () {
     final puzzle = RulePuzzle.generate(1, 0);
+    expect(puzzle.rule, TripleRule.increasing);
     var draft = RuleDraft(puzzle.example);
     for (var i = 0; i < 9; i++) {
-      draft = draft.turn(2, 6 + i).test();
+      draft = draft.turn(2, puzzle.example.$3 + i + 1).test();
       expect(draft.nudge(puzzle.rule), i == 2);
     }
     expect(draft.probes, hasLength(8));

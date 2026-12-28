@@ -46,6 +46,9 @@ class WorkoutController extends StateNotifier<AsyncValue<Workout>> {
   bool _busy = false;
   Future<void> get settled => _pending;
 
+  // Buttons can receive an action before a key press has painted.
+  DrillDraft get currentDraft => state.requireValue.draft;
+
   Future<void> _load(Station? solo) async {
     final loaded = await AsyncValue.guard(() => _repo.start(solo));
     if (mounted) state = loaded;

@@ -44,8 +44,14 @@ class GymNumbers {
         places == 0 ? fixed : fixed.replaceFirst(RegExp(r'\.?0+$'), ''));
   }
 
-  String percent(double number) =>
-      number > 0 && number < 0.05 ? '<${value(0.1)}' : value(number, 1);
+  String percent(double number, {int? missedLimit}) {
+    if (number > 0 && number < 0.05) return '<${value(0.1)}';
+    // A miss by a fraction of a percent mustn't read like a passing answer.
+    if (missedLimit != null && number < missedLimit + 0.05) {
+      return '>${value(missedLimit)}';
+    }
+    return value(number, 1);
+  }
 
   String _exponent(int n) =>
       n.toString().split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[int.parse(d)]).join();
@@ -79,17 +85,16 @@ class GymNumbers {
     final result = f(e.shortcut, 2);
     switch (e.kind) {
       case EstimateKind.product:
-        final r = e.rounded;
+        final r = e.roundedProduct;
         if (r.left == e.a && r.right == e.b) {
           return s.gymSplitProduct(f(e.a), f(e.b ~/ 10 * 10), f(e.b % 10));
         }
         return s.gymRoundProduct(f(r.left), f(r.right), result);
       case EstimateKind.quotient:
-        final r = e.rounded;
-        return s.gymRoundDivide(f(r.left), f(r.right), result);
+        return s.gymRoundDivide(result, f(e.b), f(e.shortcut * e.b), f(e.a));
       case EstimateKind.ratio:
-        final r = e.rounded;
-        return s.gymRoundRatio(f(r.left), f(r.right), f(r.divisor), result);
+        final r = e.roundedRatio;
+        return s.gymRoundRatio(f(e.a), f(e.c), f(r.factor), f(r.other), result);
       case EstimateKind.root:
         return s.gymRoundRoot(result, f(e.shortcut * e.shortcut), f(e.a));
       case EstimateKind.power:
@@ -97,9 +102,17 @@ class GymNumbers {
         return s.gymRoundPower(
             f(1000), f(multiplier), f(e.shortcut ~/ multiplier), result);
       case EstimateKind.growth:
-        final simple = e.a * e.b * e.c / 100;
-        return s.gymRoundGrowth(
-            f(e.a), f(simple), f(e.shortcut - e.a - simple, 2), result);
+        final steps = e.growthSteps;
+        final extra = f(e.b * steps.yearsLeft);
+        if (steps.multiple == 1) {
+          return s.gymRoundGrowth(e.b, e.c, extra, f(e.a), result);
+        }
+        if (steps.yearsLeft == 0) {
+          return s.gymDoubles(
+              e.b, f(steps.period), f(e.a), f(steps.multiple), result);
+        }
+        return s.gymDoublePlus(
+            e.b, f(steps.period), f(steps.yearsLeft), extra, result);
     }
   }
 }
@@ -128,6 +141,10 @@ extension DrillCopy on AppLocalizations {
     final math = check.math;
     final result = switch (check.evidence) {
       Evidence.arithmetic => math,
+      Evidence.even => gymEvenResult(math),
+      Evidence.odd => gymOddResult(math),
+      Evidence.sameRemainder => gymRemainders(math, (n % 3).toString()),
+      Evidence.digitSums => gymDigitSums((2 * n).toString(), math),
       Evidence.prime => gymPrimeValue(math),
       Evidence.composite => gymComposite(math),
       Evidence.conditionAbsent => gymCondition(math),

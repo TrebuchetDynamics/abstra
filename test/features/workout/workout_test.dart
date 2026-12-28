@@ -18,6 +18,7 @@ import 'package:ergo/l10n/l10n.dart';
 import 'package:ergo/l10n/language.dart';
 import 'package:ergo/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,7 +35,19 @@ class _NoNetwork extends HttpOverrides {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(sqfliteFfiInit);
+  setUpAll(() async {
+    sqfliteFfiInit();
+    // Exercise real number and translation widths on compact screens.
+    final font = FontLoader('Inter')
+      ..addFont(rootBundle.load('assets/fonts/Inter-Variable.ttf'));
+    await font.load();
+  });
+  test('the offline app manifest requires no network permission', () {
+    final manifest =
+        File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, isNot(contains('android.permission.INTERNET')));
+  });
+
   late DatabaseService database;
   late ProviderContainer container;
 
@@ -116,14 +129,19 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  Future<void> enter(WidgetTester tester, String digits) async {
+  Future<void> enter(WidgetTester tester, String digits,
+      {bool viaSemantics = false}) async {
     for (final digit in digits.split('')) {
       final key = find.descendant(
           of: find.byType(NumberPad), matching: find.text(digit));
       expect(key, findsOneWidget);
       await tester.ensureVisible(key);
       await tester.pumpAndSettle();
-      await tester.tap(key);
+      if (viaSemantics) {
+        tester.semantics.tap(find.semantics.byLabel(digit));
+      } else {
+        await tester.tap(key);
+      }
       await tester.pumpAndSettle();
     }
     expect(tester.testTextInput.isVisible, isFalse);
@@ -148,12 +166,19 @@ void main() {
   }
 
   Future<void> play(WidgetTester tester, AppLanguage language,
-      {bool switchHalfway = false}) async {
+      {bool switchHalfway = false, bool viaSemantics = false}) async {
+    Future<void> activate(String label) async {
+      if (!viaSemantics) return tap(tester, label);
+      tester.semantics.tap(find.semantics.byLabel(label));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
     await open(tester,
         language: language, reduced: language == AppLanguage.spanish);
     var s = lookupAppLocalizations(language.locale!);
     final numbers = GymNumbers(const Locale('en', 'US'));
-    await tap(tester, s.gymStart);
+    await activate(s.gymStart);
     for (final (index, station) in workoutOrder.indexed) {
       fits(tester);
       final current = run();
@@ -170,13 +195,14 @@ void main() {
           hidden(tester, numbers.tip(s, puzzle));
           hidden(tester, exact);
           expect(accessible(tester), contains(numbers.spoken(s, puzzle)));
-          await enter(tester, puzzle.exact.round().toString());
-          if (index == 0) {
+          await enter(tester, puzzle.exact.round().toString(),
+              viaSemantics: viaSemantics);
+          if (index == 0 && !viaSemantics) {
             await tester.tap(find.text(s.gymCommit));
             await tester.tap(find.text(s.gymCommit));
             await tester.pumpAndSettle();
           } else {
-            await tap(tester, s.gymCommit);
+            await activate(s.gymCommit);
           }
           expect(find.text(s.gymExact(exact)), findsOneWidget);
           expect(find.text(numbers.tip(s, puzzle)), findsOneWidget);
@@ -205,7 +231,12 @@ void main() {
             if (i > 0) {
               hidden(tester, s.gymHoldStartValue(puzzle.start.toString()));
             }
-            await tester.tapAt(const Offset(180, 344));
+            if (viaSemantics) {
+              tester.semantics.tap(
+                  find.semantics.byLabel(RegExp(RegExp.escape(s.gymHoldTap))));
+            } else {
+              await tester.tapAt(const Offset(180, 344));
+            }
             await tester.pumpAndSettle();
           }
           fits(tester);
@@ -213,8 +244,8 @@ void main() {
           final answer = puzzle.totals.last.toString();
           hidden(tester, s.gymHoldAnswer(answer, answer));
           expect(find.text(answer), findsNothing);
-          await enter(tester, answer);
-          await tap(tester, s.gymCommit);
+          await enter(tester, answer, viaSemantics: viaSemantics);
+          await activate(s.gymCommit);
           expect(find.text(s.gymHoldAnswer(answer, answer)), findsOneWidget);
           expect(
               accessible(tester),
@@ -226,7 +257,7 @@ void main() {
         case ClaimPuzzle(:final claim):
           hidden(tester, s.proof(claim));
           expect(find.text(s.claimText(claim)), findsOneWidget);
-          await enter(tester, '2');
+          await enter(tester, '2', viaSemantics: viaSemantics);
           if (switchHalfway) {
             await container
                 .read(languageProvider.notifier)
@@ -237,45 +268,50 @@ void main() {
             expect((run().draft as ClaimDraft).entry, '2');
             expect(find.text(s.claimText(claim)), findsOneWidget);
           }
-          await tap(tester, s.gymTry);
+          await activate(s.gymTry);
           expect(find.text(s.worked(claim, 2)), findsOneWidget);
           hidden(tester, s.proof(claim));
           if (claim.counterexample == null) {
-            await tap(tester, s.gymAlways);
+            await activate(s.gymAlways);
           } else {
-            await enter(tester, claim.counterexample.toString());
-            await tap(tester, s.gymTry);
+            await enter(tester, claim.counterexample.toString(),
+                viaSemantics: viaSemantics);
+            await activate(s.gymTry);
           }
           expect(find.text(s.proof(claim)), findsOneWidget);
           expect(accessible(tester), contains(s.proof(claim)));
         case RulePuzzle puzzle:
           hidden(tester, s.ruleText(puzzle.rule));
+          final testButton = find.widgetWithText(DrillButton, s.gymTest);
+          expect(tester.widget<DrillButton>(testButton).onTap, isNull);
+          expect(find.text(s.gymChangeNumbers), findsOneWidget);
           final wheel = find.semantics.byLabel(s.gymWheel(1));
           tester.semantics.increase(wheel);
           await tester.pumpAndSettle();
           expect((run().draft as RuleDraft).wheels.$1, puzzle.example.$1 + 1);
+          expect(tester.widget<DrillButton>(testButton).onTap, isNotNull);
           tester.semantics.decrease(wheel);
           await tester.pumpAndSettle();
           expect((run().draft as RuleDraft).wheels, puzzle.example);
           tester.semantics.tap(wheel);
           await tester.pumpAndSettle();
           fits(tester);
-          await enter(tester, '22');
-          await tap(tester, s.gymWheelSet);
+          await enter(tester, '22', viaSemantics: viaSemantics);
+          await activate(s.gymWheelSet);
           expect((run().draft as RuleDraft).wheels.$1, 22);
-          await tap(tester, s.gymTest);
+          await activate(s.gymTest);
           final draft = run().draft as RuleDraft;
           final accepted = puzzle.rule.accepts(draft.wheels);
           expect(accessible(tester),
               contains(accepted ? s.gymFits : s.gymDoesNotFit));
-          await tap(tester, s.gymKnow);
+          await activate(s.gymKnow);
           final exam = puzzle.exam(draft.probes);
           for (final triple in exam) {
             fits(tester);
             hidden(tester, s.ruleText(puzzle.rule));
             hidden(tester, s.gymRuleScore(6));
             expect(accessible(tester), contains(s.spokenTriple(triple)));
-            await tap(tester,
+            await activate(
                 puzzle.rule.accepts(triple) ? s.gymFits : s.gymDoesNotFit);
           }
           expect(find.text(s.ruleText(puzzle.rule)), findsOneWidget);
@@ -287,11 +323,11 @@ void main() {
           await database.db
               .query('drill_attempts', where: 'graded_at IS NOT NULL'),
           hasLength(index + 1));
-      await tap(tester, index == 6 ? s.gymResults : s.gymNext);
+      await activate(index == 6 ? s.gymResults : s.gymNext);
     }
     expect(find.text(s.gymComplete), findsOneWidget);
     expect(find.text(s.gymPassCount(7, 7)), findsOneWidget);
-    await tap(tester, s.gymDone);
+    await activate(s.gymDone);
     expect(find.text(s.gymAgain), findsOneWidget);
     expect(find.text(s.gymStreak(1)), findsOneWidget);
     expect(find.text(s.level(8)), findsOneWidget);
@@ -310,6 +346,11 @@ void main() {
       await HttpOverrides.runWithHttpOverrides(
           () => play(tester, language), block);
       expect(block.attempts, 0);
+    });
+    testWidgets(
+        'all seven rounds through accessibility actions in ${language.name}',
+        (tester) async {
+      await play(tester, language, viaSemantics: true);
     });
   }
   testWidgets('changing language after entering a claim preserves the workout',
@@ -378,6 +419,27 @@ void main() {
     final feedback = await FeedbackSettings.read();
     expect(feedback.sound, isTrue);
     expect(feedback.haptics, isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('keypad keeps quick taps delivered in the same frame',
+      (tester) async {
+    await open(tester, language: AppLanguage.english, solo: Station.estimate);
+    for (final digit in '115'.split('')) {
+      await tester.tap(find.descendant(
+          of: find.byType(NumberPad), matching: find.text(digit)));
+    }
+    await tester.pumpAndSettle();
+    expect((run(Station.estimate).draft as EstimateDraft).entry, '115');
+    await tester.tap(
+        find.descendant(of: find.byType(NumberPad), matching: find.text('8')));
+    final strings = lookupAppLocalizations(const Locale('en'));
+    await tester.tap(find.text(strings.gymCommit));
+    await tester.pumpAndSettle();
+    final committed = run(Station.estimate);
+    expect(committed.result, isNotNull);
+    expect((committed.draft as EstimateDraft).entry, '1158');
+    expect(find.text(strings.gymGuess('1,158')), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -454,6 +516,11 @@ void main() {
         await check();
         switch (station) {
           case Station.estimate:
+            final numbers = GymNumbers(const Locale('es', 'MX'));
+            final puzzle = run(station).puzzle as Estimate;
+            final prompt = numbers.spoken(s, puzzle);
+            expect(find.text(prompt), findsOneWidget);
+            expect(prompt.allMatches(accessible(tester)), hasLength(1));
             await enter(tester, '999999999.99');
             await check();
             await tap(tester, s.gymCommit);

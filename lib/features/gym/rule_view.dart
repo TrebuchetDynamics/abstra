@@ -23,6 +23,7 @@ class RuleView extends StatelessWidget {
     final s = context.l10n;
     final rule = puzzle.rule;
     final full = draft.probes.length >= RuleDraft.limit;
+    final example = draft.wheels == puzzle.example;
     final repeated = draft.probes.contains(draft.wheels);
     final nudge = draft.nudge(rule);
     return DrillLayout(
@@ -55,9 +56,11 @@ class RuleView extends StatelessWidget {
                         ? s.gymTestLimit
                         : nudge
                             ? s.gymNudge
-                            : repeated && draft.wheels != draft.probes.last
-                                ? s.gymDuplicate
-                                : s.gymTests(draft.probes.length),
+                            : example
+                                ? s.gymChangeNumbers
+                                : repeated && draft.wheels != draft.probes.last
+                                    ? s.gymDuplicate
+                                    : s.gymTests(draft.probes.length),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         fontSize: 15,
@@ -75,7 +78,7 @@ class RuleView extends StatelessWidget {
         if (!full)
           DrillButton(s.gymTest,
               station: Station.rule,
-              onTap: repeated
+              onTap: example || repeated
                   ? null
                   : () {
                       controller.key();
@@ -111,7 +114,8 @@ class RuleView extends StatelessWidget {
               station: Station.rule,
               onTap: draft.entry.isEmpty
                   ? null
-                  : () => controller.edit(draft.finishEdit())),
+                  : () => controller.edit(
+                      (controller.currentDraft as RuleDraft).finishEdit())),
           TextButton(
               onPressed: () => controller.edit(draft.edit(index).finishEdit()),
               child: Text(s.gymCancel)),

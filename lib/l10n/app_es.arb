@@ -1434,30 +1434,36 @@
       }
     }
   },
-  "gymRoundDivide": "Usa números cercanos. {left} ÷ {right} ≈ {result}.",
+  "gymRoundDivide": "Prueba con {guess} × {divisor} = {product}, cerca de {value}.",
   "@gymRoundDivide": {
     "placeholders": {
-      "left": {
+      "guess": {
         "type": "String"
       },
-      "right": {
+      "divisor": {
         "type": "String"
       },
-      "result": {
+      "product": {
+        "type": "String"
+      },
+      "value": {
         "type": "String"
       }
     }
   },
-  "gymRoundRatio": "Agrupa los factores. {left} × ({right} ÷ {divisor}) ≈ {result}.",
+  "gymRoundRatio": "Divide primero. {left} ÷ {divisor} ≈ {factor}. Luego, {factor} × {other} = {result}.",
   "@gymRoundRatio": {
     "placeholders": {
       "left": {
         "type": "String"
       },
-      "right": {
+      "divisor": {
         "type": "String"
       },
-      "divisor": {
+      "factor": {
+        "type": "String"
+      },
+      "other": {
         "type": "String"
       },
       "result": {
@@ -1496,13 +1502,56 @@
       }
     }
   },
-  "gymRoundGrowth": "Empieza con {amount}. Suma {simple} de interés simple y unos {extra} de interés sobre el interés para obtener {result}.",
+  "gymRoundGrowth": "Para estimar, usa interés simple. {rate} % × {years} = {extra} %. Súmale ese porcentaje a {amount} y obtienes unos {result}.",
   "@gymRoundGrowth": {
     "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "String"
+      },
       "amount": {
         "type": "String"
       },
-      "simple": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoubles": "72 ÷ {rate} ≈ {period} años para duplicar la cantidad. Usa {amount} × {multiple} ≈ {result}.",
+  "@gymDoubles": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "multiple": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDoublePlus": "72 ÷ {rate} ≈ {period} años para duplicar la cantidad. Al doble súmale {rate} % × {remaining} = {extra} % para obtener unos {result}.",
+  "@gymDoublePlus": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "remaining": {
         "type": "String"
       },
       "extra": {
@@ -1616,6 +1665,7 @@
   "gymTry": "Probar",
   "gymAlways": "Siempre cierta",
   "gymStuck": "Me atoré",
+  "gymFirstTry": "¿Puedes refutarla? 6 intentos.",
   "gymTryCount": "Intento {current} de 6",
   "@gymTryCount": {
     "placeholders": {
@@ -1877,6 +1927,45 @@
   "gymPossible": "No distingue",
   "gymNoProbes": "Prueba un caso en que las dos ideas den resultados distintos.",
   "gymClaimLimit": "Usaste los seis intentos. Decide si la afirmación siempre se cumple.",
+  "gymChangeNumbers": "Desliza o toca un número para cambiarlo.",
+  "gymEvenResult": "{math}, par",
+  "@gymEvenResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOddResult": "{math}, impar",
+  "@gymOddResult": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRemainders": "Suma {sum}. Ambos dejan residuo {remainder}.",
+  "@gymRemainders": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDigitSums": "Doble {value} · suma de dígitos {sums}",
+  "@gymDigitSums": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "sums": {
+        "type": "String"
+      }
+    }
+  },
   "gymClaimSquareGreater": "n² siempre es mayor que n.",
   "gymClaimConsecutiveEven": "n² + n siempre es par.",
   "gymClaimConsecutiveOdd": "n + (n + 1) siempre es impar.",

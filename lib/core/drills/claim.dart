@@ -6,6 +6,10 @@ enum ClaimDomain { whole, prime, even, odd }
 
 enum Evidence {
   arithmetic,
+  even,
+  odd,
+  sameRemainder,
+  digitSums,
   prime,
   composite,
   conditionAbsent,
@@ -112,27 +116,31 @@ enum Claim {
         return Check(sq > n, '$n² = $sq');
       case consecutiveEven:
         // Of n and n+1 one is even, so n(n+1) is even.
-        return _divides(sq + n, 2);
+        return Check((sq + n).isEven, '$n² + $n = ${sq + n}', Evidence.even);
       case consecutiveOdd:
         // n + (n+1) = 2n+1 is odd.
-        return Check((2 * n + 1).isOdd, '$n + ${n + 1} = ${2 * n + 1}');
+        return Check(
+            (2 * n + 1).isOdd, '$n + ${n + 1} = ${2 * n + 1}', Evidence.odd);
       case tripleLarger:
         return Check(3 * n > sq, '3 × $n = ${3 * n}, $n² = $sq');
       case digitDouble:
         final doubled = _digitSum(n * 2);
-        return Check(doubled > sum, '$n → ${n * 2}   ·   $sum → $doubled');
+        return Check(doubled > sum, '$sum → $doubled', Evidence.digitSums);
       case squareEnd:
         // The squares of the ten residues mod 10 end in 0,1,4,9,6,5,6,9,4,1.
         return Check(!const {2, 3, 7, 8}.contains(sq % 10), '$n² = $sq');
       case divisibleThree:
         // Every power of 10 is 1 mod 3. Summing digits preserves the residue.
-        return Check(n % 3 == sum % 3, '$n ≡ $sum (mod 3)');
+        return Check(n % 3 == sum % 3, '$sum', Evidence.sameRemainder);
       case sameDigit:
         return Check(sq % 10 == n % 10, '$n² = $sq');
       case oddSum:
         // Each odd addend 2k-1 = k²-(k-1)². The sum telescopes to n².
         final total = n * (1 + (2 * n - 1)) ~/ 2;
-        return Check(_square(total), '$n × (1 + ${2 * n - 1}) ÷ 2 = $total');
+        final terms = n <= 4
+            ? [for (var i = 1; i <= n; i++) 2 * i - 1].join(' + ')
+            : '1 + 3 + … + ${2 * n - 1}';
+        return Check(_square(total), '$terms = $total = $n²');
       case twelve:
         return _squareImplies(n, 12);
       case coprime:
@@ -263,11 +271,11 @@ Check _isPrime(String expr, int value) {
 }
 
 Check _divides(int value, int divisor) =>
-    Check(value % divisor == 0, '$value ≡ ${value % divisor} (mod $divisor)');
+    Check(value % divisor == 0, '$value = $divisor × ${value ~/ divisor}');
 
 Check _squareImplies(int n, int divisor) {
   if (n * n % divisor != 0) {
-    return Check(true, '${n * n}', Evidence.conditionAbsent);
+    return Check(true, '$n² = ${n * n}', Evidence.conditionAbsent);
   }
   return Check(
       n % divisor == 0, '$n² = ${n * n}, $n ≡ ${n % divisor} (mod $divisor)');

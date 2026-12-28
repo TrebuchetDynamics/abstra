@@ -209,7 +209,7 @@ class _Summary extends StatelessWidget {
       final hold = run.results
           .where((r) => r.station == Station.hold && r.passed)
           .lastOrNull;
-      if (hold != null) return s.gymBestHold(4 + hold.before ~/ 2);
+      if (hold != null) return s.gymBestHold(Hold.stepCount(hold.playedLevel));
       if (run.results.any((r) => r.station == Station.claim && r.passed)) {
         return s.gymBestClaim;
       }

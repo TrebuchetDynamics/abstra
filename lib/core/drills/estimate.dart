@@ -34,7 +34,8 @@ class Estimate implements Puzzle {
     }
     if (level <= 6) {
       if (rng.next(2) == 0) {
-        final n = rng.between(5, level == 5 ? 18 : 79) * 10 + rng.between(1, 9);
+        final n = rng.between(5, level == 5 ? 18 : 79) * 10 +
+            rng.pick<int>([1, 2, 3, 4, 6, 7, 8, 9]);
         return Estimate._(EstimateKind.root, n * n, 1, 1, n, 5);
       }
       final b = rng.between(level == 5 ? 12 : 41, 97);
@@ -69,34 +70,69 @@ class Estimate implements Puzzle {
     return ratio >= 10 - 1e-10 ? ratio : null;
   }
 
-  /// For multiplication and division prefer coarse mental arithmetic.
-  /// Keep a finer digit if rounding both values would miss the target.
-  ({int left, int right, int divisor, num result}) get rounded {
-    int near(int n, int unit) => (n / unit).round() * unit;
+  static int _near(num value, int step) => (value / step).round() * step;
+
+  /// Try the easiest mental factors first. Keep a finer digit if the two
+  /// rounding errors would push this shortcut outside the pass zone.
+  ({int left, int right}) get roundedProduct {
     for (final step in [100, 50, 25, 10, 5, 1]) {
-      final left = near(a, a >= 1000 ? step * 10 : step);
-      final right = near(b, math.min(step, b < 100 ? 10 : 100));
-      final divisor = c == 1 ? 1 : near(c, math.min(step, 10));
-      final result =
-          kind == EstimateKind.quotient ? left / right : left * right / divisor;
-      if (passes(result)) {
-        return (left: left, right: right, divisor: divisor, result: result);
-      }
+      final left = _near(a, step);
+      final right = _near(b, math.min(step, 10));
+      if (passes(left * right)) return (left: left, right: right);
     }
-    return (left: a, right: b, divisor: c, result: exact);
+    return (left: a, right: b);
+  }
+
+  // Working backwards avoids a second long division in the reveal.
+  int get _nearQuotient {
+    for (final step in [1000, 500, 100, 50, 10]) {
+      final guess = _near(exact, step);
+      if (passes(guess)) return guess;
+    }
+    return exact.toInt();
+  }
+
+  /// Divide first. a / c is at least 31 / 11, so rounding to the nearest
+  /// half is always within 9%. Prefer a whole number when it works.
+  ({num factor, int other}) get roundedRatio {
+    for (final precision in [1, 2]) {
+      final factor = (a * precision / c).round() / precision;
+      if (!passes(factor * b)) continue;
+      for (final step in [100, 50, 10, 5]) {
+        final other = _near(b, step);
+        if ((b - other).abs() <= b * 0.1 && passes(factor * other)) {
+          return (factor: factor, other: other);
+        }
+      }
+      return (factor: factor, other: b);
+    }
+    throw StateError('Ratio outside the generated range');
+  }
+
+  /// The rule of 72 estimates years per doubling. Use simple interest for
+  /// the few years left over. The entire supported rate/year grid is tested.
+  ({int period, int multiple, int yearsLeft}) get growthSteps {
+    final period = (72 / b).round();
+    return (
+      period: period,
+      multiple: 1 << (c ~/ period),
+      yearsLeft: c % period
+    );
+  }
+
+  int get _roughGrowth {
+    final steps = growthSteps;
+    return a * steps.multiple * (100 + b * steps.yearsLeft) ~/ 100;
   }
 
   num get shortcut => switch (kind) {
-        EstimateKind.product ||
-        EstimateKind.quotient ||
-        EstimateKind.ratio =>
-          rounded.result,
+        EstimateKind.product => roundedProduct.left * roundedProduct.right,
+        EstimateKind.quotient => _nearQuotient,
+        EstimateKind.ratio => roundedRatio.factor * roundedRatio.other,
         // A nearby square bounds the root.
         EstimateKind.root =>
           (exact / (exact < 100 ? 5 : 10)).round() * (exact < 100 ? 5 : 10),
         EstimateKind.power => (1 << (a % 10)) * math.pow(1000, a ~/ 10),
-        // First two terms of growth beyond the principal.
-        EstimateKind.growth =>
-          a * (1 + c * b / 100 + c * (c - 1) * b * b / 20000),
+        EstimateKind.growth => _roughGrowth,
       };
 }
