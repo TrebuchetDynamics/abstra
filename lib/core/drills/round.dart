@@ -112,7 +112,7 @@ class ClaimDraft extends DrillDraft {
   @override
   bool? grade(covariant ClaimPuzzle puzzle) {
     if (broke(puzzle.claim)) return true;
-    if (tries.length >= limit) return false;
+    // Using the last probe is not a verdict. A true claim can still pass.
     return switch (decision) {
       ClaimDecision.always => puzzle.claim.counterexample == null,
       ClaimDecision.stuck => false,

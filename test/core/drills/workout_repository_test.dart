@@ -242,8 +242,14 @@ void main() {
         isTrue);
     expect(const ClaimDraft(decision: ClaimDecision.always).grade(puzzle),
         isFalse);
+    const full = ClaimDraft(tries: [2, 3, 5, 7, 13, 17], entry: '11');
+    expect(full.grade(puzzle), isNull);
+    expect(full.probe(puzzle.claim), same(full));
     expect(
-        const ClaimDraft(tries: [2, 3, 5, 7, 13, 17]).grade(puzzle), isFalse);
+        const ClaimDraft(
+                tries: [2, 3, 5, 7, 13, 17], decision: ClaimDecision.always)
+            .grade(const ClaimPuzzle(Claim.thirty)),
+        isTrue);
     expect(
         const ClaimDraft(decision: ClaimDecision.always)
             .grade(const ClaimPuzzle(Claim.thirty)),
