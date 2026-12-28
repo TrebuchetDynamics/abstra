@@ -69,7 +69,8 @@ void main() {
       () async {
     await old.close();
     await service.init(path: path, factory: databaseFactoryFfi);
-    expect(await service.db.getVersion(), 9);
+    expect(await service.db.getVersion(), 10);
+    expect(await service.db.query('station_levels'), hasLength(4));
     await _verifyRows(service.db, before);
     expect(await service.getConcepts(), hasLength(2));
     expect(await service.getExercises(), hasLength(2));

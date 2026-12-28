@@ -11,6 +11,7 @@ import '../models/exercise.dart';
 import '../models/review_response.dart';
 import 'content_schema_v9.dart';
 import 'seed_data.dart';
+import 'workout_schema_v10.dart';
 
 final databaseServiceProvider = Provider<DatabaseService>((ref) {
   throw UnimplementedError('DatabaseService must be overridden in main.dart');
@@ -20,7 +21,7 @@ class DatabaseService {
   Database? _db;
 
   static const String _dbName = 'ergo_main.db';
-  static const int _dbVersion = 9;
+  static const int _dbVersion = 10;
 
   Database get db {
     if (_db == null) throw Exception("Database not initialized");
@@ -122,6 +123,7 @@ class DatabaseService {
     await _createReviewHistoryTable(db);
     await _createContentPackTable(db);
     await addContentSchemaV9(db);
+    await addWorkoutSchemaV10(db);
 
     // Hydrate the database with seed data
     await insertSeedData(db);
@@ -318,6 +320,9 @@ class DatabaseService {
     }
     if (oldVersion < 9) {
       await addContentSchemaV9(db);
+    }
+    if (oldVersion < 10) {
+      await addWorkoutSchemaV10(db);
     }
   }
 
