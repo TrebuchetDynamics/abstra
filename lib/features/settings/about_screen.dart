@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/ui/abstra_mark.dart';
 import '../../l10n/l10n.dart';
+import 'license_documents.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -42,9 +43,23 @@ class AboutScreen extends StatelessWidget {
               Text(strings.aboutCredit),
               const SizedBox(height: 8),
               Text(strings.aboutCopyright),
-              _Link(
-                title: strings.viewLicense,
-                url: '$_repository/blob/main/LICENSE',
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(strings.viewLicense),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const _MitLicense()),
+                ),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(strings.packageLicenses),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => showLicensePage(
+                  context: context,
+                  applicationName: strings.appName,
+                  applicationIcon: const AbstraMark(size: 48),
+                ),
               ),
               _Link(title: strings.aboutAuthor, url: _author),
               _Link(title: strings.aboutUpstream, url: '$_author/Ergo'),
@@ -87,6 +102,51 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _MitLicense extends StatelessWidget {
+  const _MitLicense();
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(strings.mitTitle)),
+      body: FutureBuilder(
+        future: loadLicenseDocuments(
+            DefaultAssetBundle.of(context), Localizations.localeOf(context)),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text(strings.licenseError));
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final documents = snapshot.requireData;
+          final original = SelectableText(documents.original);
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: documents.translation == null
+                ? original
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(strings.licenseTranslation,
+                          style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 12),
+                      SelectableText(documents.translation!),
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(strings.licenseOriginal),
+                        children: [original],
+                      ),
+                    ],
+                  ),
+          );
+        },
       ),
     );
   }

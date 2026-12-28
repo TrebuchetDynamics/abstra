@@ -1,0 +1,9 @@
+Licencia MIT
+
+Derechos de autor (c) 2026 dev-Aatif
+
+Se concede de forma gratuita a cualquier persona que obtenga una copia de este software y de los archivos de documentación que lo acompañan (el «Software») el permiso para utilizar el Software sin restricciones. Esto incluye, entre otros, los derechos de usar, copiar, modificar, combinar, publicar, distribuir, sublicenciar y vender copias del Software, así como de permitir que las personas a quienes se les proporcione el Software hagan lo mismo, sujeto a la siguiente condición.
+
+El aviso de derechos de autor anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.
+
+El Software se proporciona «tal cual», sin garantías de ningún tipo, expresas o implícitas, incluidas, entre otras, las garantías de comerciabilidad, idoneidad para un fin determinado y ausencia de infracción de derechos. En ningún caso los autores o titulares de los derechos de autor serán responsables de ninguna reclamación, daño u otra responsabilidad que surja del Software, de su uso o de cualquier otra operación relacionada con él, ya sea en virtud de una acción contractual, extracontractual o de otro tipo.

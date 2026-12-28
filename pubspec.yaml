@@ -53,6 +53,8 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - LICENSE
+    - assets/licenses/mit_es.txt
     - assets/audio/
     - assets/packs/core-reasoning/
     - assets/packs/core-reasoning/exercises/
