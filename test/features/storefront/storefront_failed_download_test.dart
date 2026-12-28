@@ -26,15 +26,15 @@ void main() {
     );
     addTearDown(database.close);
     await database.installContentPack(
-      ContentPack(
-        manifest: const ContentPackManifest(
+      const ContentPack(
+        manifest: ContentPackManifest(
           id: 'installed_pack',
           name: 'Installed Pack',
           version: '1.0.0',
           schemaVersion: 1,
         ),
         concepts: [
-          const Concept(
+          Concept(
             id: 'retained_concept',
             name: 'Retained Concept',
             domains: ['testing'],
@@ -43,8 +43,8 @@ void main() {
             packId: 'installed_pack',
           ),
         ],
-        relationships: const <ConceptRelationship>[],
-        exercises: const <Exercise>[],
+        relationships: <ConceptRelationship>[],
+        exercises: <Exercise>[],
       ),
     );
     await database.markDlcInstalled('installed_pack', 1);

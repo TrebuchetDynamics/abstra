@@ -66,8 +66,7 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pump();
     }
-    expect(
-        find.widgetWithText(FilterChip, categories!.single['name'] as String),
+    expect(find.widgetWithText(FilterChip, categories.single['name'] as String),
         findsOneWidget);
     await tester.tap(
         find.widgetWithText(FilterChip, categories.single['name'] as String));

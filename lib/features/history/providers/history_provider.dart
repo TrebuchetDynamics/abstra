@@ -326,7 +326,8 @@ final historyProvider = FutureProvider<HistoryStats>((ref) async {
   final String categoryJoin;
   final List<Object?> categoryArgs;
   if (selectedCategory != null && attemptIds.isNotEmpty) {
-    categoryJoin = 'INNER JOIN quiz_attempts qa ON a.attempt_id = qa.id WHERE qa.category_id = ?';
+    categoryJoin =
+        'INNER JOIN quiz_attempts qa ON a.attempt_id = qa.id WHERE qa.category_id = ?';
     categoryArgs = [selectedCategory];
   } else {
     categoryJoin = '';
@@ -353,8 +354,7 @@ final historyProvider = FutureProvider<HistoryStats>((ref) async {
         (incorrectTimeResult.first['avg_ms'] as num?)?.toDouble() ?? 0;
 
     // Fatigue index: accuracy on first 25% vs last 25% of questions per attempt
-    final fatigueResult = selectedCategory != null
-        ? await db.rawQuery('''
+    final fatigueResult = selectedCategory != null ? await db.rawQuery('''
           SELECT a.attempt_id, a.question_index, a.is_correct, b.max_idx
           FROM answer_log a
           INNER JOIN (
@@ -362,8 +362,7 @@ final historyProvider = FutureProvider<HistoryStats>((ref) async {
             FROM answer_log GROUP BY attempt_id
           ) b ON a.attempt_id = b.attempt_id
           $categoryJoin
-        ''', categoryArgs)
-        : await db.rawQuery('''
+        ''', categoryArgs) : await db.rawQuery('''
           SELECT a.attempt_id, a.question_index, a.is_correct, b.max_idx
           FROM answer_log a
           INNER JOIN (
@@ -394,8 +393,7 @@ final historyProvider = FutureProvider<HistoryStats>((ref) async {
     fatigueIndex = earlyAcc - lateAcc; // positive = degradation
 
     // Clutch: accuracy on the max question_index per attempt
-    final clutchResult = selectedCategory != null
-        ? await db.rawQuery('''
+    final clutchResult = selectedCategory != null ? await db.rawQuery('''
           SELECT AVG(CAST(a.is_correct AS REAL)) as acc
           FROM answer_log a
           INNER JOIN (
@@ -403,8 +401,7 @@ final historyProvider = FutureProvider<HistoryStats>((ref) async {
             FROM answer_log GROUP BY attempt_id
           ) b ON a.attempt_id = b.attempt_id AND a.question_index = b.max_idx
           $categoryJoin
-        ''', categoryArgs)
-        : await db.rawQuery('''
+        ''', categoryArgs) : await db.rawQuery('''
           SELECT AVG(CAST(a.is_correct AS REAL)) as acc
           FROM answer_log a
           INNER JOIN (
