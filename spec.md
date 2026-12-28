@@ -25,7 +25,7 @@ The [schema 10 migration](lib/core/database/workout_schema_v10.dart) runs on fre
 
 ### Presentation
 
-On Android 12 and later the [activity](android/app/src/main/kotlin/io/github/dev_aatif/ergo/MainActivity.kt) removes the platform splash in place on the first frame. This avoids sliding the window under the system bar. Android route transitions take 180 ms, or zero with reduced motion.
+The launcher and native splash share the [Abstra mark](android/app/src/main/res/drawable/abstra_mark.xml). Android 8 and later use an adaptive icon with a monochrome layer for themed icons. On Android 12 and later the [activity](android/app/src/main/kotlin/io/github/dev_aatif/ergo/MainActivity.kt) removes the platform splash in place on the first frame. This avoids sliding the window under the system bar. Android route transitions take 180 ms, or zero with reduced motion.
 
 Use the [shared theme](lib/core/ui/gym_theme.dart), Inter and tabular figures. Ink `#15130C` on yellow `#FFCB1F`, white on red `#D92B1C`, white on blue `#1B4FD1`, white on green `#0A7A43` and ink on outlined white meet the 4.5 to 1 text target. Dark mode uses a warm near-black surface. Apply system safe areas at the app boundary. The workout shows only Close and segmented progress above the active round. Scale 56–96 sp puzzle numbers into one line. Use at least 48 dp per action. Let large text wrap and scroll.
 

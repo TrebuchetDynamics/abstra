@@ -3,7 +3,7 @@
         android:label="Abstra"
         android:localeConfig="@xml/locales_config"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/abstra_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
