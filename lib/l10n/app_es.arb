@@ -180,7 +180,7 @@
       }
     }
   },
-  "aboutSummary": "Practica cómo reconocer patrones y aplicarlos en situaciones nuevas. Tu progreso se guarda en este dispositivo.",
+  "aboutSummary": "Practica la estimación y la memoria de trabajo y pon a prueba tus ideas en siete rondas. Tu progreso se guarda en este dispositivo.",
   "aboutFoundation": "Proyecto original",
   "aboutCredit": "Abstra se basa en Ergo, obra de dev-Aatif. El proyecto original se distribuye bajo la licencia MIT.",
   "aboutCopyright": "Derechos de autor © 2026 dev-Aatif",
@@ -199,7 +199,7 @@
   "aboutPacks": "Catálogo original de paquetes de Ergo",
   "aboutPacksDetail": "Contribuir con paquetes de preguntas",
   "aboutPrivacy": "Privacidad",
-  "aboutPrivacyBody": "Puedes estudiar sin conexión y sin crear una cuenta. Tu historial de práctica se guarda en tu dispositivo. Necesitas internet para descargar paquetes adicionales o abrir enlaces externos.",
+  "aboutPrivacyBody": "Las rutinas y la biblioteca funcionan sin conexión y sin cuenta. Tu historial de práctica se guarda en tu dispositivo. Para abrir enlaces externos necesitas internet.",
   "aboutTech": "Tecnología",
   "aboutFlutter": "Flutter para la interfaz",
   "aboutRiverpod": "Riverpod para el manejo del estado",
@@ -1134,5 +1134,849 @@
   "termVoice": "Voz gramatical",
   "termVolatility": "Volatilidad",
   "termWarnings": "Advertencias",
-  "termWeightedAverage": "Promedio ponderado"
+  "termWeightedAverage": "Promedio ponderado",
+  "gymToday": "Hoy",
+  "gymLibrary": "Biblioteca",
+  "gymProgress": "Progreso",
+  "gymIntro": "Entrena tu mente a diario.",
+  "gymIntroBody": "Estima, retén números y pon a prueba tus ideas. Siete rondas a tu ritmo. Todo se guarda en tu dispositivo.",
+  "gymStart": "Empezar",
+  "gymStartWorkout": "Empezar rutina",
+  "gymResume": "Continuar",
+  "gymAgain": "Volver a entrenar",
+  "gymStreak": "{days, plural, =1{1 día de racha} other{{days} días de racha}}",
+  "@gymStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gymStations": "Niveles por estación",
+  "gymBarbell": "Tu barra",
+  "gymEstimate": "Estima",
+  "gymHold": "Retén",
+  "gymClaim": "Refuta la afirmación",
+  "gymRule": "Descubre la regla",
+  "gymStationLevel": "{station}, nivel {level}",
+  "@gymStationLevel": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gymPracticeStation": "Practicar en {station}",
+  "@gymPracticeStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "gymResumeStation": "Continuar en {station}",
+  "@gymResumeStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHaptics": "Vibración",
+  "gymHapticsInfo": "Pulsos breves al tocar las teclas y ver resultados",
+  "gymSound": "Sonido",
+  "gymSoundInfo": "Solo al acertar, fallar o subir de nivel",
+  "gymSaveError": "No se guardaron los cambios. Inténtalo de nuevo.",
+  "gymLoadError": "No se pudo cargar tu rutina.",
+  "gymClose": "Cerrar y guardar",
+  "gymRound": "Ronda {current} de {total}",
+  "@gymRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gymCommit": "Confirmar",
+  "gymDone": "Listo",
+  "gymNext": "Siguiente ronda",
+  "gymResults": "Ver resultados",
+  "gymPassed": "Acierto",
+  "gymMissed": "Fallo",
+  "gymComplete": "Rutina completa",
+  "gymPassCount": "{total, plural, =1{{passed} de 1 superada} other{{passed} de {total} superadas}}",
+  "@gymPassCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "passed": {
+        "type": "int"
+      }
+    }
+  },
+  "gymChanges": "Cambios de nivel",
+  "gymChange": "{station}, de nivel {before} a {after}",
+  "@gymChange": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBest": "Tu mejor momento",
+  "gymClosest": "Estima · {percent} % de error",
+  "@gymClosest": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymBestRule": "Descubre la regla · {count} de 6 aciertos",
+  "@gymBestRule": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBestHold": "Retén · {steps} operaciones de memoria",
+  "@gymBestHold": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "gymBestClaim": "Refuta la afirmación · acertaste",
+  "gymAnswer": "Tu respuesta",
+  "gymEnter": "Escribe un número",
+  "gymBackspace": "Borrar último dígito",
+  "gymClear": "Borrar",
+  "gymDecimal": "Separador decimal",
+  "gymSkipReveal": "Toca para ver el resultado completo",
+  "gymEstimateGoal": "Estima con un margen del {percent} %",
+  "@gymEstimateGoal": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGrowth": "{amount} con un aumento anual del {rate} % durante {years} años",
+  "@gymGrowth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "gymProductSpoken": "{a} por {b}",
+  "@gymProductSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRootSpoken": "Raíz cuadrada de {a}",
+  "@gymRootSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDivideSpoken": "{a} entre {b}",
+  "@gymDivideSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRatioSpoken": "{a} por {b} entre {c}",
+  "@gymRatioSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPowerSpoken": "2 elevado a {n}",
+  "@gymPowerSpoken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymExact": "Valor exacto  {value}",
+  "@gymExact": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGuess": "Tu estimación  {value}",
+  "@gymGuess": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOff": "{percent} % de error",
+  "@gymOff": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "gymFactor": "Te desviaste por un factor de {factor}",
+  "@gymFactor": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "gymScale": "Escribiste {guess}. Valor exacto {actual}. El intervalo aceptado va de {low} a {high}.",
+  "@gymScale": {
+    "placeholders": {
+      "guess": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymScaleZero": "Escribiste cero. Valor exacto {actual}. El intervalo aceptado va de {low} a {high}.",
+  "@gymScaleZero": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymShortcut": "Atajo",
+  "gymRoundProduct": "Redondea a {left} × {right} ≈ {result}.",
+  "@gymRoundProduct": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSplitProduct": "Separa el producto en {left} × {base} + {left} × {extra}.",
+  "@gymSplitProduct": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundDivide": "Usa números cercanos. {left} ÷ {right} ≈ {result}.",
+  "@gymRoundDivide": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundRatio": "Agrupa los factores. {left} × ({right} ÷ {divisor}) ≈ {result}.",
+  "@gymRoundRatio": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "divisor": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundRoot": "Busca un cuadrado cercano. {root}² = {square}, cerca de {value}.",
+  "@gymRoundRoot": {
+    "placeholders": {
+      "root": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundPower": "Usa 2¹⁰ ≈ {thousand}. Así obtienes {multiple} × {base} ≈ {result}.",
+  "@gymRoundPower": {
+    "placeholders": {
+      "thousand": {
+        "type": "String"
+      },
+      "multiple": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymRoundGrowth": "Empieza con {amount}. Suma {simple} de interés simple y unos {extra} de interés sobre el interés para obtener {result}.",
+  "@gymRoundGrowth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "simple": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldStart": "Recuerda este número",
+  "gymHoldTap": "Toca donde sea para avanzar",
+  "gymHoldStep": "Paso {step} de {total}",
+  "@gymHoldStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gymHoldPrompt": "¿Qué número tienes en mente?",
+  "gymHoldAnswer": "Escribiste {guess}. Total {actual}.",
+  "@gymHoldAnswer": {
+    "placeholders": {
+      "guess": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldSlip": "Si sabes dónde te perdiste, toca ese paso.",
+  "gymHoldStartValue": "Empieza con {value}",
+  "@gymHoldStartValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAdd": "Suma {value}",
+  "@gymAdd": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSubtract": "Resta {value}",
+  "@gymSubtract": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymMultiply": "Multiplica por {value}",
+  "@gymMultiply": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymDivide": "Divide entre {value}",
+  "@gymDivide": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldLine": "Paso {step}. Desde {start}, {operation}. Total {end}.",
+  "@gymHoldLine": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "operation": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "gymHoldEquation": "{start} {symbol} {value} = {end}",
+  "@gymHoldEquation": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTry": "Probar",
+  "gymAlways": "Siempre cierta",
+  "gymStuck": "Me atoré",
+  "gymTryCount": "Intento {current} de 6",
+  "@gymTryCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWhole": "n de {low} a {high}",
+  "@gymWhole": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymEven": "n par de {low} a {high}",
+  "@gymEven": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymOdd": "n impar de {low} a {high}",
+  "@gymOdd": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPrime": "n primo de {low} a {high}",
+  "@gymPrime": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "gymInvalid": "Fuera del rango. Inténtalo de nuevo.",
+  "gymDuplicate": "Ya lo probaste. Prueba con otro.",
+  "gymBroken": "Refutada con n = {n}",
+  "@gymBroken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymCounterexample": "Contraejemplo con n = {n}",
+  "@gymCounterexample": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gymTrue": "La afirmación es cierta",
+  "gymClaimLine": "n = {n} · {work}",
+  "@gymClaimLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPrimeValue": "{math}, primo",
+  "@gymPrimeValue": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymComposite": "{math}, compuesto",
+  "@gymComposite": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymFirstPrime": "{math} · primero primo",
+  "@gymFirstPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymSecondPrime": "{math} · segundo primo",
+  "@gymSecondPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymBothPrime": "{math} · ambos primos",
+  "@gymBothPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymNeitherPrime": "{math} · ninguno primo",
+  "@gymNeitherPrime": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymGcd": "MCD{math}",
+  "@gymGcd": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymCondition": "{math} · no se cumple la condición",
+  "@gymCondition": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymNoSquares": "No hay tal suma para {math}",
+  "@gymNoSquares": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymPalindrome": "{math} · capicúa",
+  "@gymPalindrome": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymAsymmetric": "{math} · no es capicúa",
+  "@gymAsymmetric": {
+    "placeholders": {
+      "math": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTest": "Probar",
+  "gymKnow": "Ya sé la regla",
+  "gymFits": "Cumple",
+  "gymDoesNotFit": "No cumple",
+  "gymExample": "{triple} cumple. Prueba tu idea.",
+  "@gymExample": {
+    "placeholders": {
+      "triple": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTests": "{count} de 8 pruebas",
+  "@gymTests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymTestLimit": "Usaste las ocho pruebas. Clasifica seis ternas nuevas.",
+  "gymNudge": "Hasta ahora todas cumplen. Intenta refutar tu idea.",
+  "gymWheel": "Número {index} de 3",
+  "@gymWheel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWheelHint": "Desliza para cambiarlo. Toca para escribir un número del 0 al 99.",
+  "gymWheelEntry": "Número {index} · 0–99",
+  "@gymWheelEntry": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "gymWheelSet": "Usar número",
+  "gymCancel": "Cancelar",
+  "gymTriple": "{a}   {b}   {c}",
+  "@gymTriple": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymTripleSpoken": "{a}, {b}, {c}",
+  "@gymTripleSpoken": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "gymClassify": "Terna {current} de 6",
+  "@gymClassify": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "gymRuleGoal": "Acierta al menos 5 de 6.",
+  "gymRuleScore": "{count} de 6 aciertos",
+  "@gymRuleScore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymOtherIdea": "Otra idea que encaja con el ejemplo",
+  "gymRuledOut": "La descarta",
+  "gymPossible": "No distingue",
+  "gymNoProbes": "Prueba un caso en que las dos ideas den resultados distintos.",
+  "gymClaimLimit": "Usaste los seis intentos. Decide si la afirmación siempre se cumple.",
+  "gymClaimSquareGreater": "n² siempre es mayor que n.",
+  "gymClaimConsecutiveEven": "n² + n siempre es par.",
+  "gymClaimConsecutiveOdd": "n + (n + 1) siempre es impar.",
+  "gymClaimTripleLarger": "Si n ≥ 1, 3n es mayor que n².",
+  "gymClaimDigitDouble": "Al duplicar n aumenta la suma de sus dígitos.",
+  "gymClaimSquareEnd": "n² nunca termina en 2, 3, 7 ni 8.",
+  "gymClaimDivisibleThree": "Al dividir n y la suma de sus dígitos entre 3, el residuo es el mismo.",
+  "gymClaimSameDigit": "n² termina en el mismo dígito que n.",
+  "gymClaimOddSum": "La suma de los primeros n impares positivos es un cuadrado perfecto.",
+  "gymClaimTwelve": "Si n² es múltiplo de 12, n también lo es.",
+  "gymClaimCoprime": "n y n + 1 no tienen divisores comunes mayores que 1.",
+  "gymClaimEvenDigitSum": "Si la suma de los dígitos de n es par, n es par.",
+  "gymClaimSixCube": "n³ − n siempre es múltiplo de 6.",
+  "gymClaimDigitSeven": "Si la suma de los dígitos de n es múltiplo de 7, n también lo es.",
+  "gymClaimEvenSquare": "Si n es par, n² es múltiplo de 4.",
+  "gymClaimDoublePrime": "Si n ≥ 1, 2n + 1 es primo.",
+  "gymClaimSixSquare": "Si n² es múltiplo de 6, n también lo es.",
+  "gymClaimElevenPrime": "Si n ≥ 1, n² − n + 11 es primo.",
+  "gymClaimConsecutiveProduct": "Si n ≥ 1, n(n + 1) nunca es un cuadrado perfecto.",
+  "gymClaimEvenPlusOne": "Si n es par y n ≥ 2, n² + 1 es primo.",
+  "gymClaimFactorial": "Si n ≥ 1, n! + 1 es primo.",
+  "gymClaimThreeSquares": "Todo n ≥ 1 es suma de tres cuadrados, incluido 0².",
+  "gymClaimOddSquare": "Si n es impar, n² − 1 es múltiplo de 8.",
+  "gymClaimOddPower": "Si n es impar, 2ⁿ + 1 es múltiplo de 3.",
+  "gymClaimSixNeighbors": "Si n ≥ 1, al menos uno de los números 6n − 1 y 6n + 1 es primo.",
+  "gymClaimMersenne": "Si n es primo, 2ⁿ − 1 es primo.",
+  "gymClaimFourthRemainder": "Al dividir n⁴ entre 5, el residuo siempre es 0 o 1.",
+  "gymClaimOddPlusTwo": "Si n es impar, n² + 2 es primo.",
+  "gymClaimFourSquare": "n(n + 1)(n + 2)(n + 3) + 1 es un cuadrado perfecto.",
+  "gymClaimPrimeDifference": "Si n es primo, 3ⁿ − 2ⁿ es primo.",
+  "gymClaimFourProduct": "n(n + 1)(n + 2)(n + 3) es múltiplo de 24.",
+  "gymClaimSixApart": "Si n es impar, n y n + 6 no tienen divisores comunes mayores que 1.",
+  "gymClaimTwentyFour": "Si n es primo y n ≥ 5, n² − 1 es múltiplo de 24.",
+  "gymClaimOnes": "El cuadrado de un número formado por n unos se lee igual al revés.",
+  "gymClaimNextPrime": "Si n es primo y n ≥ 5, n + 2 o n + 4 es primo.",
+  "gymClaimTwentyFive": "n² + 1 nunca es múltiplo de 25.",
+  "gymClaimThirty": "n⁵ − n siempre es múltiplo de 30.",
+  "gymClaimFortyOne": "n² + n + 41 siempre es primo.",
+  "gymClaimOddFourth": "Si n es impar, n⁴ − 1 es múltiplo de 16.",
+  "gymClaimReverseSquare": "Si n tiene dos dígitos, invertirlos y elevar al cuadrado da lo mismo que invertir los dígitos de n².",
+  "gymProofSquareGreater": "Prueba los valores del límite. Tanto 0 como 1 son iguales a su cuadrado.",
+  "gymProofConsecutiveEven": "Factoriza la expresión como n × (n + 1). Uno de dos números consecutivos es par.",
+  "gymProofConsecutiveOdd": "La suma es 2n + 1. Si le sumas uno a un número par, obtienes un impar.",
+  "gymProofTripleLarger": "Con n = 3, ambos lados valen 9. Si n es mayor que 3, el cuadrado es mayor.",
+  "gymProofDigitDouble": "El doble de 5 es 10. Al pasar a las decenas, la suma de los dígitos baja de 5 a 1.",
+  "gymProofSquareEnd": "Solo importa el último dígito. Al elevar del 0 al 9 al cuadrado, las terminaciones son 0, 1, 4, 9, 6, 5, 6, 9, 4 y 1.",
+  "gymProofDivisibleThree": "Cada potencia de 10 deja residuo 1 al dividirla entre 3. Por eso cada dígito aporta lo mismo al residuo sin importar su posición.",
+  "gymProofSameDigit": "Los dos primeros casos funcionan, pero 2² = 4. El último dígito cambia.",
+  "gymProofOddSum": "Cada impar es la diferencia entre dos cuadrados consecutivos. Al sumar las primeras n diferencias, pasas de 0 a n².",
+  "gymProofTwelve": "6² = 36 es múltiplo de 12, pero 6 no lo es. Al elevarlo al cuadrado aparece el factor 2 que faltaba.",
+  "gymProofCoprime": "Todo divisor común divide también la diferencia. Aquí la diferencia es 1.",
+  "gymProofEvenDigitSum": "Los dígitos de 11 suman 2 y 11 es impar. Solo el último dígito determina si el número es par.",
+  "gymProofSixCube": "Escríbelo como (n − 1)n(n + 1). Entre tres enteros consecutivos hay un múltiplo de 3 y un número par.",
+  "gymProofDigitSeven": "Los dígitos de 16 suman 7. Al dividir 16 entre 7 queda un residuo de 2.",
+  "gymProofEvenSquare": "Escribe un número par como 2k. Al elevarlo al cuadrado obtienes 4k².",
+  "gymProofDoublePrime": "Con n = 4 obtienes 9 = 3 × 3. Ser impar no garantiza que un número sea primo.",
+  "gymProofSixSquare": "Los primos 2 y 3 dividen a n². Al elevar al cuadrado no aparecen factores primos nuevos, así que ambos dividen a n.",
+  "gymProofElevenPrime": "Prueba con la constante. Si n = 11, los dos últimos términos se cancelan y queda 11².",
+  "gymProofConsecutiveProduct": "El producto es mayor que n² y menor que (n + 1)². Entre dos cuadrados consecutivos no hay otro cuadrado.",
+  "gymProofEvenPlusOne": "Los tres primeros números pares positivos funcionan. Luego, 8² + 1 = 65 = 5 × 13.",
+  "gymProofFactorial": "4! + 1 = 24 + 1 = 25. Tiene un factor mayor que 4, el 5.",
+  "gymProofThreeSquares": "Para formar 7 solo puedes usar 0, 1 y 4. Con un 4 y dos unos no llegas, y con dos cuatros te pasas.",
+  "gymProofOddSquare": "Los factores n − 1 y n + 1 son pares consecutivos. Uno aporta un factor de 4 y el otro, un factor de 2.",
+  "gymProofOddPower": "Módulo 3, el 2 equivale a −1. Una potencia impar conserva el signo negativo, así que al sumar 1 el residuo es 0.",
+  "gymProofSixNeighbors": "Con n = 20 obtienes 119 = 7 × 17 y 121 = 11 × 11. Ambos son compuestos.",
+  "gymProofMersenne": "11 es primo. Sin embargo, 2¹¹ − 1 = 2047 = 23 × 89.",
+  "gymProofFourthRemainder": "Usa 0, ±1 y ±2 para representar los cinco residuos posibles. Sus cuartas potencias son 0, 1 o 16, y 16 deja residuo 1.",
+  "gymProofOddPlusTwo": "Prueba con n = 5. El resultado es 27, que equivale a 3 × 3 × 3.",
+  "gymProofFourSquare": "Agrupa los factores de los extremos para obtener x = n² + 3n. Los dos del centro dan x + 2, así que el resultado es x(x + 2) + 1 = (x + 1)².",
+  "gymProofPrimeDifference": "7 es primo, pero 3⁷ − 2⁷ = 2059. Sus factores son 29 y 71.",
+  "gymProofFourProduct": "Entre cuatro números consecutivos hay un múltiplo de 4 y otro par. También hay un múltiplo de 3, así que tienes 4 × 2 × 3 = 24.",
+  "gymProofSixApart": "Un divisor común debe dividir la diferencia de 6. Con n = 3, tanto 3 como 9 son múltiplos de 3.",
+  "gymProofTwentyFour": "Los pares consecutivos n − 1 y n + 1 aportan juntos un factor de 8. Como n no es múltiplo de 3, uno de sus vecinos sí lo es.",
+  "gymProofOnes": "Con diez unos, la columna central genera un acarreo. El cuadrado 1234567900987654321 cambia al leerlo al revés.",
+  "gymProofNextPrime": "Prueba con el primo 23. Los dos impares siguientes son 25 = 5² y 27 = 3³.",
+  "gymProofTwentyFive": "Con n = 7, al cuadrado le falta uno para llegar a 50. Si sumas 1, obtienes 2 × 25.",
+  "gymProofThirty": "El producto (n − 1)n(n + 1)(n² + 1) contiene los factores 2 y 3. Módulo 5, n equivale a 0 o a ±1, o bien a ±2 y entonces n² + 1 aporta el factor 5.",
+  "gymProofFortyOne": "Prueba con uno menos que la constante. Con n = 40, la expresión queda en 40 × 41 + 41 = 41².",
+  "gymProofOddFourth": "Separa la expresión en (n − 1)(n + 1)(n² + 1). Los primeros dos factores aportan un 8 y el último es par.",
+  "gymProofReverseSquare": "14² = 196, que al revés da 691. Si inviertes primero los dígitos, obtienes 41² = 1681.",
+  "gymRuleIncreasing": "Cada número es mayor que el anterior.",
+  "gymRuleAllEven": "Los tres números son pares.",
+  "gymRuleLastLargest": "El último número es mayor que los otros dos.",
+  "gymRuleDifferent": "Los tres números son distintos.",
+  "gymRuleMiddleLargest": "El número del centro es mayor que los otros dos.",
+  "gymRuleNearEnds": "La diferencia entre el primero y el último es de 5 o menos.",
+  "gymRuleEvenSum": "La suma de los tres números es par.",
+  "gymRuleRepetition": "Al menos dos números son iguales.",
+  "gymRuleOneEven": "Hay exactamente un número par.",
+  "gymRuleAverage": "El número del centro es el promedio de los otros dos.",
+  "gymRuleSum": "La suma de los dos primeros números da el tercero.",
+  "gymRuleTriangle": "Pueden ser los lados de un triángulo. La suma de dos lados cualesquiera debe superar al tercero.",
+  "gymRuleMultipleOfThree": "La suma es múltiplo de 3.",
+  "gymRuleCommonFactor": "Los tres tienen un divisor común mayor que 1.",
+  "gymIdeaEqualSteps": "Los saltos son iguales.",
+  "gymIdeaIncreasing": "Los números van de menor a mayor sin repetirse.",
+  "gymIdeaAllEven": "Los tres son pares.",
+  "gymIdeaOutsideEqual": "El primero y el último son iguales.",
+  "gymIdeaFirstTwoEqual": "Los dos primeros son iguales.",
+  "gymIdeaMiddleEven": "El número del centro es par.",
+  "gymIdeaLastLargest": "El último es el mayor.",
+  "gymIdeaMultipleOfThree": "Los tres son múltiplos de 3."
 }
