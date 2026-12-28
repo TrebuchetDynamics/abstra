@@ -1,28 +1,42 @@
-# TODO
+# Abstra roadmap
 
-## Blocked / Needs decision
+The [bilingual mental gym](PRD.md) is the active objective. Use one branch and one PR per phase, run the [three gates](test-plan.md#every-pull-request) and stop for review. Never push to `main` or merge your own PR. Report UI states in text only.
 
-- [ ] **ABSTRA-001 — Confirm the active product objective and feature baseline.** State the current product/release objective and confirm whether the existing uncommitted concept-learning/content-pack work is the authorized baseline, or link an accepted plan/task that defines both. Scope: selecting an implementation or acceptance task for that work; preserve all current changes. Acceptance: an authoritative objective and baseline are recorded, then the next missing acceptance check is selected after ownership is refreshed. Blocker: [BLK-20261005-002](BLOCKERS.md#blk-20261005-002--confirm-the-active-product-objective-and-dirty-feature-baseline).
+## Phase 1 — Baseline
 
-## Now
+- [x] **ABSTRA-001** Record the owner's acceptance of the concept-learning and content-pack baseline at `8939b72`. Resolve [BLK-20261005-002](BLOCKERS.md#blk-20261005-002--confirm-the-active-product-objective-and-dirty-feature-baseline). Leave BLK-20261005-001 open and `AGENTS.md` untouched.
+- [x] Verify the [eight findings and content counts](spec.md#verified-baseline). Record [test, format and analysis results](test-plan.md#phase-1-baseline), including existing failures.
+- [ ] Review the baseline PR before beginning phase 2.
 
-- [ ] **V1Q-01 — Prove released quiz modes in a user-flow test.** Goal: `V1-QUIZ`. Payoff: confirm released quiz modes work as users encounter them. Source: [PRD](PRD.md#released-product-goals), `lib/features/quiz/`, `test/features/quiz/`. Scope: add or run an app-level user flow for the released quiz modes; do not qualify unrelated uncommitted learning features. Acceptance: the user-flow check observes quiz setup, answer submission and a completed result. Ownership: unclaimed. Dependencies: none.
-- [ ] **V1D-01 — Prove quiz progress persists across app restart.** Goal: `V1-LOCAL-DATA`. Payoff: protect user learning data in local storage. Source: [PRD](PRD.md#released-product-goals), `lib/core/database/database_service.dart`, `test/core/database_service_test.dart`. Scope: verify persisted quiz data across database reopen with a focused integration check. Acceptance: a saved attempt can be read after reopening the database. Ownership: unclaimed. Dependencies: none.
-- [ ] **V1P-01 — Prove catalog browsing and pack download in a user-flow test.** Goal: `V1-PACKS`. Payoff: verify the released catalog-to-install path. Source: [PRD](PRD.md#released-product-goals), `lib/features/storefront/`, `test/features/storefront/`. Scope: add or run an app-level flow with a controlled catalog response; do not contact a live service. Acceptance: a catalog item becomes installed and available locally. Ownership: unclaimed. Dependencies: none.
+## Next after review
 
-- [ ] **V1A-01 — Prove quiz activity appears in analytics after a session.** Goal: `V1-ANALYTICS`. Payoff: ensure users can inspect activity after learning. Source: [PRD](PRD.md#released-product-goals), `lib/features/history/`, `test/features/history/`. Scope: verify a completed quiz appears in the analytics view. Acceptance: the view shows the persisted activity for the created attempt. Ownership: unclaimed. Dependencies: none.
+### Phase 2 — Language foundation
 
-## Next
+- [ ] Add `gen-l10n`, paired English and Spanish ARBs, localized labels and a check for hardcoded user-facing text. Include errors, semantics, date and chart labels, native resources and image text. All new interface text needs both languages from this phase onward.
+- [ ] Support immediate System, English and Español changes, Android per-app languages, regional numeric input and accent-insensitive search. Keep Spanish debug-only through phase 5.
+- [ ] Migrate a populated schema-8 fixture without losing progress. Load versioned, hashed translation overlays using the same source IDs and choice identities. Test pack upgrades, language changes, localized display and stable grading.
 
-- [ ] **V1Q-02 — Verify quiz timeout and offline behavior in an app-level check.** Goal: `V1-QUIZ`. Payoff: verify quiz use does not depend on network access. Source: [PRD](PRD.md#released-product-goals), [test plan](test-plan.md#risk-based-scenarios). Scope: test the quiz timeout and local-content path without a live network. Acceptance: timeout has the expected result and an installed quiz remains usable offline. Ownership: unclaimed. Dependencies: V1Q-01.
+## Later phases in order
 
-- [ ] **V1P-02 — Verify download failure leaves installed pack data intact.** Goal: `V1-PACKS`. Payoff: preserve local learning content when a download fails. Source: [spec](spec.md#network-boundary), `lib/features/storefront/`, [test plan](test-plan.md#risk-based-scenarios). Scope: simulate a failed catalog/download request without network access. Acceptance: previously installed content remains queryable and failure state is observable. Ownership: unclaimed. Dependencies: V1P-01.
-- [ ] **V1A-02 — Verify analytics empty and filtered states in an app-level check.** Goal: `V1-ANALYTICS`. Payoff: ensure analytics remains understandable with no matching history. Source: [PRD](PRD.md#released-product-goals), `lib/features/history/`, [test plan](test-plan.md#risk-based-scenarios). Scope: check empty and category-filtered user states. Acceptance: no-data and filtered views match their observable expected states. Ownership: unclaimed. Dependencies: V1A-01.
+- [ ] **3. Real training.** Rank by mastery and history, enforce the 14-day preference and first-day rules, and test deterministic seven-round planning. Remove speed and confidence effects on mastery. Migrate existing rated reviews to Brier scores and test the 20-answer threshold.
+- [ ] **4. The gym.** Open on Today. Add four-tab navigation, 5/7/10 sizes, preference migration, immediate round saves, same-day resume, a finite finish and completion-based streaks. Hide legacy quiz and store entry points while preserving their code and data.
+- [ ] **5. Stations.** Add Estimate, Hold, Find the rule, Break the claim and Audit in that order. Include individual practice, level changes, dedicated drill records, seeded tests and an authored Audit pack with at least 40 items.
+- [ ] **6. Spanish content.** Write `docs/glossary-es.md` first, then translate concepts and exercises in batches of about 50. Adapt Controlled Language, include Audit, validate every overlay and list pending reviews in the PR. Enable Spanish at 100% coverage. From here on, ship content changes in both languages.
+- [ ] **7. Heavier weight.** Improve distractors and explanations, enforce the 40% length limit per language, add 60+ level-4 and 30+ level-5 exercises across 30+ concepts, and test specific checklists and `recall_first`.
+- [ ] **8. Progress and polish.** Lead with abilities, calibration, levels and three trainable weak concepts. Finish onboarding, offline and bilingual workout tests, TalkBack and layout checks. Verify human review of all Spanish items. Update the README, PRD, spec, test plan and release notes.
 
 ## Done
 
+These historical quiz tasks follow the statuses in [`goals.json`](goals.json). They belong to the [v1 scope](PRD.md#released-product-goals). The checks for the gym are tracked separately above.
 
-- [x] **V1D-02 — Verify upgrade preserves existing quiz history.** Goal: `V1-LOCAL-DATA`. Completed with `test/core/database_migration_preserves_history_test.dart`; the test upgrades a version 3 fixture and confirms the stored attempt values remain queryable.
+- [x] **V1A-01** Prove quiz activity appears in analytics after a session.
+- [x] **V1A-02** Verify analytics empty and filtered states in an app-level check.
+- [x] **V1D-01** Prove quiz progress persists across app restart.
+- [x] **V1D-02** Verify upgrade preserves existing quiz history.
+- [x] **V1P-01** Prove catalog browsing and pack download in a user-flow test.
+- [x] **V1P-02** Verify download failure leaves installed pack data intact.
+- [x] **V1Q-01** Prove released quiz modes in a user-flow test.
+- [x] **V1Q-02** Verify quiz timeout and offline behavior in an app-level check.
 
 ## Goal coverage
 
