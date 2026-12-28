@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,12 +15,10 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  late final Timer _timer;
-
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 2), _continue);
+    _continue();
   }
 
   Future<void> _continue() async {
@@ -33,18 +29,12 @@ class _SplashScreenState extends State<SplashScreen> {
     } catch (_) {
       // A failed read uses the same default as a missing key.
     }
-    if (mounted) context.goNamed(onboarded ? 'home' : 'onboarding');
+    if (mounted) context.goNamed(onboarded ? 'today' : 'onboarding');
   }
 
   Future<bool> _readOnboardingComplete() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool('onboarding_complete') ?? false;
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
   }
 
   @override

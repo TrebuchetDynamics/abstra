@@ -78,11 +78,6 @@ class AboutScreen extends StatelessWidget {
                 subtitle: strings.aboutIssuesDetail,
                 url: '$_repository/issues/new',
               ),
-              _Link(
-                title: strings.aboutPacks,
-                subtitle: strings.aboutPacksDetail,
-                url: '$_author/ergo-db',
-              ),
             ],
           ),
           _Section(

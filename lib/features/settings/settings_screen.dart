@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/l10n.dart';
 import '../../l10n/language.dart';
-import 'providers/analytics_provider.dart';
+import '../gym/feedback.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -12,87 +12,45 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.l10n;
-    final analytics = ref.watch(analyticsProvider);
-    final scheme = Theme.of(context).colorScheme;
-
-    void unavailable(String message) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      ));
+    final feedback = ref.watch(feedbackProvider);
+    Future<void> update({bool? haptics, bool? sound}) async {
+      final saved = await ref
+          .read(feedbackProvider.notifier)
+          .set(haptics: haptics, sound: sound);
+      if (!saved && context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.gymSaveError)));
+      }
     }
 
     return Scaffold(
       appBar: AppBar(title: Text(strings.settings)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
-          const Card(child: _LanguageTile()),
-          _SectionTitle(strings.settingsProgress),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: analytics.when(
-                data: (data) => Wrap(
-                  alignment: WrapAlignment.spaceAround,
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: [
-                    _StatTile(
-                      value: data.totalQuizzes.toString(),
-                      label: strings.quizCountLabel,
-                      icon: Icons.quiz_rounded,
-                    ),
-                    _StatTile(
-                      value: strings.quizAccuracy(data.averageAccuracy / 100),
-                      label: strings.accuracy,
-                      icon: Icons.gps_fixed_rounded,
-                    ),
-                    _StatTile(
-                      value: strings.minutesShort(
-                          (data.totalTimeSpentSeconds / 60).round()),
-                      label: strings.time,
-                      icon: Icons.timer_rounded,
-                    ),
-                  ],
-                ),
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, __) => Text(strings.progressError),
-              ),
-            ),
-          ),
-          _SectionTitle(strings.settingsData),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.upload_rounded),
-                  title: Text(strings.exportData),
-                  subtitle: Text(strings.comingSoon),
-                  onTap: () => unavailable(strings.exportUnavailable),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.download_rounded),
-                  title: Text(strings.importData),
-                  subtitle: Text(strings.comingSoon),
-                  onTap: () => unavailable(strings.importUnavailable),
-                ),
-              ],
-            ),
-          ),
-          _SectionTitle(strings.settingsApp),
-          Card(
-            child: ListTile(
-              leading: Icon(Icons.info_outline_rounded, color: scheme.primary),
-              title: Text(strings.aboutCredits),
-              subtitle: Text(strings.aboutSubtitle),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => context.pushNamed('about'),
-            ),
-          ),
-        ],
-      ),
+      body:
+          ListView(padding: const EdgeInsets.fromLTRB(8, 8, 8, 24), children: [
+        const _LanguageTile(),
+        const Divider(),
+        SwitchListTile(
+          secondary: const Icon(Icons.vibration),
+          title: Text(strings.gymHaptics),
+          subtitle: Text(strings.gymHapticsInfo),
+          value: feedback.haptics,
+          onChanged: (value) => update(haptics: value),
+        ),
+        SwitchListTile(
+          secondary: const Icon(Icons.volume_up_outlined),
+          title: Text(strings.gymSound),
+          subtitle: Text(strings.gymSoundInfo),
+          value: feedback.sound,
+          onChanged: (value) => update(sound: value),
+        ),
+        const Divider(),
+        ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(strings.aboutCredits),
+            subtitle: Text(strings.aboutSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.pushNamed('about')),
+      ]),
     );
   }
 }
@@ -134,44 +92,6 @@ class _LanguageTile extends ConsumerWidget {
           );
         }
       },
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.label);
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(6, 24, 6, 8),
-        child: Text(label, style: Theme.of(context).textTheme.labelLarge),
-      );
-}
-
-class _StatTile extends StatelessWidget {
-  final String value;
-  final String label;
-  final IconData icon;
-
-  const _StatTile({
-    required this.value,
-    required this.label,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: theme.colorScheme.primary),
-        const SizedBox(height: 8),
-        Text(value, style: theme.textTheme.titleLarge),
-        Text(label,
-            textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
-      ],
     );
   }
 }
